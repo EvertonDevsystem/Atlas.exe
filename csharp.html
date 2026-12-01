@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Dev: C# e .NET — Referência Completa</title>
+<meta name="description" content="Guia de C#: sintaxe, POO, LINQ, async/await, Entity Framework e ASP.NET Core com exemplos e ferramentas.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div id="atlas-navbar"></div>
+
+<header class="hero-bg">
+  <div class="container">
+    <span class="hero-badge"><i class="bi bi-hash"></i> Linguagem 02 · POO &amp; Ecossistema .NET</span>
+    <h1 class="display-4 fw-bold mb-3">C#: a linguagem da <span class="text-info">Microsoft</span> para apps, jogos e APIs</h1>
+    <p class="lead opacity-90 mb-4" style="max-width:780px">
+      Tipada, orientada a objetos e moderna. Do console ao ASP.NET Core (web), do Entity Framework (banco)
+      ao Unity (games). Comparada com Java na página <a class="text-white fw-bold" href="index.html">Java</a>.
+    </p>
+    <div class="d-flex flex-wrap gap-3 mb-5">
+      <a href="#ambiente" class="btn-hero-primary"><i class="bi bi-tools me-2"></i>Configurar ambiente</a>
+      <a href="infografico.html" class="btn-hero-outline"><i class="bi bi-diagram-3-fill me-2"></i>DOM · API · JSON · Bootstrap</a>
+    </div>
+    <div class="row g-3 text-center">
+      <div class="col-6 col-md-3"><div class="stat-num">2000</div><div class="small opacity-75">Lançamento (Microsoft)</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">.NET 9</div><div class="small opacity-75">Runtime multiplataforma</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">Unity</div><div class="small opacity-75">Engine #1 em games 2D/3D</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">LINQ</div><div class="small opacity-75">Consultas dentro do C#</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+<!-- 1. O QUE É -->
+<section class="card p-4 p-md-5 mb-4">
+  <span class="section-kicker"><span class="lang-dot dot-csharp"></span>Visão geral</span>
+  <h2 class="section-title h3">1. O que é o C# e onde ele aparece</h2>
+  <p>
+    <strong>C# (C Sharp)</strong> foi criado por Anders Hejlsberg na Microsoft em 2000, junto com a plataforma <strong>.NET</strong>.
+    Hoje o <strong>.NET 8/9</strong> roda em Windows, Linux e macOS. A linguagem é fortemente tipada, orientada a objetos,
+    e traz recursos modernos como <code>records</code>, <code>pattern matching</code>, <code>async/await</code> e null safety.
+  </p>
+  <div class="row g-3 mt-2">
+    <div class="col-md-3"><div class="explicacao-box tip mb-0"><h6 class="fw-bold"><i class="bi bi-globe2 me-1"></i>Web / APIs</h6><p class="small mb-0">ASP.NET Core: APIs REST, sites e sistemas corporativos rápidos e escaláveis.</p></div></div>
+    <div class="col-md-3"><div class="explicacao-box tip mb-0"><h6 class="fw-bold"><i class="bi bi-controller me-1"></i>Games</h6><p class="small mb-0">Unity usa C# como linguagem oficial; milhares de jogos na Steam e mobile.</p></div></div>
+    <div class="col-md-3"><div class="explicacao-box tip mb-0"><h6 class="fw-bold"><i class="bi bi-windows me-1"></i>Desktop</h6><p class="small mb-0">WPF, WinForms e MAUI (apps Windows + mobile com uma base só).</p></div></div>
+    <div class="col-md-3"><div class="explicacao-box tip mb-0"><h6 class="fw-bold"><i class="bi bi-cloud me-1"></i>Nuvem e IoT</h6><p class="small mb-0">Azure Functions, microsserviços e aplicações embarcadas com .NET IoT.</p></div></div>
+  </div>
+</section>
+
+<!-- 2. AMBIENTE -->
+<section id="ambiente" class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">2. Instalando o ambiente e criando o primeiro projeto</h2>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-download"></i></div><div>
+    <h6>.NET SDK (obrigatório)</h6><p>Baixe em <code>dotnet.microsoft.com/download</code> a versão LTS (8.0) ou atual (9.0). O SDK já traz compilador, runtime e a CLI <code>dotnet</code>.</p>
+  </div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-window-sidebar"></i></div><div>
+    <h6>Visual Studio 2022 Community (gratuita) ou VS Code</h6><p>Visual Studio é a IDE completa da Microsoft (perfil <em>Desenvolvimento de console e ASP.NET</em>). No VS Code instale a extensão <strong>C# Dev Kit</strong> e <strong>.NET Extension Pack</strong>.</p>
+  </div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-terminal"></i></div><div>
+    <h6>CLI do .NET — crie, compile e execute sem clicar em menus</h6>
+    <div class="code-wrap mt-2"><div class="code-label">Terminal (PowerShell ou Bash)</div>
+<pre><code class="language-bash">dotnet --version                      # confere a instalação
+dotnet new console -o MeuApp          # gera projeto de console em MeuApp/
+cd MeuApp
+dotnet run                            # compila e executa na hora
+dotnet build                          # só compila (gera bin/Release depois com -c Release)</code></pre>
+    </div>
+  </div></div>
+  <div class="code-wrap">
+    <div class="code-label">Program.cs — primeiro programa (estilo moderno, statements de nível superior)</div>
+<pre><code class="language-csharp">// Comentário de linha; /* bloco de comentário */
+Console.WriteLine("Olá, Mundo! Bem-vindo ao C# ☕");
+
+Console.Write("Digite seu nome: ");
+string nome = Console.ReadLine() ?? "Visitante";   // ?? trata valor nulo
+Console.WriteLine($"Seja bem-vindo(a), {nome}! Hoje é {DateTime.Now:dd/MM/yyyy}.");</code></pre>
+  </div>
+  <div class="explicacao-box tip">
+    <h6 class="fw-bold"><i class="bi bi-lightbulb-fill text-warning me-2"></i>Por que <code>Console.WriteLine</code>?</h6>
+    <p class="mb-0"><code>Console</code> é a classe do sistema; <code>WriteLine()</code> imprime e quebra a linha; <code>Write()</code> imprime sem quebrar. A interpolação <code>$"texto {variavel}"</code> substitui a antiga concatenação com <code>+</code>.</p>
+  </div>
+</section>
+
+<!-- 3. TIPOS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">3. Tipos de dados, variáveis e operadores</h2>
+  <div class="table-comp table-responsive">
+    <table class="table table-striped mb-0">
+      <thead><tr><th>Tipo</th><th>Representa</th><th>Exemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>int</code></td><td>Inteiros de -2 bi a 2 bi</td><td><code>int idade = 17;</code></td></tr>
+        <tr><td><code>long</code></td><td>Inteiros grandes</td><td><code>long populacao = 8_000_000_000L;</code></td></tr>
+        <tr><td><code>double</code> / <code>decimal</code></td><td>Decimais; <code>decimal</code> é ideal para dinheiro</td><td><code>decimal preco = 19.90m;</code></td></tr>
+        <tr><td><code>bool</code></td><td>verdadeiro/falso</td><td><code>bool logado = false;</code></td></tr>
+        <tr><td><code>char</code></td><td>Um caractere Unicode</td><td><code>char letra = 'A';</code></td></tr>
+        <tr><td><code>string</code></td><td>Texto (imutável)</td><td><code>string curso = "Desenvolvimento de Sistemas";</code></td></tr>
+        <tr><td><code>var</code></td><td>Inferência de tipo (o compilador deduz)</td><td><code>var cidade = "Olímpia";</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="code-wrap mt-3">
+    <div class="code-label">Tipos.cs — operações e nullable</div>
+<pre><code class="language-csharp">int a = 10, b = 3;
+Console.WriteLine(a + b);   // 13
+Console.WriteLine(a / b);    // 3 (divisão inteira)
+Console.WriteLine(a % b);   // 1 (resto)
+
+// Operadores relacionais e lógicos
+bool maiorIdade = idade &gt;= 18 &amp;&amp; logado;
+bool qualquer = v1 || v2;
+
+// Nullable reference type: string admite nulo com "?"
+string? apelido = null;
+int tamanho = apelido?.Length ?? 0;        // ?. evita erro se for nulo; ?? valor padrão
+apelido ??= "sem apelido";                 // só atribui se estiver nulo
+
+// Coleções de lista e array moderno (C# 12):
+int[] numeros = [10, 20, 30, 40, 50];
+int[] fatia = numeros[1..4];               // [20, 30, 40]
+int ultimo = numeros[^1];                  // 50 (índice de trás para frente)</code></pre>
+  </div>
+</section>
+
+<!-- 4. CONTROLE -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">4. Decisões e repetições (com switch expression moderno)</h2>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">Decisão: if / else e switch expression</div>
+<pre><code class="language-csharp">double media = 6.8;
+
+if (media &gt;= 7.0) Console.WriteLine("Aprovado!");
+else if (media &gt;= 5.0) Console.WriteLine("Recuperação.");
+else Console.WriteLine("Reprovado.");
+
+// switch como EXPRESSÃO (retorna valor diretamente)
+string status = media switch
+{
+    &gt;= 7.0 =&gt; "Aprovado",
+    &gt;= 5.0 =&gt; "Recuperação",
+    _ =&gt; "Reprovado"   // _ = curinga (default)
+};
+
+// Pattern matching em tipo:
+object dado = "texto";
+if (dado is string texto) Console.WriteLine(texto.ToUpper());</code></pre>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">Repetição: for, foreach, while</div>
+<pre><code class="language-csharp">// for com contador
+for (int i = 1; i &lt;= 5; i++)
+    Console.WriteLine($"Volta {i}");
+
+// foreach direto na coleção
+string[] frutas = { "Maçã", "Banana", "Uva" };
+foreach (var fruta in frutas)
+    Console.WriteLine(fruta);
+
+// while e do-while
+int contador = 3;
+while (contador &gt; 0) { Console.WriteLine(contador); contador--; }
+
+// break e continue
+foreach (var n in new[] { 1, 2, 3, 4, 5 })
+{
+    if (n == 3) continue;   // pula o 3
+    if (n == 5) break;     // para no 5
+    Console.Write($"{n} ");
+}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. MÉTODOS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">5. Métodos, parâmetros especiais e lambdas</h2>
+  <div class="code-wrap">
+    <div class="code-label">Metodos.cs</div>
+<pre><code class="language-csharp">// Método com retorno e expressão-bodies (=&gt;)
+static int Somar(int a, int b) =&gt; a + b;
+
+// Sobrecarga: mesmo nome, assinatura diferente
+static double Somar(double a, double b) =&gt; a + b;
+
+// Parâmetro out: devolve mais de um valor do método
+static double CalcularMedia(double n1, double n2, out string conceito)
+{
+    double media = (n1 + n2) / 2;
+    conceito = media &gt;= 7 ? "Bom" : "Regular";
+    return media;
+}
+
+static void Main()
+{
+    double media = CalcularMedia(8, 6, out string conceito);
+    Console.WriteLine($"{media} -&gt; {conceito}");
+
+    // Lambda: função anônima curta
+    Func&lt;int, int, int&gt; somarLambda = (x, y) =&gt; x + y;
+    Action&lt;string&gt; imprimir = msg =&gt; Console.WriteLine(msg);
+    imprimir(somarLambda(4, 5).ToString());
+}</code></pre>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">ref / out</h6><p class="small mb-0"><code>out</code> entrega um valor de saída; <code>ref</code> passa a variável por referência (o método altera a original).</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">params</h6><p class="small mb-0"><code>params int[] numeros</code> aceita quantos argumentos você quiser: <code>Somar(1, 2, 3, 10)</code>.</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">Func / Action</h6><p class="small mb-0">Tipos prontos para lambdas: <code>Func</code> retorna valor; <code>Action</code> não retorna.</p></div></div>
+  </div>
+</section>
+
+<!-- 6. POO -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">6. Programação Orientada a Objetos no C#</h2>
+  <div class="code-wrap">
+    <div class="code-label">Aluno.cs — classe com propriedades, construtor e método</div>
+<pre><code class="language-csharp">public class Aluno
+{
+    // Propriedades (encapsuladas com get/set)
+    public string Nome { get; private set; }
+    public double Nota { get; set; }
+
+    // Construtor
+    public Aluno(string nome, double nota)
+    {
+        Nome = nome;
+        Nota = nota;
+    }
+
+    public string Situacao() =&gt; Nota &gt;= 7.0 ? "Aprovado" : "Recuperação";
+}
+
+// Uso:
+var aluno = new Aluno("Maria", 9.2);
+Console.WriteLine($"{aluno.Nome} -&gt; {aluno.Situacao()}");</code></pre>
+  </div>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">Herança, classe abstrata e polimorfismo</div>
+<pre><code class="language-csharp">public abstract class Pessoa
+{
+    public string Nome { get; }
+    protected Pessoa(string nome) =&gt; Nome = nome;
+    public virtual void Apresentar() =&gt; Console.WriteLine($"Olá, sou {Nome}.");
+}
+
+public class Professor : Pessoa
+{
+    public string Disciplina { get; }
+    public Professor(string nome, string disciplina) : base(nome)
+        =&gt; Disciplina = disciplina;
+
+    public override void Apresentar()
+        =&gt; Console.WriteLine($"Professor {Nome}, {Disciplina}.");
+}
+
+Pessoa p = new Professor("Sr. João", "Banco de Dados");
+p.Apresentar();   // versão do Professor (polimorfismo)</code></pre>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">interface, record e struct</div>
+<pre><code class="language-csharp">public interface ILogavel
+{
+    void Logar(string mensagem);
+}
+
+public class Servico : ILogavel
+{
+    public void Logar(string mensagem) =&gt;
+        Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] {mensagem}");
+}
+
+// record: objeto imutável ideal para dados (DTO)
+public record Produto(string Nome, decimal Preco);
+var p1 = new Produto("Teclado", 350.00m);
+var p2 = p1 with { Preco = 299.90m };   // cópia modificando só Preco
+Console.WriteLine(p1 == p2);            // compara conteúdo (valor)</code></pre>
+      </div>
+    </div>
+  </div>
+  <div class="row g-3 mt-2">
+    <div class="col-md-3"><div class="mini-pillar"><i class="bi bi-shield-lock"></i><h6>Encapsulamento</h6><p class="small mb-0">Propriedades <code>public</code> com <code>private set</code>; regras dentro da classe.</p></div></div>
+    <div class="col-md-3"><div class="mini-pillar"><i class="bi bi-diagram-3"></i><h6>Herança</h6><p class="small mb-0"><code>: base()</code> reaproveita; <code>virtual</code>/<code>override</code> para sobrescrever.</p></div></div>
+    <div class="col-md-3"><div class="mini-pillar"><i class="bi bi-arrows-move"></i><h6>Polimorfismo</h6><p class="small mb-0">Um tipo <code>Pessoa</code> que se comporta como <code>Professor</code> ou <code>Aluno</code>.</p></div></div>
+    <div class="col-md-3"><div class="mini-pillar"><i class="bi bi-card-list"></i><h6>Abstração</h6><p class="small mb-0"><code>interface</code> e <code>abstract class</code> definem contratos sem detalhes.</p></div></div>
+  </div>
+</section>
+
+<!-- 7. COLLECTIONS + LINQ -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">7. Collections e LINQ: consultar dados como SQL, em C#</h2>
+  <div class="code-wrap">
+    <div class="code-label">LinqDemo.cs — List, Dictionary e consultas</div>
+<pre><code class="language-csharp">using System.Collections.Generic;
+using System.Linq;
+
+List&lt;Aluno&gt; turma = new()
+{
+    new Aluno("Ana", 9.2),
+    new Aluno("Bruno", 6.4),
+    new Aluno("Carla", 8.8),
+    new Aluno("Diego", 5.5)
+};
+
+// Onde, selecionar, ordenar, agrupar
+var aprovados = turma
+    .Where(a =&gt; a.Nota &gt;= 7)
+    .OrderBy(a =&gt; a.Nome)
+    .Select(a =&gt; new { a.Nome, a.Nota })
+    .ToList();
+
+Console.WriteLine($"Aprovados: {aprovados.Count}");
+foreach (var aluno in aprovados)
+    Console.WriteLine($"{aluno.Nome} = {aluno.Nota:F1}");
+
+// Estatísticas prontas
+double mediaGeral = turma.Average(a =&gt; a.Nota);
+double maior = turma.Max(a =&gt; a.Nota);
+
+// Dictionary: chave -&gt; valor
+Dictionary&lt;int, string&gt; disciplinas = new()
+{
+    [1] = "Programação Web",
+    [2] = "Banco de Dados"
+};
+if (disciplinas.ContainsKey(1)) Console.WriteLine(disciplinas[1]);</code></pre>
+  </div>
+  <div class="table-comp table-responsive mt-3">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>Método LINQ</th><th>Função</th></tr></thead>
+      <tbody>
+        <tr><td><code>Where(predicado)</code></td><td>Filtra os itens que satisfazem a condição.</td></tr>
+        <tr><td><code>Select(seletor)</code></td><td>Transforma cada item (projeção).</td></tr>
+        <tr><td><code>OrderBy / OrderByDescending</code></td><td>Ordena por uma propriedade.</td></tr>
+        <tr><td><code>FirstOrDefault(pred)</code></td><td>Pega o primeiro ou <code>null</code> se não houver.</td></tr>
+        <tr><td><code>Any / All</code></td><td>Testam se algum / todos satisfazem a condição.</td></tr>
+        <tr><td><code>GroupBy(chave)</code></td><td>Agrupa itens por uma propriedade.</td></tr>
+        <tr><td><code>Sum / Average / Count / Max / Min</code></td><td>Agregações numéricas diretas.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 8. ASYNC -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">8. <code>async / await</code>: operações sem travar a interface</h2>
+  <p>Toda chamada de rede, arquivo ou banco deve ser <strong>assíncrona</strong>: a app continua respondendo enquanto espera a resposta.</p>
+  <div class="code-wrap">
+    <div class="code-label">AsyncDemo.cs</div>
+<pre><code class="language-csharp">using System.Net.Http;
+
+static async Task&lt;string&gt; BuscarCepAsync(string cep)
+{
+    using var http = new HttpClient();
+    string url = $"https://viacep.com.br/ws/{cep}/json/";
+    string json = await http.GetStringAsync(url);   // await = espera sem travar
+    return json;
+}
+
+// Main assíncrono (C# 7.1+)
+await foreach (var linha in new[] { "Preparando...", "Buscando CEP..." })
+    Console.WriteLine(linha);
+
+var resultado = await BuscarCepAsync("15400-000");
+Console.WriteLine(resultado);</code></pre>
+  </div>
+  <div class="explicacao-box warning"><p class="mb-0 small"><strong>Regra de bolso:</strong> se o método usa <code>await</code>, ele deve ser <code>async Task</code> (ou <code>async Task&lt;T&gt;</code>). No UI (WPF/MAUI) o evento handler vira <code>async void</code>; fora de eventos, evite <code>async void</code>.</p></div>
+</section>
+
+<!-- 9. DADOS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">9. Banco de dados com Entity Framework Core (ORM)</h2>
+  <p>O <strong>EF Core</strong> mapeia tabelas do banco em classes C# — você trabalha com objetos, e ele gera o SQL. Instale por CLI:</p>
+  <div class="code-wrap">
+    <div class="code-label">CLI — pacotes do EF Core (SQLite para testes locais)</div>
+<pre><code class="language-bash">dotnet add package Microsoft.EntityFrameworkCore.Sqlite
+dotnet add package Microsoft.EntityFrameworkCore.Design
+dotnet tool install --global dotnet-ef
+dotnet ef migrations add Inicial
+dotnet ef database update</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">AppDbContext.cs — contexto e entidade</div>
+<pre><code class="language-csharp">using Microsoft.EntityFrameworkCore;
+
+public class Aluno
+{
+    public int Id { get; set; }
+    public string Nome { get; set; } = "";
+    public double Nota { get; set; }
+}
+
+public class AppDbContext : DbContext
+{
+    public DbSet&lt;Aluno&gt; Alunos =&gt; Set&lt;Aluno&gt;();
+
+    protected override void OnConfiguring(DbContextOptionsBuilder op)
+        =&gt; op.UseSqlite("Data Source=escola.db");
+}
+
+// Cadastro e consulta com LINQ
+using var db = new AppDbContext();
+db.Alunos.Add(new Aluno { Nome = "Ana", Nota = 9.0 });
+await db.SaveChangesAsync();
+
+var aprovados = await db.Alunos
+    .Where(a =&gt; a.Nota &gt;= 7)
+    .OrderBy(a =&gt; a.Nome)
+    .ToListAsync();</code></pre>
+  </div>
+  <p class="small text-muted mt-2">Para MySQL/MariaDB troque o pacote por <code>Pomelo.EntityFrameworkCore.MySql</code> e a string de conexão; comandos SQL puros (SELECT/INSERT/UPDATE/DELETE) estão na página <a href="infografico.html#bancos">Infográfico Web → Bancos de Dados</a>.</p>
+</section>
+
+<!-- 10. WEB / GAMES -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">10. ASP.NET Core (API web) e Unity (games)</h2>
+  <div class="code-wrap">
+    <div class="code-label">Program.cs — Minimal API REST em poucas linhas</div>
+<pre><code class="language-csharp">var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+var alunos = new List&lt;object&gt;
+{
+    new { Id = 1, Nome = "Ana", Nota = 9.0 },
+    new { Id = 2, Nome = "Bruno", Nota = 6.4 }
+};
+
+app.MapGet("/alunos", () =&gt; Results.Ok(alunos));
+app.MapGet("/alunos/{id:int}", (int id) =&gt;
+    alunos.FirstOrDefault(a =&gt; ((dynamic)a).Id == id) is { } aluno
+        ? Results.Ok(aluno) : Results.NotFound());
+
+app.MapPost("/alunos", (Aluno novo) =&gt;
+{
+    alunos.Add(novo);
+    return Results.Created($"/alunos/{novo.Id}", novo);
+});
+
+app.Run("http://localhost:5000");</code></pre>
+  </div>
+  <div class="row g-3 mt-2">
+    <div class="col-md-6">
+      <div class="tool-row"><div class="tool-ico"><i class="bi bi-globe2"></i></div><div>
+        <h6>ASP.NET Core MVC / Razor Pages</h6><p class="small">Estrutura clássica <strong>Models → Views → Controllers</strong>. Razor mistura C# com HTML no servidor; veja também a página <a href="php.html">PHP</a> (backend comum no curso).</p>
+      </div></div>
+    </div>
+    <div class="col-md-6">
+      <div class="tool-row"><div class="tool-ico"><i class="bi bi-controller"></i></div><div>
+        <h6>Unity (C#) — scripts de jogo</h6><p class="small">Todo script herda de <code>MonoBehaviour</code>: <code>Start()</code> (início) e <code>Update()</code> (a cada frame). Ex.: mover personagem com <code>Input.GetAxis("Horizontal")</code>.</p>
+      </div></div>
+    </div>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Movimento.cs — script mínimo de Unity</div>
+<pre><code class="language-csharp">using UnityEngine;
+
+public class Movimento : MonoBehaviour
+{
+    public float velocidade = 5f;
+
+    void Update()
+    {
+        float horizontal = Input.GetAxis("Horizontal");
+        float vertical = Input.GetAxis("Vertical");
+        transform.Translate(new Vector3(horizontal, 0, vertical)
+                            * velocidade * Time.deltaTime);
+    }
+}</code></pre>
+  </div>
+</section>
+
+<!-- 11. FERRAMENTAS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">11. Ferramentas que você pode usar no C#</h2>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-briefcase"></i></div><div><h6>Visual Studio 2022 Community</h6><p class="small">Gratuita para estudantes; depuração visual, designer WPF/MAUI e publicação pronta.</p></div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-pc-display-horizontal"></i></div><div><h6>VS Code + C# Dev Kit</h6><p class="small">Leve, cross-platform, com IntelliSense, testes e gerenciador de projetos .NET.</p></div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-wrench-adjustable"></i></div><div><h6>CLI dotnet</h6><p class="small"><code>new / build / run / test / publish</code>; essencial para GitHub Actions e containers Docker.</p></div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-database"></i></div><div><h6>Bancos e ferramentas de dados</h6><p class="small">SQLite (arquivo local), SQL Server Express, MySQL (Pomelo), PostgreSQL (Npgsql); DBeaver ou Azure Data Studio para consultas.</p></div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-plug"></i></div><div><h6>Testes e qualidade</h6><p class="small">xUnit/NUnit para testes automatizados; Swagger (Swashbuckle) documentando a API; Postman/Insomnia para chamar endpoints.</p></div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-cloud-arrow-up"></i></div><div><h6>Publicação</h6><p class="small"><code>dotnet publish -c Release</code>; publicar em Azure, Railway, Render ou Docker Hub; MAUI empacota para Android/iOS/Windows.</p></div></div>
+</section>
+
+<!-- 12. ONDE USAR + COMPARATIVO -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">12. Onde utilizar e comparação com Java</h2>
+  <div class="table-comp table-responsive">
+    <table class="table table-striped mb-0">
+      <thead><tr><th>Assunto</th><th>C# / .NET</th><th>Java</th></tr></thead>
+      <tbody>
+        <tr><td>Runtime</td><td>.NET CLR (otimizado, rápido no startup)</td><td>JVM (madura, ecossistema enorme)</td></tr>
+        <tr><td>Web</td><td>ASP.NET Core (muito rápido, Minimal API)</td><td>Spring Boot (ecossistema corporativo gigante)</td></tr>
+        <tr><td>Games</td><td><strong>Unity</strong> (referência mundial)</td><td>LibGDX / jMonkey (menos usado)</td></tr>
+        <tr><td>Banco</td><td>EF Core</td><td>JPA / Hibernate, JDBC</td></tr>
+        <tr><td>Sintaxe</td><td>Enxuta; <code>var</code>, records, pattern matching</td><td>Verbosa; muito boilerplate histórico</td></tr>
+        <tr><td>Mercado BR</td><td>Varejo, jogos, indústria, startups</td><td>Bancos, grandes corporações, Android legacy</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small text-muted mt-2">As duas são fortemente tipadas e orientadas a objetos: aprender uma acelera a outra. Veja a página <a href="index.html">Java</a> para o comparativo inverso.</p>
+</section>
+
+<!-- 13. JSON / DELEGATES / WPF / GLOSSARIO -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">13. Serialização JSON, delegates e WPF</h2>
+  <div class="code-wrap">
+    <div class="code-label">JsonAluno.cs — System.Text.Json (nativo do .NET)</div>
+<pre><code class="language-csharp">using System.Text.Json;
+using System.Text.Json.Serialization;
+
+public class Aluno
+{
+    [JsonPropertyName("nome")]
+    public string Nome { get; set; } = "";
+    public int Nota { get; set; }
+}
+
+// objeto -&gt; texto JSON
+var aluno = new Aluno { Nome = "Ana", Nota = 9.5 };
+string json = JsonSerializer.Serialize(aluno, new JsonSerializerOptions
+{
+    WriteIndented = true,
+    PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+});
+Console.WriteLine(json);
+
+// texto JSON -&gt; objeto
+var copia = JsonSerializer.Deserialize&lt;Aluno&gt;(json)!;
+Console.WriteLine(copia.Nome);</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Delegates e eventos — comunicação entre telas e serviços</div>
+<pre><code class="language-csharp">// delegate: "assinatura" de método que pode ser armazenado em variável
+public delegate double Operacao(double a, double b);
+
+Operacao soma = (x, y) =&gt; x + y;
+Operacao multiplicacao = (x, y) =&gt; x * y;
+Console.WriteLine(soma(3, 4));          // 7
+Console.WriteLine(multiplicacao(3, 4)); // 12
+
+// evento: notificação publicada por uma classe
+public class Pedido
+{
+    public event Action&lt;string&gt;? StatusAlterado;
+    public void Pagar() =&gt; StatusAlterado?.Invoke("Pago com sucesso");
+}
+
+var pedido = new Pedido();
+pedido.StatusAlterado += msg =&gt; Console.WriteLine("UI: " + msg);
+pedido.Pagar();</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">MenuWPF.xaml — estrutura de uma janela desktop WPF (XAML é o "HTML" do .NET)</div>
+<pre><code class="language-xml">&lt;Window x:Class="AtasWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        Title="Sistema de Alunos" Height="320" Width="480"&gt;
+  &lt;StackPanel Margin="16"&gt;
+    &lt;TextBox x:Name="TxtNome" Margin="0 0 0 8"
+             PlaceholderText="Nome do aluno" /&gt;
+    &lt;Button Content="Salvar" Click="Salvar_Click"
+            Background="#0d6efd" Foreground="White" Padding="10 6" /&gt;
+    &lt;TextBlock x:Name="LblResultado" Margin="0 12 0 0" /&gt;
+  &lt;/StackPanel&gt;
+&lt;/Window&gt;</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">MenuWPF.xaml.cs — code-behind que reage ao clique</div>
+<pre><code class="language-csharp">private void Salvar_Click(object sender, RoutedEventArgs e)
+{
+    LblResultado.Text = $"Aluno {TxtNome.Text} salvo!";
+    // aqui você chamaria um repositório EF Core ou uma API HTTP
+}</code></pre>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">14. NuGet: gerenciador de pacotes do .NET</h2>
+  <div class="code-wrap">
+    <div class="code-label">Terminal Gerenciador de Pacotes / CLI dotnet</div>
+<pre><code class="language-bash">dotnet new console -o MeuApp        # cria projeto de console
+dotnet new web -o MinhaApi          # cria web API minimal
+dotnet add package Newtonsoft.Json  # instala biblioteca JSON
+dotnet add package Microsoft.EntityFrameworkCore.SqlServer
+dotnet restore                      # baixa dependências do .csproj
+dotnet build                        # compila
+dotnet run                          # executa
+dotnet publish -c Release          # publica arquivos prontos</code></pre>
+  </div>
+  <div class="table-comp table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>NuGet (exemplo)</th><th>Para que serve</th></tr></thead>
+      <tbody>
+        <tr><td><code>Newtonsoft.Json</code> / <code>System.Text.Json</code></td><td>Converter objeto em JSON e vice-versa.</td></tr>
+        <tr><td><code>Microsoft.EntityFrameworkCore.SqlServer</code></td><td>ORM para SQL Server.</td></tr>
+        <tr><td><code>Npgsql.EntityFrameworkCore.PostgreSQL</code></td><td>ORM para PostgreSQL.</td></tr>
+        <tr><td><code>Dapper</code></td><td>Micro-ORM leve, SQL puro com resultados tipados.</td></tr>
+        <tr><td><code>Serilog.AspNetCore</code></td><td>Logs estruturados da aplicação.</td></tr>
+        <tr><td><code>Flunt / FluentValidation</code></td><td>Validação de dados de entrada.</td></tr>
+        <tr><td><code>xunit / NUnit</code></td><td>Testes automatizados.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">15. Glossário do ecossistema C# / .NET</h2>
+  <div class="table-comp table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>Termo</th><th>Significado prático</th></tr></thead>
+      <tbody>
+        <tr><td>CLR</td><td>Ambiente de execução (máquina virtual) que roda o IL do .NET.</td></tr>
+        <tr><td>IL (Intermediate Language)</td><td>Código intermediário compilado pelo <code>csc</code>, tipo o bytecode do Java.</td></tr>
+        <tr><td>SDK / Runtime</td><td>Ferramentas para desenvolver / apenas para executar aplicações.</td></tr>
+        <tr><td>Solution / Project (.sln / .csproj)</td><td>Conjunto de projetos e arquivo individual de projeto.</td></tr>
+        <tr><td>POCO / Record</td><td>Classe simples sem herança obrigatória; <code>record</code> é imutável com igualdade de valor.</td></tr>
+        <tr><td>Nullable reference type</td><td>Análise de <code>null</code> em tempo de compilação (<code>string?</code>).</td></tr>
+        <tr><td>Extension method</td><td>Adiciona método a um tipo existente sem herdar (<code>this string s</code>).</td></tr>
+        <tr><td>await / async</td><td>Operações sem bloquear a thread (requisições, arquivos, banco).</td></tr>
+        <tr><td>Middleware</td><td>Função do pipeline ASP.NET que trata cada requisição HTTP.</td></tr>
+        <tr><td>DI Container</td><td>Injeção de dependências nativa: <code>builder.Services.AddScoped&lt;T&gt;()</code>.</td></tr>
+        <tr><td>Migration (EF Core)</td><td>Versionamento do esquema do banco gerado a partir das classes.</td></tr>
+        <tr><td>Minimal API vs MVC</td><td>API enxuta com <code>MapGet</code> vs controllers/Views tradicionais.</td></tr>
+        <tr><td>Blazor</td><td>UI web com C# no browser (WebAssembly) ou no servidor.</td></tr>
+        <tr><td>MAUI</td><td>Um projeto C# para Android, iOS, Windows e macOS.</td></tr>
+        <tr><td>Unity</td><td>Motor de games que usa C# para os scripts de jogo.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- EF CORE / MINIMAL API COMPLETA -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">EF Core + Minimal API: o “Java/Spring” do ecossistema .NET</h2>
+  <div class="code-wrap">
+    <div class="code-label">Aluno.cs — entidade mapeada para a tabela</div>
+<pre><code class="language-csharp">using System.ComponentModel.DataAnnotations;
+
+public class Aluno
+{
+    public int Id { get; set; }
+
+    [Required, MaxLength(100)]
+    public string Nome { get; set; } = string.Empty;
+
+    [EmailAddress]
+    public string? Email { get; set; }
+
+    public double Nota { get; set; }
+
+    public int TurmaId { get; set; }
+    public Turma? Turma { get; set; }
+}</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">AppDbContext.cs — conjunto de tabelas (DbSet)</div>
+<pre><code class="language-csharp">using Microsoft.EntityFrameworkCore;
+
+public class AppDbContext : DbContext
+{
+    public AppDbContext(DbContextOptions&lt;AppDbContext&gt; options) : base(options) { }
+
+    public DbSet&lt;Aluno&gt; Alunos =&gt; Set&lt;Aluno&gt;();
+    public DbSet&lt;Turma&gt; Turmas =&gt; Set&lt;Turma&gt;();
+
+    protected override void OnModelCreating(ModelBuilder b)
+    {
+        b.Entity&lt;Aluno&gt;().Property(a =&gt; a.Nota).HasPrecision(4, 2);
+    }
+}</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Program.cs — Web API minimal com rotas CRUD e SQLite</div>
+<pre><code class="language-csharp">using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddDbContext&lt;AppDbContext&gt;(o =&gt;
+    o.UseSqlite("Data Source=escola.db"));
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+var app = builder.Build();
+app.UseSwagger();
+app.UseSwaggerUI();
+
+app.MapGet("/alunos", async (AppDbContext db) =&gt;
+    await db.Alunos.OrderBy(a =&gt; a.Nome).ToListAsync());
+
+app.MapGet("/alunos/{id:int}", async (int id, AppDbContext db) =&gt;
+    await db.Alunos.FindAsync(id) is { } a ? Results.Ok(a) : Results.NotFound());
+
+app.MapPost("/alunos", async (Aluno aluno, AppDbContext db) =&gt;
+{
+    db.Alunos.Add(aluno);
+    await db.SaveChangesAsync();
+    return Results.Created($"/alunos/{aluno.Id}", aluno);
+});
+
+app.MapPut("/alunos/{id:int}", async (int id, Aluno entrada, AppDbContext db) =&gt;
+{
+    var aluno = await db.Alunos.FindAsync(id);
+    if (aluno is null) return Results.NotFound();
+    aluno.Nome = entrada.Nome;
+    aluno.Nota = entrada.Nota;
+    await db.SaveChangesAsync();
+    return Results.NoContent();
+});
+
+app.MapDelete("/alunos/{id:int}", async (int id, AppDbContext db) =&gt;
+{
+    var aluno = await db.Alunos.FindAsync(id);
+    if (aluno is null) return Results.NotFound();
+    db.Alunos.Remove(aluno);
+    await db.SaveChangesAsync();
+    return Results.NoContent();
+});
+
+app.Run("http://localhost:5000");</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Migrations (terminal) — cria/atualiza o banco a partir das classes</div>
+<pre><code class="language-bash">dotnet tool install --global dotnet-ef
+dotnet ef migrations add PrimeiraTabela
+dotnet ef database update</code></pre>
+  </div>
+</section>
+
+<!-- EXERCICIOS RESOLVIDOS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">Exercícios resolvidos comentados</h2>
+
+  <h5 class="fw-bold text-primary mt-2"><i class="bi bi-table me-2"></i>Básico — record + lista com LINQ</h5>
+  <div class="code-wrap">
+    <div class="code-label">Turma.cs</div>
+<pre><code class="language-csharp">var turma = new List&lt;Aluno&gt;
+{
+    new("Ana", 9.2), new("Beto", 5.4), new("Caio", 7.8), new("Duda", 6.9)
+};
+
+var aprovados = turma.Where(a =&gt; a.Nota &gt;= 7.0)
+                      .OrderByDescending(a =&gt; a.Nota)
+                      .ToList();
+
+Console.WriteLine($"Aprovados: {aprovados.Count}");
+foreach (var a in aprovados) Console.WriteLine($"{a.Nome} - {a.Nota:F1}");
+
+// média geral com Average
+double media = turma.Average(a =&gt; a.Nota);
+Console.WriteLine($"Média da turma: {media:F2}");
+
+public record Aluno(string Nome, double Nota);</code></pre>
+  </div>
+
+  <h5 class="fw-bold text-primary mt-4"><i class="bi bi-globe2 me-2"></i>Intermediário — HttpClient assíncrono consumindo ViaCEP</h5>
+  <div class="code-wrap">
+    <div class="code-label">ConsultaCep.cs (.NET 8 console com top-level statements)</div>
+<pre><code class="language-csharp">using System.Net.Http.Json;
+using System.Text.Json.Serialization;
+
+var http = new HttpClient { BaseAddress = new Uri("https://viacep.com.br/ws/") };
+
+Console.Write("Digite o CEP: ");
+var cep = Console.ReadLine()!.Replace(".", "").Replace("-", "");
+
+var endereco = await http.GetFromJsonAsync&lt;Endereco&gt;($"{cep}/json/");
+
+if (endereco is null || endereco.Cep is null)
+{
+    Console.WriteLine("CEP não encontrado.");
+}
+else
+{
+    Console.WriteLine($"{endereco.Logradouro}, {endereco.Bairro} - {endereco.Localidade}/{endereco.Uf}");
+}
+
+public class Endereco
+{
+    [JsonPropertyName("cep")]        public string? Cep { get; set; }
+    [JsonPropertyName("logradouro")] public string? Logradouro { get; set; }
+    [JsonPropertyName("bairro")]    public string? Bairro { get; set; }
+    [JsonPropertyName("localidade")] public string? Localidade { get; set; }
+    [JsonPropertyName("uf")]        public string? Uf { get; set; }
+}</code></pre>
+  </div>
+
+  <h5 class="fw-bold text-primary mt-4"><i class="bi bi-controller me-2"></i>Avançado — script de personagem para Unity</h5>
+  <div class="code-wrap">
+    <div class="code-label">PlayerController.cs (lado cliente do jogo)</div>
+<pre><code class="language-csharp">using UnityEngine;
+
+public class PlayerController : MonoBehaviour
+{
+    [SerializeField] private float velocidade = 5f;
+    [SerializeField] private float forcaPulo = 7f;
+    private Rigidbody2D rb;
+    private bool noChao;
+
+    void Awake() =&gt; rb = GetComponent&lt;Rigidbody2D&gt;();
+
+    void Update()
+    {
+        float mover = Input.GetAxisRaw("Horizontal");
+        rb.velocity = new Vector2(mover * velocidade, rb.velocity.y);
+
+        if (Input.GetButtonDown("Jump") &amp;&amp; noChao)
+        {
+            rb.AddForce(Vector2.up * forcaPulo, ForceMode2D.Impulse);
+            noChao = false;
+        }
+    }
+
+    void OnCollisionEnter2D(Collision2D col)
+    {
+        if (col.gameObject.CompareTag("Chao")) noChao = true;
+    }
+}</code></pre>
+  </div>
+</section>
+
+<!-- 13. EXERCICIOS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">13. Exercícios práticos</h2>
+  <div class="row g-3">
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-primary"><i class="bi bi-mortarboard me-1"></i>Básico</h6>
+      <ol class="small">
+        <li>Leia nome e 3 notas; calcule média e mostre a situação com <code>switch expression</code>.</li>
+        <li>Converta temperaturas Celsius ↔ Fahrenheit com métodos <code>static</code>.</li>
+        <li>Gere a tabuada de 1 a 10 usando <code>for</code> aninhado.</li>
+        <li>Preencha um <code>int[]</code> e mostre o maior, o menor e a soma.</li>
+      </ol>
+    </div>
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-success"><i class="bi bi-tools me-1"></i>Intermediário</h6>
+      <ol class="small">
+        <li>Classe <code>ContaBancaria</code> com depósito, saque e extrato; use <code>private set</code>.</li>
+        <li>Herança: <code>Funcionario</code> → <code>Gerente</code> com bônus; sobrescreva <code>ToString()</code>.</li>
+        <li>Use LINQ numa lista de produtos: filtrar preço &gt; 100, ordenar e agrupar por categoria.</li>
+        <li>App de tarefas: liste, adicione e remova itens usando <code>List&lt;Tarefa&gt;</code> e records.</li>
+      </ol>
+    </div>
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-danger"><i class="bi bi-rocket-takeoff me-1"></i>Projeto</h6>
+      <ol class="small">
+        <li>API de tarefas com Minimal API + SQLite/EF Core; teste no Swagger.</li>
+        <li>CRUD de alunos com ASP.NET Core MVC e banco MySQL.</li>
+        <li>Mini jogo 2D na Unity: coletar itens e marcar pontos no <code>TextMeshPro</code>.</li>
+        <li>App MAUI (Android/Windows) consumindo a API REST que você criou.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 14. ROADMAP -->
+<section class="card p-4 p-md-5 mb-0">
+  <h2 class="section-title h3">14. Roteiro de estudos</h2>
+  <div class="timeline">
+    <div class="timeline-item"><div><h6>1. Fundamentos da sintaxe</h6><p class="small mb-0">Console, tipos, operadores, controle e métodos. Referência: <code>learn.microsoft.com/dotnet/csharp</code>.</p></div></div>
+    <div class="timeline-item"><div><h6>2. POO + Collections/LINQ</h6><p class="small mb-0">Classes, records, herança, interfaces; consultas com LINQ. Mini projetos de console.</p></div></div>
+    <div class="timeline-item"><div><h6>3. EF Core + banco relacional</h6><p class="small mb-0">Models, migrations, consultas e migrations; SQL básico em <a href="infografico.html#bancos">bancos de dados</a>.</p></div></div>
+    <div class="timeline-item"><div><h6>4. ASP.NET Core / Unity</h6><p class="small mb-0">Escolha uma trilha: API web (Controllers/Minimal API + Swagger) ou games (Unity + C#).</p></div></div>
+    <div class="timeline-item"><div><h6>5. Projeto para o TCC</h6><p class="small mb-0">Una tudo: backend + frontend + banco; veja a estrutura do TCC na página <a href="grade.html">Grade Curricular</a>.</p></div></div>
+  </div>
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    <a class="btn btn-sm btn-outline-primary" href="python.html"><i class="bi bi-filetype-py me-1"></i>Próxima: Python</a>
+    <a class="btn btn-sm btn-outline-success" href="index.html"><i class="bi bi-cup-hot me-1"></i>Voltar ao Java (ínicio)</a>
+    <a class="btn btn-sm btn-outline-info" href="infografico.html"><i class="bi bi-diagram-3-fill me-1"></i>Infográfico Web</a>
+  </div>
+</section>
+
+</main>
+
+<div id="atlas-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

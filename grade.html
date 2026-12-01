@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Dev: Grade Curricular — Técnico em Desenvolvimento de Sistemas (Etec)</title>
+<meta name="description" content="Mapa das 12 disciplinas do Técnico em Desenvolvimento de Sistemas: ementas, ferramentas, conexões com as linguagens do Atlas e orientação de TCC.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div id="atlas-navbar"></div>
+
+<header class="hero-bg">
+  <div class="container">
+    <span class="hero-badge"><i class="bi bi-mortarboard-fill"></i> Grade Oficial · Curso Técnico em Desenvolvimento de Sistemas</span>
+    <h1 class="display-4 fw-bold mb-3">As 12 disciplinas que montam o <span class="text-info">perfil do técnico</span></h1>
+    <p class="lead opacity-90 mb-4" style="max-width:820px">
+      Cada disciplina abaixo tem sua ementa, as ferramentas que você vai usar e o botão que leva direto
+      à página do Atlas Dev com os códigos correspondentes. No final, o guia do TCC — o projeto que reúne tudo.
+    </p>
+    <div class="d-flex flex-wrap gap-3">
+      <a href="#disciplinas" class="btn-hero-primary"><i class="bi bi-list-columns-reverse me-2"></i>Ver as disciplinas</a>
+      <a href="#tcc" class="btn-hero-outline"><i class="bi bi-file-earmark-text me-2"></i>Guia do TCC</a>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+<!-- INTRO -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">Como usar esta página</h2>
+  <p>
+    A grade do curso técnico organiza a formação em <strong>fundamentos de TI → lógica e linguagens → dados e web → projetos e estágio</strong>.
+    As disciplinas não são isoladas: por exemplo, <em>Banco de Dados</em> alimenta <em>Programação Web</em>, que alimenta <em>Mobile</em> e finalmente o <em>TCC</em>.
+    Use a busca do menu (campo acima) para filtrar por palavras como <em>SQL</em>, <em>API</em> ou <em>Flutter</em>.
+  </p>
+  <div class="row g-3 text-center">
+    <div class="col-6 col-md-3"><div class="stat-num">12</div><div class="small opacity-75">disciplinas da ementa</div></div>
+    <div class="col-6 col-md-3"><div class="stat-num">3</div><div class="small opacity-75">módulos letivos</div></div>
+    <div class="col-6 col-md-3"><div class="stat-num">TCC</div><div class="small opacity-75">projeto final integrador</div></div>
+    <div class="col-6 col-md-3"><div class="stat-num">Etec</div><div class="small opacity-75">formação técnica integrada</div></div>
+  </div>
+</section>
+
+<!-- DISCIPLINAS -->
+<section id="disciplinas" class="mb-4">
+  <h2 class="section-title h3">Quadro de disciplinas e ementas</h2>
+  <div class="row g-3">
+
+    <div class="col-md-6 col-lg-4 search-item">
+      <div class="grade-card h-100">
+        <div class="grade-num">01</div>
+        <h5>Projetos de Tecnologia de Informação e Comunicação</h5>
+        <p class="ementa">Cultura digital, componentes de hardware e software, redes básicas, introdução à nuvem, organização de pastas e gestão de projetos simples (cronograma, tarefas, Scrum).</p>
+        <div class="mb-2"><span class="pill">Hardware</span><span class="pill">Redes</span><span class="pill">Scrum</span><span class="pill">GitHub</span><span class="pill">Figma</span></div>
+        <a class="small fw-bold" href="infografico.html#bancos">Ferramentas gerais → Infográfico</a>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 search-item">
+      <div class="grade-card h-100">
+        <div class="grade-num">02</div>
+        <h5>Programação e Algoritmos</h5>
+        <p class="ementa">Lógica de programação, fluxogramas e pseudocódigo; variáveis, operadores, condicionais, repetições, vetores e funções. Primeira linguagem prática geralmente Python, C ou Portugol.</p>
+        <div class="mb-2"><span class="pill">Lógica</span><span class="pill">Fluxograma</span><span class="pill">Loops</span><span class="pill">Funções</span></div>
+        <a class="small fw-bold" href="python.html">Ver Python →</a> · <a class="small fw-bold" href="c.html">Ver C →</a>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 search-item">
+      <div class="grade-card h-100">
+        <div class="grade-num">03</div>
+        <h5>Sistemas Embarcados e IoT</h5>
+        <p class="ementa">Microcontroladores (Arduino, ESP32, PIC), sensores e atuadores, protoboard e solda, protocolos digitais (I²C, SPI, UART), monitoração e automação residencial; código em C/C++.</p>
+        <div class="mb-2"><span class="pill">Arduino</span><span class="pill">ESP32</span><span class="pill">Sensores</span><span class="pill">C/C++</span></div>
+        <a class="small fw-bold" href="c.html">Linguagem C →</a> · <a class="small fw-bold" href="cpp.html">C++ →</a>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 search-item">
+      <div class="grade-card h-100">
+        <div class="grade-num">04</div>
+        <h5>Banco de Dados I e II</h5>
+        <p class="ementa">Modelagem conceitual (MER/DER), normalização, entidades e relacionamentos; SQL: DDL (CREATE, ALTER) e DML (INSERT, SELECT com JOIN, UPDATE, DELETE); administração com MySQL/MariaDB e interfaces gráficas.</p>
+        <div class="mb-2"><span class="pill">MySQL</span><span class="pill">SQL</span><span class="pill">MER</span><span class="pill">Normalização</span><span class="pill">JOIN</span></div>
+        <a class="small fw-bold" href="infografico.html#bancos">Comandos SQL → Infográfico</a>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 search-item">
+      <div class="grade-card h-100">
+        <div class="grade-num">05</div>
+        <h5>Programação Web I, II e III</h5>
+        <p class="ementa">I: HTML, CSS e leiaute responsivo; II: JavaScript, DOM, eventos e consumo de APIs JSON; III: backend com PHP/Java/C#/Python, frameworks (Bootstrap, Laravel/Spring/Flask), autenticação e publicação.</p>
+        <div class="mb-2"><span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">JavaScript</span><span class="pill">API REST</span><span class="pill">Bootstrap</span></div>
+        <a class="small fw-bold" href="html.html">HTML</a> · <a class="small fw-bold" href="css.html">CSS</a> · <a class="small fw-bold" href="php.html">PHP</a> · <a class="small fw-bold" href="infografico.html">Web Stack</a>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 search-item">
+      <div class="grade-card h-100">
+        <div class="grade-num">06</div>
+        <h5>Análise e Projeto de Sistemas</h5>
+        <p class="ementa">Levantamento de requisitos (funcionais e não funcionais), análise de processos, diagramas UML (casos de uso, classes, sequência, atividades), arquitetura em camadas, prototipação e validação com o usuário.</p>
+        <div class="mb-2"><span class="pill">UML</span><span class="pill">Requisitos</span><span class="pill">Prototipação</span><span class="pill">Arquitetura</span></div>
+        <a class="small fw-bold" href="infografico.html#dom">Camada cliente → DOM</a>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 search-item">
+      <div class="grade-card h-100">
+        <div class="grade-num">07</div>
+        <h5>Projetos de Desenvolvimento de Sistemas</h5>
+        <p class="ementa">Prática integradora em equipe: reuniões, divisão de tarefas, commits frequentes, protótipo, versão funcional e apresentação parcial. Aplica na prática o que cada disciplina técnica ensina isoladamente.</p>
+        <div class="mb-2"><span class="pill">Trabalho em equipe</span><span class="pill">Git/GitHub</span><span class="pill">Entregas parciais</span><span class="pill">Scrum</span></div>
+        <a class="small fw-bold" href="#tcc">Evolui para o TCC ↓</a>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 search-item">
+      <div class="grade-card h-100">
+        <div class="grade-num">08</div>
+        <h5>Desenvolvimento de Sistemas I e II</h5>
+        <p class="ementa">Programação orientada a objetos, CRUD conectado ao banco, arquitetura MVC, tratamento de erros, testes unitários, depuração e versionamento. Linguagens: Java, C# ou Python conforme o projeto.</p>
+        <div class="mb-2"><span class="pill">POO</span><span class="pill">MVC</span><span class="pill">CRUD</span><span class="pill">Exceções</span><span class="pill">Testes</span></div>
+        <a class="small fw-bold" href="index.html">Java POO →</a> · <a class="small fw-bold" href="csharp.html">C# →</a> · <a class="small fw-bold" href="python.html">Python →</a>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 search-item">
+      <div class="grade-card h-100">
+        <div class="grade-num">09</div>
+        <h5>Programação de Aplicativos Mobile I e II</h5>
+        <p class="ementa">Interfaces para dispositivos móveis, atividades/widgets, armazenamento local, permissões de sistema, consumo de APIs, publicação de APK/AAB. Ferramentas: Android Studio (Kotlin/Java), Flutter, React Native/Expo e Kodular.</p>
+        <div class="mb-2"><span class="pill">Kotlin</span><span class="pill">Flutter/Dart</span><span class="pill">React Native</span><span class="pill">APK/AAB</span></div>
+        <a class="small fw-bold" href="mobile.html">Guia Mobile completo →</a>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 search-item">
+      <div class="grade-card h-100">
+        <div class="grade-num">10</div>
+        <h5>Computação em Nuvem</h5>
+        <p class="ementa">Modelos IaaS, PaaS e SaaS; virtualização e containers (Docker básico); hospedagem de sites estáticos e APIs gratuitas; variáveis de ambiente, segurança (HTTPS, chaves) e noções de custo e escalabilidade.</p>
+        <div class="mb-2"><span class="pill">Docker</span><span class="pill">Netlify/Vercel</span><span class="pill">Render/Supabase</span><span class="pill">HTTPS</span></div>
+        <a class="small fw-bold" href="infografico.html#api">Deploy da API →</a>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 search-item">
+      <div class="grade-card h-100">
+        <div class="grade-num">11</div>
+        <h5>Conduta Profissional e Relações de Trabalho</h5>
+        <p class="ementa">Ética e LGPD, postura no ambiente de trabalho, comunicação e trabalho em equipe, currículo e portfólio, entrevista técnica, direitos do estagiário (Lei nº 11.788/2008) e responsabilidade profissional com dados e código de terceiros.</p>
+        <div class="mb-2"><span class="pill">LGPD</span><span class="pill">Currículo</span><span class="pill">Entrevista</span><span class="pill">Estágio</span></div>
+        <a class="small fw-bold" href="#tcc">Portfólio começa no TCC ↓</a>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 search-item">
+      <div class="grade-card h-100">
+        <div class="grade-num">12</div>
+        <h5>Planejamento e Desenvolvimento do TCC</h5>
+        <p class="ementa">Projeto final: tema e justificativa, requisitos, modelagem, implementação full stack, relatório técnico no padrão ABNT e defesa para banca. É o primeiro portfólio profissional do aluno.</p>
+        <div class="mb-2"><span class="pill">ABNT</span><span class="pill">Banca</span><span class="pill">Full Stack</span><span class="pill">Documentação</span></div>
+        <a class="small fw-bold" href="#tcc">Guia detalhado abaixo ↓</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INTERLIGACAO -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">Como as disciplinas se conectam num sistema real</h2>
+  <div class="table-comp table-responsive">
+    <table class="table table-striped mb-0">
+      <thead><tr><th>No sistema do TCC</th><th>Disciplina que fornece a base</th><th>Página do Atlas</th></tr></thead>
+      <tbody>
+        <tr><td>Tela com cadastro bonita e responsiva</td><td>Programação Web I (HTML/CSS), Projetos de TIC (usabilidade)</td><td><a href="html.html">HTML</a> · <a href="css.html">CSS</a></td></tr>
+        <tr><td>Botões que validam e reagem sem recarregar</td><td>Programação Web II (JavaScript/DOM)</td><td><a href="infografico.html#dom">DOM</a></td></tr>
+        <tr><td>Regras de negócio e objetos (aluno, pedido, usuário)</td><td>Desenvolvimento de Sistemas (POO/MVC)</td><td><a href="index.html">Java</a> · <a href="csharp.html">C#</a> · <a href="python.html">Python</a></td></tr>
+        <tr><td>Tabelas, consultas e relatórios</td><td>Banco de Dados I e II (SQL, MER)</td><td><a href="infografico.html#bancos">SQL e bancos</a></td></tr>
+        <tr><td>App ou versão mobile do sistema</td><td>Programação Mobile I e II</td><td><a href="mobile.html">Mobile APK</a></td></tr>
+        <tr><td>API e publicação na nuvem</td><td>Programação Web III, Computação em Nuvem</td><td><a href="infografico.html#api">API REST</a></td></tr>
+        <tr><td>Diagramas e documento do projeto</td><td>Análise e Projeto de Sistemas, TCC</td><td>Seção TCC abaixo</td></tr>
+        <tr><td>Sensores/monitoração opcional no TCC</td><td>Sistemas Embarcados e IoT</td><td><a href="c.html">C</a> · <a href="cpp.html">C++</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- TCC -->
+<section id="tcc" class="card p-4 p-md-5 mb-4">
+  <span class="section-kicker">Disciplina 12 · Projeto Final</span>
+  <h2 class="section-title h3">TCC: a culminação da formação</h2>
+  <p class="fs-6 text-secondary">
+    O <strong>Trabalho de Conclusão de Curso</strong> reúne todas as disciplinas em um software funcional com relatório técnico.
+    É também o seu primeiro portfólio para estágio, emprego ou ingresso em Fatec/Universidade.
+  </p>
+
+  <h4 class="h5 fw-bold mt-4">Fase 1 — Cronograma em três marcos</h4>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="p-4 border rounded h-100" style="border-color:var(--cor-acento)!important">
+        <h6 class="fw-bold text-primary"><i class="bi bi-search me-2"></i>Fase 1: Ideia &amp; Escopo</h6>
+        <p class="small text-muted mb-0">Definição do tema, justificativa, problema real, pesquisa bibliográfica, requisitos funcionais e não funcionais, protótipo no Figma e MER das tabelas.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="p-4 border rounded h-100" style="border-color:var(--cor-acento)!important">
+        <h6 class="fw-bold text-success"><i class="bi bi-code-slash me-2"></i>Fase 2: Codificação &amp; Testes</h6>
+        <p class="small text-muted mb-0">Banco relacional (DDL + dados de teste), backend com CRUD e autenticação, frontend responsivo, testes de tela e ajustes de bug em commits semanais no GitHub.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="p-4 border rounded h-100" style="border-color:var(--cor-acento)!important">
+        <h6 class="fw-bold text-danger"><i class="bi bi-file-earmark-text me-2"></i>Fase 3: Artigo &amp; Defesa</h6>
+        <p class="small text-muted mb-0">Relatório técnico no padrão ABNT, anexos (código, diagramas, prints), slides da apresentação e ensaio geral da banca com versão offline gravada em vídeo.</p>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="h5 fw-bold mt-4">Fase 2 — Stack tecnológica sugerida (escolha uma por camada)</h4>
+  <div class="table-comp table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>Camada</th><th>Opções comuns no TCC da Etec</th><th>Página do Atlas</th></tr></thead>
+      <tbody>
+        <tr><td>Frontend</td><td>HTML5 + CSS3 + Bootstrap 5 + JavaScript (DOM/fetch)</td><td><a href="html.html">HTML</a> · <a href="css.html">CSS</a> · <a href="infografico.html#bootstrap">Bootstrap</a></td></tr>
+        <tr><td>Backend</td><td>Java Spring Boot · C# ASP.NET Core · PHP Laravel/nativo · Python Flask/FastAPI</td><td><a href="index.html">Java</a> · <a href="csharp.html">C#</a> · <a href="php.html">PHP</a> · <a href="python.html">Python</a></td></tr>
+        <tr><td>Banco</td><td>MySQL/MariaDB (mais comum), SQLite (projeto pequeno), PostgreSQL</td><td><a href="infografico.html#bancos">Bancos e SQL</a></td></tr>
+        <tr><td>Mobile (opcional)</td><td>Kotlin/Android Studio, Flutter, React Native/Expo, Kodular</td><td><a href="mobile.html">Mobile APK</a></td></tr>
+        <tr><td>Protocolo de dados</td><td>API REST com JSON e autenticação (sessão ou JWT)</td><td><a href="infografico.html#api">API</a> · <a href="infografico.html#json">JSON</a></td></tr>
+        <tr><td>Hospedagem</td><td>Front: Netlify/Vercel/GitHub Pages; Back+DB: Render, Supabase, Railway, XAMPP local na defesa</td><td><a href="infografico.html">Infográfico Web</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4 class="h5 fw-bold mt-4">Fase 3 — Estrutura do relatório (ABNT)</h4>
+  <div class="code-wrap">
+    <div class="code-label">sumario-tcc.md — modelo de sumário aceito pela maioria das Etecs</div>
+<pre><code class="language-markdown">1. INTRODUÇÃO
+   1.1 Contextualização do Problema (o dia a dia que o software resolve)
+   1.2 Justificativa da Solução (por que este projeto importa)
+   1.3 Objetivos Geral e Objetivos Específicos (verbos no infinitivo)
+2. REFERENCIAL TEÓRICO
+   2.1 Tecnologias Utilizadas (HTML, CSS, PHP/Java, MySQL, Bootstrap)
+   2.2 Conceitos de Engenharia de Software e Segurança da Informação
+   2.3 LGPD e tratamento de dados dos usuários
+3. METODOLOGIA
+   3.1 Metodologia Ágil (Scrum) e ferramentas usadas (GitHub, Figma)
+   3.2 Modelagem: DER, diagrama de casos de uso e de classes (UML)
+4. DESENVOLVIMENTO DO SISTEMA
+   4.1 Modelo do Banco de Dados (tabelas e relacionamentos)
+   4.2 Arquitetura em Camadas (front, backend, banco)
+   4.3 Telas e Regras de Negócio (prints acompanhados de explicação)
+5. TESTES E RESULTADOS
+6. CONSIDERAÇÕES FINAIS (lições aprendidas e melhorias futuras)
+7. REFERÊNCIAS BIBLIOGRÁFICAS (ABNT NBR 6023)
+ANEXOS: código fonte principal, diagramas completos, questionário com usuários</code></pre>
+  </div>
+
+  <h4 class="h5 fw-bold mt-4">Checklist antes da defesa</h4>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="explicacao-box tip">
+        <h6 class="fw-bold"><i class="bi bi-check2-circle me-1"></i>No software</h6>
+        <ul class="small mb-0">
+          <li>Todos os requisitos funcionais da proposta funcionando.</li>
+          <li>Cadastro, listagem, edição e exclusão principais testados.</li>
+          <li>Senhas com hash; inputs validados no servidor (não só no JS).</li>
+          <li>Backup do banco exportado em <code>.sql</code> e repositório no GitHub.</li>
+          <li>Versão offline gravada (vídeo ou build local) caso caia a internet.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="explicacao-box tip">
+        <h6 class="fw-bold"><i class="bi bi-check2-circle me-1"></i>No relatório e na fala</h6>
+        <ul class="small mb-0">
+          <li>Sumário, introdução, desenvolvimento e referências segundo ABNT.</li>
+          <li>Diagramas com legenda e fonte; tabelas numéricas e alinhadas.</li>
+          <li>Cada integrante domina todas as partes (a banca pergunta individual).</li>
+          <li>Slides curtos: problema, solução, demo, resultados e aprendizados.</li>
+          <li>Reserve 5–7 minutos para demonstração; deixe a fala para a banca.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="h5 fw-bold mt-4">Anotações rápidas que salvam a banca</h4>
+  <div class="padlet-wrap mt-2">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="sticky-note"><span class="pin"></span>
+          <h6>Escopo viável</h6>
+          <p>Prefira um sistema pequeno que funciona 100% a um projeto grande incompleto no dia da entrega.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="sticky-note"><span class="pin"></span>
+          <h6>Plano B na apresentação</h6>
+          <p>Tenha prints das telas e um vídeo gravado funcionando; se a internet cair, a defesa continua.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="sticky-note"><span class="pin"></span>
+          <h6>Todos entendem o código</h6>
+          <p>Divida o projeto por módulos, mas revisem em equipe: a banca faz perguntas individuais.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="sticky-note"><span class="pin"></span>
+          <h6>Nada de dados reais de clientes</h6>
+          <p>Use dados fictícios nos testes; a LGPD exige consentimento e cuidado com informações pessoais.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="sticky-note"><span class="pin"></span>
+          <h6>Commits com história</h6>
+          <p>O GitHub do projeto vira documentação: commits curtos e descritivos mostram a evolução à banca.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="sticky-note"><span class="pin"></span>
+          <h6>Errou a pergunta? Responda com honestidade</h6>
+          <p>“Não trabalhei com esse ponto, mas entendo que seria resolvido assim…” é melhor do que inventar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIBLIOGRAFIA / HABILIDADES / ENTREGAS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">Mapa de estudos: disciplina → página do Atlas → prática sugerida</h2>
+  <div class="table-comp table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>Disciplina</th><th>Página(s) do Atlas</th><th>Prática para entregar</th></tr></thead>
+      <tbody>
+        <tr><td>Projetos de TIC</td><td><a href="infografico.html#pilha">Pilha web</a> · <a href="grade.html">TCC</a></td><td>Canvas do projeto, pesquisa de requisitos, personas e wireframe no Figma.</td></tr>
+        <tr><td>Programação e Algoritmos</td><td><a href="python.html">Python</a> · <a href="c.html">C</a> · <a href="index.html">Java</a></td><td>Exercícios de vetores, matrizes e busca; 10 programas comentados no GitHub.</td></tr>
+        <tr><td>Sistemas Embarcados</td><td><a href="c.html">C / bitwise</a> · <a href="cpp.html">C++</a></td><td>Esboço de código para Arduino: leitura de sensor LCD e controle de LED.</td></tr>
+        <tr><td>Banco de Dados</td><td><a href="infografico.html#bancos">SQL + bancos</a> · <a href="php.html">PDO</a> · <a href="index.html">JDBC</a></td><td>DER normalizado até 3FN, script .sql com inserts e 15 consultas (JOIN, GROUP BY).</td></tr>
+        <tr><td>Programação Web</td><td><a href="html.html">HTML</a> · <a href="css.html">CSS/Bootstrap</a> · <a href="php.html">PHP</a> · <a href="infografico.html#api">API/JSON</a></td><td>Site institucional + painel CRUD com formulário, sessão e banco MySQL.</td></tr>
+        <tr><td>Análise e Projeto de Sistemas</td><td><a href="infografico.html#dom">DOM/fluxo</a> · TCC nesta página</td><td>Caso de uso, diagrama de classes e documentação de regras de negócio.</td></tr>
+        <tr><td>Projetos de DS</td><td><a href="index.html">Java/Spring</a> · <a href="csharp.html">C#/.NET</a></td><td>Protótipo funcional do TCC com arquitetura em camadas.</td></tr>
+        <tr><td>Desenvolvimento de Sistemas</td><td><a href="index.html">POO Java</a> · <a href="python.html">Flask/Django</a></td><td>Sistema backend com entidades, repositórios e testes unitários.</td></tr>
+        <tr><td>Aplicativos Mobile</td><td><a href="mobile.html">Kotlin/Flutter/RN</a> · <a href="infografico.html#bancos">Firebase/SQLite</a></td><td>App com 3 telas, persistência local e autenticação Firebase.</td></tr>
+        <tr><td>Computação em Nuvem</td><td><a href="infografico.html#api">API REST</a> · <a href="php.html">Hospedagem</a></td><td>Publicar API no Render/Infinite Free tier e site no Netlify/Vercel; cole Postman no README.</td></tr>
+        <tr><td>Conduta Profissional</td><td>—</td><td>Currículo, portfólio no GitHub, LinkedIn, entrega pontual e comunicação por e-mail profissional.</td></tr>
+        <tr><td>TCC</td><td>Seção dedicada abaixo</td><td>Sistema + relatório ABNT + apresentação de 10 min com defesa de 5 min.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">Bibliografia gratuita e ferramentas de apoio</h2>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <ul class="small mb-0">
+        <li><strong>MDN Web Docs</strong> — referência oficial de HTML, CSS e JavaScript (tradução pt-BR parcial).</li>
+        <li><strong>W3Schools / freeCodeCamp</strong> — tutoriais curtos com editor no navegador.</li>
+        <li><strong>Oracle Docs (Java)</strong> — <i>Learning the Java Language</i> e docs do Spring Boot.</li>
+        <li><strong>Microsoft Learn (C#/.NET)</strong> — módulos gratuitos com certificado de conclusão.</li>
+        <li><strong>Python Docs + Django/Flask tutoriais oficiais</strong> — comece pelo tutorial de 30 min do Django.</li>
+        <li><strong>DevDocs / Dash</strong> — todas as documentações offline unificadas em busca rápida.</li>
+      </ul>
+    </div>
+    <div class="col-md-6">
+      <ul class="small mb-0">
+        <li><strong>Figma</strong> — wireframes e protótipos de telas (web e mobile).</li>
+        <li><strong>Draw.io / Lucidchart</strong> — DER, casos de uso e diagrama de classes.</li>
+        <li><strong>GitHub + GitHub Pages</strong> — versionamento e hospedagem grátis do site estático.</li>
+        <li><strong>Postman / Insomnia</strong> — testar rotas da API antes de ligar o front.</li>
+        <li><strong>DBeaver / phpMyAdmin</strong> — clientes gráficos de banco, vários SGBDs.</li>
+        <li><strong>Notion / Obsidian</strong> — anotações do curso e portfólio de exercícios.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">Competências transversais cobradas no mercado</h2>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="explicacao-box tip h-100"><h6 class="fw-bold">Lógica e leitura de código</h6><p class="small mb-0">Legibilidade, nomes claros, comentários úteis e organização de pastas antes de ferramentas novas.</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box tip h-100"><h6 class="fw-bold">Trabalho em equipe e Git</h6><p class="small mb-0">Commits pequenos, branches, pull requests, code review e divisão de tarefas (Kanban Trello/Placa).</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box tip h-100"><h6 class="fw-bold">Resolução de problemas</h6><p class="small mb-0">Reproduzir erro, isolar o problema, pesquisar mensagem exata e documentar a solução no README.</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box tip h-100"><h6 class="fw-bold">Segurança básica</h6><p class="small mb-0">Senhas com hash, prepared statements, validação no servidor, HTTPS e tratamento de erros sem expõe dados internos.</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box tip h-100"><h6 class="fw-bold">Experiência do usuário</h6><p class="small mb-0">Navegação clara, foco em teclado, contraste, responsividade e mensagens de erro amigáveis.</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box tip h-100"><h6 class="fw-bold">Aprendizado contínuo</h6><p class="small mb-0">Repositório de estudos, um projeto por semestre e participação de comunidade (fóruns, eventos e lives técnicas).</p></div></div>
+  </div>
+</section>
+
+<!-- REFERENCIAS ABNT / CHECKLIST SOFTWARE -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">Referências no estilo ABNT (modelos prontos para copiar e ajustar)</h2>
+  <div class="code-wrap">
+    <div class="code-label">referencias.bib (formato textual usado no relatório)</div>
+<pre><code class="language-markdown">BEAN, Sally; GREENBERG, Beth. Coding for Beginners: Using Python.
+New York: Rosen Publishing, 2020.
+
+DEITEL, Paul; DEITEL, Harvey. Java: How to Program. 10. ed.
+São Paulo: Pearson, 2017.
+
+MARTIN, Robert C. Código Limpo: Habilidades Práticas do Software Profissional.
+Rio de Janeiro: Alta Books, 2020.
+
+W3SCHOOLS. HTML Tutorial. 2026. Disponível em:
+https://www.w3schools.com/html/. Acesso em: 1 dez. 2026.
+
+MOZILLA DEVELOPER NETWORK. Documentação da Web: HTML. 2026.
+Disponível em: https://developer.mozilla.org/pt-BR/docs/Web/HTML.
+Acesso em: 1 dez. 2026.
+
+BRASIL. Ministério da Educação. Base Nacional Comum Curricular:
+Competências para o Ensino Médio. Brasília: MEC, 2018.</code></pre>
+  </div>
+  <div class="row g-3 small">
+    <div class="col-lg-6">
+      <h6 class="fw-bold text-primary">Estrutura mínima do relatório</h6>
+      <ol class="mb-0">
+        <li>Capa e folha de rosto (com a banca e local/data).</li>
+        <li>Resumo e palavras-chave (3 a 5).</li>
+        <li>Introdução: problema, justificativa, objetivos geral e específicos.</li>
+        <li>Referencial teórico: linguagens, banco e metodologias usadas.</li>
+        <li>Metodologia: ferramentas, coleta de requisitos e fases de desenvolvimento.</li>
+        <li>Desenvolvimento: arquitetura, DER, telas com legenda e fluxos.</li>
+        <li>Resultados e discussão: testes, funcionalidades entregues e limitações.</li>
+        <li>Conclusão e referências; apêndices com scripts SQL e códigos-chave.</li>
+      </ol>
+    </div>
+    <div class="col-lg-6">
+      <h6 class="fw-bold text-primary">Checklist do software antes da banca</h6>
+      <ul class="mb-0">
+        <li>README com passo a passo de instalação e variáveis de ambiente.</li>
+        <li>Banco restaurável: arquivo <code>schema.sql</code> com estrutura e inserts.</li>
+        <li>Senhas hash; sem credenciais fixas no código.</li>
+        <li>Todas as rotas testadas no Postman/Insomnia (coleção exportada).</li>
+        <li>Front em 3 larguras de tela (celular, tablet, desktop).</li>
+        <li>Mensagens de erro amigáveis e validação no cliente e servidor.</li>
+        <li>Link público funcional ou vídeo de demonstração de 2–3 minutos.</li>
+        <li>Código versionado no GitHub com branches e commits organizados.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RUBRICA / ENTREGAS POR MODULO -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">Rubrica de avaliação do TCC (o que a banca costuma pontuar)</h2>
+  <div class="table-comp table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>Critério</th><th>Peso</th><th>Como entregar bem</th></tr></thead>
+      <tbody>
+        <tr><td>Relevância e problema definido</td><td>15%</td><td>Problema real da escola/comunidade; requisitos levantados com entrevistas ou questionário.</td></tr>
+        <tr><td>Modelo de banco (DER + SQL)</td><td>15%</td><td>Normalização 3FN, chaves estrangeiras, script executável e diagrama Draw.io.</td></tr>
+        <tr><td>Backend funcional (API/CRUD)</td><td>25%</td><td>Camadas separadas, validações, tratamento de erros, respostas JSON.</td></tr>
+        <tr><td>Frontend responsivo</td><td>20%</td><td>HTML semântico, CSS/Bootstrap, navegação consistente e telas mobile.</td></tr>
+        <tr><td>Código organizado e versionado</td><td>10%</td><td>Git no GitHub, commits por funcionalidade, nomes claros e README de execução.</td></tr>
+        <tr><td>Relatório ABNT</td><td>10%</td><td>Estrutura das normas, referências com capa/ficha/catalogação e citações.</td></tr>
+        <tr><td>Apresentação e defesa</td><td>5%</td><td>Slides curtos, demonstração ao vivo, tempo respeitado e respostas técnicas.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">Entregas sugeridas por módulo letivo</h2>
+  <div class="table-comp table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>Módulo</th><th>Entrega prática</th><th>Página de apoio</th></tr></thead>
+      <tbody>
+        <tr><td>Módulo I</td><td>12 exercícios de lógica (vetores, matrizes, funções) + diagramas de fluxo.</td><td><a href="python.html">Python</a> · <a href="c.html">C</a></td></tr>
+        <tr><td>Módulo II</td><td>Site estático do TCC com 5 páginas, formulário e layout responsivo.</td><td><a href="html.html">HTML</a> · <a href="css.html">CSS</a></td></tr>
+        <tr><td>Módulo III</td><td>CRUD web completo com MySQL: cadastro, listagem, edição e exclusão.</td><td><a href="php.html">PHP</a> · <a href="index.html">Java</a> · <a href="infografico.html#bancos">SQL</a></td></tr>
+        <tr><td>Módulo IV</td><td>App mobile conectado à API (cadastro offline ou online) + publicação do TCC.</td><td><a href="mobile.html">Mobile</a> · <a href="infografico.html#api">API</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="explicacao-box tip mt-3"><p class="mb-0 small"><strong>Portfólio no GitHub:</strong> crie um perfil com bio, foto e repositórios nomeados em inglês ou pt (ex.: <code>atlas-tcc</code>, <code>crud-php-mysql</code>). Cada repositório com README explicando objetivo, tecnologias, como rodar e print das telas. O currículo do técnico deve linkar esses repositórios e o LinkedIn.</p></div>
+</section>
+
+<!-- ROTEIRO FINAL -->
+<section class="card p-4 p-md-5 mb-0">
+  <h2 class="section-title h3">Roteiro do semestre: das aulas ao TCC</h2>
+  <div class="timeline">
+    <div class="timeline-item"><div><h6>Módulo I — Base</h6><p class="small mb-0">Projetos de TIC, Lógica/Algoritmos e introdução a banco; domine <a href="python.html">Python</a> ou <a href="c.html">C</a> e os comandos SQL básicos.</p></div></div>
+    <div class="timeline-item"><div><h6>Módulo II — Desenvolvimento</h6><p class="small mb-0">Web (HTML/CSS/JS), POO em Java/C#/Python e Mobile; monte pequenos CRUD conectados ao MySQL.</p></div></div>
+    <div class="timeline-item"><div><h6>Módulo III — Integração e TCC</h6><p class="small mb-0">Escolha tema, modele o banco, desenvolva o sistema completo, documente em ABNT e defenda com plano B testado.</p></div></div>
+    <div class="timeline-item"><div><h6>Após o curso</h6><p class="small mb-0">Organize os projetos em um portfólio no GitHub Pages, monte currículo (disciplina Conduta Profissional) e candidate-se a estágio de desenvolvimento.</p></div></div>
+  </div>
+  <div class="d-flex flex-wrap gap-2 mt-4">
+    <a class="btn btn-sm btn-outline-primary" href="index.html"><i class="bi bi-cup-hot me-1"></i>Java (página inicial)</a>
+    <a class="btn btn-sm btn-outline-success" href="infografico.html"><i class="bi bi-diagram-3-fill me-1"></i>Web Stack completo</a>
+    <a class="btn btn-sm btn-outline-info" href="mobile.html"><i class="bi bi-phone me-1"></i>Mobile APK</a>
+  </div>
+</section>
+
+</main>
+
+<div id="atlas-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

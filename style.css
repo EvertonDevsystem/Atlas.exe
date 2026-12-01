@@ -1,0 +1,396 @@
+/* ============================================================
+   ATLAS DEV — Folha de Estilos Compartilhada
+   Tema claro/escuro | Bootstrap 5.3 + componentes próprios
+   ============================================================ */
+
+:root {
+  --cor-primaria: #0f3d4d;
+  --cor-secundaria: #134e5e;
+  --cor-acento: #14b8a6;
+  --cor-acento-2: #0ea5e9;
+  --bg-body: #f8fafc;
+  --bg-card: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --bg-light-sec: #f1f5f9;
+  --border-card: rgba(0, 0, 0, 0.08);
+  --java: #e76f00;
+  --csharp: #9b4f96;
+  --python: #3776ab;
+  --c: #5b7db1;
+  --cpp: #649adf;
+  --html: #e34f26;
+  --css: #2965f1;
+  --php: #777bb3;
+  --mobile: #25a55f;
+  --web: #14b8a6;
+}
+
+[data-theme="dark"] {
+  --bg-body: #0b1120;
+  --bg-card: #1e293b;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --bg-light-sec: #0f172a;
+  --border-card: rgba(255, 255, 255, 0.1);
+}
+
+* { scroll-margin-top: 90px; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  scroll-behavior: smooth;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.bg-light { background-color: var(--bg-light-sec) !important; }
+.card {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-card);
+}
+.text-muted { color: var(--text-muted) !important; }
+a { color: var(--cor-acento); }
+
+/* ============ NAVBAR (injetada pelo app.js) ============ */
+.navbar-atlas {
+  background: rgba(10, 25, 36, 0.95) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(20, 184, 166, 0.28);
+  padding: 0.65rem 0;
+}
+.brand-badge {
+  background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+  color: #071921;
+  font-weight: 800;
+  padding: 0.38rem 0.8rem;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  box-shadow: 0 4px 14px rgba(20, 184, 166, 0.35);
+  transition: transform 0.2s ease;
+  text-decoration: none;
+}
+.brand-badge:hover { transform: translateY(-1px); }
+.navbar-atlas .nav-link {
+  color: #cbd5e1 !important;
+  font-weight: 600;
+  font-size: 0.84rem;
+  padding: 0.4rem 0.65rem !important;
+  border-radius: 8px;
+  margin: 0 1px;
+  transition: all 0.2s ease;
+}
+.navbar-atlas .nav-link:hover {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+.navbar-atlas .nav-link.active {
+  color: #071921 !important;
+  background: #14b8a6 !important;
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.4);
+}
+.btn-infografico {
+  background: linear-gradient(135deg, #14b8a6 0%, #06b6d4 100%);
+  color: #061820 !important;
+  font-weight: 700;
+  font-size: 0.82rem;
+  border: none;
+  border-radius: 999px;
+  padding: 0.42rem 0.9rem;
+  box-shadow: 0 4px 15px rgba(20, 184, 166, 0.35);
+  transition: all 0.22s ease;
+  white-space: nowrap;
+}
+.btn-infografico:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 20px rgba(20, 184, 166, 0.55);
+}
+
+/* ============ HERO ============ */
+.hero-bg {
+  background: linear-gradient(135deg, #0b2d39 0%, #114756 52%, #14b8a6 130%);
+  color: #fff;
+  padding: 5rem 0 4.2rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  background-image: radial-gradient(circle at 20% 50%, #fff 1px, transparent 1px),
+                    radial-gradient(circle at 80% 20%, #fff 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.hero-bg > .container { position: relative; z-index: 2; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+  border-radius: 999px; padding: 6px 16px; font-size: .8rem; font-weight: 600;
+  letter-spacing: .6px; text-transform: uppercase; margin-bottom: 20px;
+}
+.hero-badge i { color: #ffd166; }
+.btn-hero-primary {
+  background: #fff;
+  color: #0f3d4d;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  transition: all 0.22s ease;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-hero-primary:hover { background: #f0fdfa; color: #0b2d39; transform: translateY(-3px); }
+.btn-hero-outline {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-weight: 600;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 12px;
+  padding: 0.75rem 1.5rem;
+  backdrop-filter: blur(4px);
+  transition: all 0.22s ease;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-hero-outline:hover { background: rgba(255, 255, 255, 0.18); color: #fff; border-color: #fff; transform: translateY(-3px); }
+
+/* ============ TÍTULOS DE SEÇÃO ============ */
+.section-title { position: relative; display: inline-block; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+.section-title::after {
+  content: ''; position: absolute; left: 0; bottom: 0;
+  width: 60px; height: 4px; background: var(--cor-acento); border-radius: 2px;
+}
+.section-kicker {
+  display: inline-block; padding: 4px 14px; border-radius: 999px;
+  background: rgba(20,184,166,.1); color: var(--cor-acento);
+  font-size: .75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* ============ CARDS DE ESTATÍSTICA ============ */
+.stat-card { transition: transform 0.2s, box-shadow 0.2s; border-radius: 16px; }
+.stat-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(15, 61, 77, 0.15); }
+.stat-num { font-size: 2.2rem; font-weight: 800; color: var(--cor-acento); line-height: 1; }
+
+/* ============ CARDS DE TECNOLOGIA / MAPA DO ATLAS ============ */
+.tech-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  padding: 1.5rem;
+  height: 100%;
+  transition: all 0.25s ease;
+  text-decoration: none;
+  color: var(--text-main);
+  display: block;
+}
+.tech-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--cor-acento);
+  box-shadow: 0 16px 34px rgba(15, 61, 77, 0.18);
+  color: var(--text-main);
+}
+.tech-icon {
+  width: 54px; height: 54px; border-radius: 14px;
+  display: grid; place-items: center; font-size: 1.6rem; margin-bottom: 1rem;
+  color: #fff;
+}
+.tech-card h5 { font-weight: 700; margin-bottom: .4rem; }
+.tech-card p { font-size: .85rem; color: var(--text-muted); margin-bottom: .8rem; }
+.tech-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tech-tags span {
+  font-size: .7rem; padding: 3px 10px; border-radius: 999px;
+  background: var(--bg-light-sec); color: var(--text-muted); border: 1px solid var(--border-card);
+}
+
+/* ============ PAINÉIS DE CÓDIGO ============ */
+.code-wrap { position: relative; margin: 1.2rem 0; }
+.code-label {
+  font-size: .75rem; color: var(--text-muted); margin-bottom: .35rem;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-weight: 700; text-transform: uppercase; letter-spacing: .5px;
+  display: flex; align-items: center; gap: 8px;
+}
+.code-label::before { content: '●'; color: var(--cor-acento); }
+pre code { border-radius: 12px; font-size: 0.85rem; line-height: 1.65; }
+.btn-copy {
+  position: absolute; top: 2.1rem; right: 0.6rem; z-index: 5;
+  border-radius: 8px; font-size: .75rem;
+}
+[data-theme="dark"] pre { background: #0d1424 !important; }
+
+/* ============ CAIXAS DE EXPLICAÇÃO ============ */
+.explicacao-box {
+  background: var(--bg-light-sec);
+  border-left: 4px solid var(--cor-acento);
+  padding: 1.4rem 1.6rem;
+  margin: 1.4rem 0;
+  border-radius: 0 12px 12px 0;
+}
+.explicacao-box.warning { border-left-color: #f59e0b; background: rgba(245,158,11,.08); }
+.explicacao-box.danger  { border-left-color: #ef4444; background: rgba(239,68,68,.07); }
+.explicacao-box.tip     { border-left-color: #14b8a6; }
+
+/* ============ TABELAS COMPARATIVAS ============ */
+.table-comp { background: var(--bg-card); border-radius: 14px; overflow: hidden; }
+.table-comp th { background: var(--cor-primaria); color: #fff; font-weight: 600; }
+.table-comp td, .table-comp th { padding: .85rem 1rem; font-size: .88rem; border-color: var(--border-card); }
+.table-comp tbody tr:hover { background: var(--bg-light-sec); }
+
+/* ============ LINHA DO TEMPO / CRONOGRAMA ============ */
+.timeline { position: relative; padding-left: 34px; }
+.timeline::before {
+  content: ''; position: absolute; left: 11px; top: 6px; bottom: 6px;
+  width: 2px; background: var(--cor-acento); opacity: .35;
+}
+.timeline-item { position: relative; margin-bottom: 1.6rem; }
+.timeline-item::before {
+  content: ''; position: absolute; left: -29px; top: 6px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--cor-acento); box-shadow: 0 0 0 4px rgba(20,184,166,.2);
+}
+.timeline-item h6 { font-weight: 700; margin-bottom: .25rem; }
+
+/* ============ DISCIPLINAS DA GRADE ============ */
+.grade-card {
+  background: var(--bg-card); border: 1px solid var(--border-card);
+  border-radius: 16px; padding: 1.5rem; height: 100%; transition: all .25s ease;
+}
+.grade-card:hover { transform: translateY(-5px); border-color: var(--cor-acento); }
+.grade-num {
+  width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+  font-weight: 800; font-family: var(--font-display, 'Segoe UI');
+  background: linear-gradient(135deg, #14b8a6, #0ea5e9); color: #071921; margin-bottom: 1rem;
+}
+.grade-card h5 { font-weight: 700; margin-bottom: .5rem; }
+.grade-card .ementa { font-size: .85rem; color: var(--text-muted); }
+.pill {
+  display: inline-block; padding: 3px 11px; border-radius: 999px;
+  font-size: .72rem; font-weight: 600; margin: 2px 4px 2px 0;
+  background: var(--bg-light-sec); border: 1px solid var(--border-card); color: var(--text-muted);
+}
+.pill.acento { background: rgba(20,184,166,.12); color: var(--cor-acento); border-color: rgba(20,184,166,.3); }
+
+/* ============ FERRAMENTAS ============ */
+.tool-row {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 1rem; border-radius: 14px; background: var(--bg-card);
+  border: 1px solid var(--border-card); margin-bottom: .9rem; transition: all .2s;
+}
+.tool-row:hover { border-color: var(--cor-acento); transform: translateX(4px); }
+.tool-row .tool-ico {
+  width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
+  display: grid; place-items: center; font-size: 1.3rem; background: var(--bg-light-sec);
+}
+.tool-row h6 { margin-bottom: .2rem; font-weight: 700; }
+.tool-row p { font-size: .83rem; color: var(--text-muted); margin: 0; }
+
+/* ============ NOTAS / PADLET ============ */
+.padlet-wrap { background: rgba(244, 241, 234, 0.85); border-radius: 18px; padding: 2rem; }
+[data-theme="dark"] .padlet-wrap { background: #162032; }
+.sticky-note {
+  background: #fff9c4; padding: 1.2rem 1rem; border-radius: 6px;
+  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.15); transform: rotate(-1deg);
+  min-height: 140px; position: relative; transition: transform 0.18s;
+}
+.sticky-note:nth-child(even) { background: #c8e6c9; transform: rotate(1.2deg); }
+.sticky-note:nth-child(3n) { background: #bbdefb; transform: rotate(-0.7deg); }
+.sticky-note:hover { transform: rotate(0) scale(1.04); z-index: 2; }
+.sticky-note .pin {
+  position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+  width: 16px; height: 16px; background: #ef5350; border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+.sticky-note h6 { font-weight: 700; color: #1a1a1a; margin-bottom: 0.5rem; font-size: 0.95rem; }
+.sticky-note p { font-size: 0.82rem; color: #333; line-height: 1.45; margin: 0; }
+
+/* ============ REFERÊNCIAS ============ */
+.ref-card { border-left: 4px solid var(--cor-acento) !important; border-radius: 14px; transition: transform 0.2s; }
+.ref-card:hover { transform: translateY(-3px); }
+.ref-card a { text-decoration: none; font-weight: 600; }
+
+/* ============ ABAS / DETAILS ============ */
+details.ex-block {
+  background: var(--bg-card); border: 1px solid var(--border-card);
+  border-radius: 14px; margin-bottom: .9rem; overflow: hidden;
+}
+details.ex-block summary {
+  padding: 1rem 1.4rem; font-weight: 700; cursor: pointer; list-style: none;
+  display: flex; align-items: center; gap: 10px;
+}
+details.ex-block summary::-webkit-details-marker { display: none; }
+details.ex-block summary::before { content: '▸'; color: var(--cor-acento); transition: transform .2s; }
+details.ex-block[open] summary::before { transform: rotate(90deg); }
+details.ex-block .ex-body { padding: 0 1.4rem 1.3rem; }
+
+/* ============ BOTÃO VOLTAR AO TOPO ============ */
+#btnTopo {
+  position: fixed; bottom: 24px; right: 24px; z-index: 999; display: none;
+  border-radius: 50%; width: 46px; height: 46px;
+  background: var(--cor-acento); color: #071921; border: none;
+  box-shadow: 0 6px 18px rgba(20, 184, 166, 0.45); transition: transform 0.2s;
+}
+#btnTopo:hover { transform: translateY(-3px); }
+
+/* ============ FOOTER ============ */
+footer { background: #071b24; color: #9fb3ba; padding: 2.5rem 0 1.5rem; }
+footer a { color: #14b8a6; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+.footer-brand { font-weight: 800; color: #fff; font-size: 1.05rem; margin-bottom: .6rem; }
+
+/* ============ ÁRVORE DOM (infográfico) ============ */
+.dom-tree ul { list-style: none; padding-left: 1.3rem; border-left: 2px dashed #14b8a6; }
+.dom-node {
+  display: inline-block; padding: .25rem .6rem; margin: .2rem 0; border-radius: 6px;
+  background: #e0f7f4; color: #0f3d4d; font-family: monospace; font-weight: 700;
+  border: 1px solid #14b8a6; transition: .15s;
+}
+.dom-node:hover { background: #14b8a6; color: #fff; cursor: pointer; }
+.demo-frame { border: 2px dashed #14b8a6; border-radius: 12px; padding: 1rem; background: #f8fdfc; }
+
+/* ============ BADGES DE COR POR LINGUAGEM ============ */
+.lang-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+.dot-java { background: var(--java); } .dot-csharp { background: var(--csharp); }
+.dot-python { background: var(--python); } .dot-c { background: var(--c); }
+.dot-cpp { background: var(--cpp); } .dot-html { background: var(--html); }
+.dot-css { background: var(--css); } .dot-php { background: var(--php); }
+.dot-mobile { background: var(--mobile); } .dot-web { background: var(--web); }
+
+/* ============ SCROLLBAR ============ */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-body); }
+::-webkit-scrollbar-thumb { background: #14b8a666; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #14b8a6aa; }
+
+/* ============ PILARES DA POO ============ */
+.mini-pillar { background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 14px; padding: 1.15rem; height: 100%; transition: all .2s; }
+.mini-pillar:hover { border-color: var(--cor-acento); transform: translateY(-4px); }
+.mini-pillar i { font-size: 1.7rem; color: var(--cor-acento); display: block; margin-bottom: .6rem; }
+.mini-pillar h6 { font-weight: 700; }
+
+/* ============ BADGES DE LINGUAGEM EM CARDS ============ */
+.badge-lang { display:inline-block; padding:.35rem .8rem; border-radius:999px; color:#fff; font-size:.75rem; font-weight:700; }
+.badge-java { background: var(--java); } .badge-csharp { background: var(--csharp); }
+.badge-python { background: var(--python); } .badge-c { background: var(--c); }
+.badge-cpp { background: var(--cpp); } .badge-html { background: var(--html); }
+.badge-css { background: var(--css); } .badge-php { background: var(--php); }
+.badge-mobile { background: var(--mobile); } .badge-web { background: var(--web); }
+
+/* ============ DEMOS DE LAYOUT (Bootstrap / CSS) ============ */
+.demo-col { background: rgba(20,184,166,.12); border:1px dashed var(--cor-acento); border-radius:8px; padding:.8rem; text-align:center; font-size:.8rem; font-weight:600; }
+
+/* ============ RESPONSIVO ============ */
+@media (max-width: 860px) {
+  .hero-bg { padding: 3.5rem 0 3rem; }
+  section { padding: 3rem 0; }
+  .btn-copy { top: 1.9rem; }
+}

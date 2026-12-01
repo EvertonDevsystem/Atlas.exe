@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Dev: CSS3 — Referência Completa</title>
+<meta name="description" content="Guia de CSS3: seletores, box model, Flexbox, Grid, responsividade, animações, variáveis e Bootstrap.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div id="atlas-navbar"></div>
+
+<header class="hero-bg">
+  <div class="container">
+    <span class="hero-badge"><i class="bi bi-filetype-css"></i> Linguagem 07 · Visual · Layout · Responsividade</span>
+    <h1 class="display-4 fw-bold mb-3">CSS3: a <span class="text-info">pintura</span> da página web</h1>
+    <p class="lead opacity-90 mb-4" style="max-width:780px">
+      Cascading Style Sheets controlam cores, fontes, espaçamento, layout (Flexbox/Grid) e animações.
+      Separando o estilo do <a class="text-white fw-bold" href="html.html">HTML</a>, um arquivo CSS rearruma o site inteiro.
+    </p>
+    <div class="d-flex flex-wrap gap-3 mb-5">
+      <a href="#regras" class="btn-hero-primary"><i class="bi bi-palette me-2"></i>Entender as regras</a>
+      <a href="infografico.html#bootstrap" class="btn-hero-outline"><i class="bi bi-grid-3x3-gap me-2"></i>Bootstrap Grid</a>
+    </div>
+    <div class="row g-3 text-center">
+      <div class="col-6 col-md-3"><div class="stat-num">Cascata</div><div class="small opacity-75">prioridade das regras</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">Flex + Grid</div><div class="small opacity-75">os dois motores de layout</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">rem / em</div><div class="small opacity-75">unidades relativas acessíveis</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">@media</div><div class="small opacity-75">mobile-first responsivo</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+<!-- 1 -->
+<section class="card p-4 p-md-5 mb-4">
+  <span class="section-kicker"><span class="lang-dot dot-css"></span>Conceito</span>
+  <h2 class="section-title h3">1. O que é CSS e as três formas de aplicar</h2>
+  <p>
+    <strong>CSS (Cascading Style Sheets)</strong> define como os elementos HTML aparecem na tela. O nome <em>cascata</em>
+    significa que regras conflitantes vencem por: <strong>origem da folha, especificidade do seletor e ordem de escrita</strong>.
+  </p>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card p-3 h-100"><h6 class="fw-bold text-primary">1. Inline (evite)</h6>
+<pre><code class="language-html">&lt;p style="color:red"&gt;Texto&lt;/p&gt;</code></pre>
+      <p class="small text-muted mb-0">Só para correção pontual; mistura estilo com estrutura.</p></div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-3 h-100"><h6 class="fw-bold text-primary">2. Interno (<code>&lt;style&gt;</code>)</h6>
+<pre><code class="language-html">&lt;style&gt;
+  p { color: red; }
+&lt;/style&gt;</code></pre>
+      <p class="small text-muted mb-0">Funciona para páginas únicas de teste e protótipo rápido.</p></div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-3 h-100"><h6 class="fw-bold text-success">3. Externo (recomendado)</h6>
+<pre><code class="language-html">&lt;link rel="stylesheet"
+      href="assets/style.css"&gt;</code></pre>
+      <p class="small text-muted mb-0">Um arquivo CSS serve várias páginas; cache do navegador ajuda na velocidade.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 FERRAMENTAS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">2. Ferramentas do estilista web</h2>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-palette2"></i></div><div><h6>DevTools (F12 → Elements/Computed)</h6><p class="small">Teste cores, espaçamentos e tamanhos ao vivo; o painel Computed mostra o valor final aplicado pela cascata.</p></div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-emoji-sunglasses"></i></div><div><h6>Paletas e acessibilidade</h6><p class="small">Coolors, Adobe Color e Contrast Checker (WCAG): escolha cores com contraste mínimo AA (4.5:1 para texto).</p></div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-type"></i></div><div><h6>Tipografia</h6><p class="small">Google Fonts e Fontsource; fontes seguras do sistema como fallback: <code>font-family: 'Segoe UI', system-ui, sans-serif</code>.</p></div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-box"></i></div><div><h6>Frameworks prontos</h6><p class="small"><a href="infografico.html#bootstrap">Bootstrap</a> (componentes e Grid) e Tailwind CSS (classes utilitárias). Você aprende o CSS puro primeiro para depois acelerar com eles.</p></div></div>
+</section>
+
+<!-- 3 REGRAS -->
+<section id="regras" class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">3. Anatomia de uma regra e reset inicial</h2>
+  <div class="code-wrap">
+    <div class="code-label">style.css — comentários, regra e reset moderno</div>
+<pre><code class="language-css">/* ============ COMENTÁRIO DE BLOCO ============ */
+/* Estrutura:  seletor { propriedade: valor; }  */
+
+/* Reset: zera estilos padrão dos navegadores e padroniza a caixa */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;      /* padding e borda entram no width */
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.6;
+  background-color: #f8fafc;
+  color: #1e293b;
+}
+
+img, video {
+  max-width: 100%;             /* mídia nunca ultrapassa o container */
+  display: block;
+}</code></pre>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-6"><div class="explicacao-box tip"><h6 class="fw-bold">box-sizing: border-box</h6><p class="small mb-0">Sem ele, <code>width:200px</code> vira 240px com padding de 20px. Com border-box, tudo fica dentro da largura declarada.</p></div></div>
+    <div class="col-md-6"><div class="explicacao-box tip"><h6 class="fw-bold">Ordem importa</h6><p class="small mb-0">Quando dois seletores têm a mesma força, vence o que aparece por último no arquivo CSS.</p></div></div>
+  </div>
+</section>
+
+<!-- 4 SELETORES -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">4. Seletores: quem você quer estilizar</h2>
+  <div class="code-wrap">
+    <div class="code-label">seletores.css — tipos, classe, id, hierarquia e atributo</div>
+<pre><code class="language-css">/* Por TAG (afeta todos) */
+p { color: #334155; }
+
+/* Por CLASSE (reutilizável; HTML: class="botao") */
+.botao { padding: .6rem 1.2rem; border-radius: 10px; }
+.botao.secundario { background: #e2e8f0; }
+
+/* Por ID (único na página; HTML: id="menuPrincipal") */
+#menuPrincipal { position: sticky; top: 0; }
+
+/* Descendente: todo &lt;a&gt; dentro de &lt;nav&gt; */
+nav a { text-decoration: none; }
+
+/* Filho direto: apenas &lt;li&gt; filhos de &lt;ul class="menu"&gt; */
+.menu &gt; li { display: inline-block; }
+
+/* Atributo: links que abrem em nova aba */
+a[target="_blank"]::after { content: " ↗"; }
+
+/* Agrupamento de seletores */
+h1, h2, h3 { font-weight: 800; }</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Pseudo-classes e pseudo-elementos</div>
+<pre><code class="language-css">/* Pseudo-classes: estado do elemento */
+.botao:hover { transform: translateY(-2px); }
+.botao:focus-visible { outline: 3px solid #0ea5e9; }
+.item:nth-child(odd) { background: #f1f5f9; }   /* zebrado */
+a:visited { color: #7c3aed; }
+input:disabled { opacity: .5; }
+
+/* Pseudo-elementos: pedaço virtual do elemento */
+.titulo::before { content: "▸ "; color: #14b8a6; }
+.titulo::after  { content: ""; display: block; width: 60px; height: 3px; }
+input::placeholder { color: #94a3b8; font-style: italic; }
+
+/* :has() — estilizar o pai que contém certo filho (moderno) */
+.card:has(img) { padding: 0; overflow: hidden; }</code></pre>
+  </div>
+  <div class="table-comp table-responsive mt-3">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>Nível de força (especificidade)</th><th>Exemplo</th></tr></thead>
+      <tbody>
+        <tr><td>1 ponto — tag/pseudo-elemento</td><td><code>p</code>, <code>::before</code></td></tr>
+        <tr><td>10 pontos — classe, atributo, pseudo-classe</td><td><code>.botao</code>, <code>:hover</code>, <code>[type=email]</code></td></tr>
+        <tr><td>100 pontos — id</td><td><code>#menu</code></td></tr>
+        <tr><td>Força bruta (evite)</td><td><code>!important</code> — quebra a cascata; use só em emergência.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 5 CORES / VARIAVEIS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">5. Cores, variáveis customizadas e temas claro/escuro</h2>
+  <div class="code-wrap">
+    <div class="code-label">cores.css — formatos e variáveis (usadas neste próprio Atlas)</div>
+<pre><code class="language-css">:root {
+  /* Variáveis de tema: troque em um lugar só */
+  --cor-primaria: #0f3d4d;
+  --cor-acento: #14b8a6;
+  --bg-padrao: #f8fafc;
+  --texto: #1e293b;
+  --sucesso: #16a34a;
+  --alerta: #f59e0b;
+  --perigo: #ef4444;
+}
+
+body { background: var(--bg-padrao); color: var(--texto); }
+
+/* Formatos de cor */
+.exemplo-hex  { background: #14b8a6; }                 /* hexadecimal */
+.exemplo-rgb  { background: rgb(20, 184, 166); }
+.exemplo-rgba { background: rgba(20, 184, 166, 0.35); } /* alfa = transparência */
+.exemplo-hsl  { background: hsl(172, 76%, 40%); }       /* matiz/saturação/luminosidade */
+
+/* Tema escuro ativado por atributo do JavaScript */
+[data-theme="dark"] {
+  --bg-padrao: #0b1120;
+  --texto: #f1f5f9;
+}</code></pre>
+  </div>
+</section>
+
+<!-- 6 BOX MODEL -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">6. Box model: a caixa de cada elemento</h2>
+  <div class="row g-3 align-items-center">
+    <div class="col-lg-5">
+      <div class="code-wrap">
+        <div class="code-label">boxmodel.css</div>
+<pre><code class="language-css">.caixa {
+  width: 300px;
+  padding: 20px;          /* espaço interno (entre borda e conteúdo) */
+  border: 2px solid var(--cor-acento);
+  margin: 16px auto;      /* espaço externo; auto centraliza horizontalmente */
+  border-radius: 14px;
+  max-width: 90vw;        /* nunca passa de 90% da largura da tela */
+}
+
+.display-exemplos span { display: inline-block; }
+.escondido { display: none; }</code></pre>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="table-comp table-responsive">
+        <table class="table table-sm table-striped mb-0">
+          <thead><tr><th>Propriedade</th><th>Função</th></tr></thead>
+          <tbody>
+            <tr><td><code>content</code></td><td>O texto/imagem de fato.</td></tr>
+            <tr><td><code>padding</code></td><td>Respiro interno da caixa; valores: <code>10px 20px</code> (vertical horizontal) ou 4 lados no sentido horário.</td></tr>
+            <tr><td><code>border</code></td><td>Linha de contorno: espessura, estilo (solid/dashed/dotted) e cor.</td></tr>
+            <tr><td><code>margin</code></td><td>Distância entre esta caixa e as vizinhas; <code>auto</code> centraliza em bloco com largura.</td></tr>
+            <tr><td><code>display</code></td><td><code>block</code> (linha inteira), <code>inline</code> (apenas largura do conteúdo), <code>inline-block</code>, <code>flex</code>, <code>grid</code>, <code>none</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 TIPOGRAFIA -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">7. Tipografia e unidades de medida</h2>
+  <div class="code-wrap">
+    <div class="code-label">texto.css</div>
+<pre><code class="language-css">h1 {
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: clamp(1.8rem, 4vw + 1rem, 3.5rem);  /* fluido entre telas */
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+p {
+  font-size: 1rem;            /* 1rem = 16px padrão do navegador */
+  line-height: 1.7;
+  text-align: justify;
+  color: #475569;
+}
+
+.legenda { font-size: .85rem; color: #64748b; }
+
+/* Unidades:
+   px  = fixo; rem = relativo à raiz (acessibilidade);
+   em  = relativo ao pai;  %  = relativo ao container;
+   vw/vh = fração da largura/altura da tela */</code></pre>
+  </div>
+</section>
+
+<!-- 8 FLEXBOX -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">8. Flexbox: distribuir itens em uma linha/coluna</h2>
+  <div class="code-wrap">
+    <div class="code-label">flex.css — barra superior e cards responsivos</div>
+<pre><code class="language-css">.navbar {
+  display: flex;                    /* ativa o Flexbox no pai */
+  justify-content: space-between;  /* eixo principal: horizontal */
+  align-items: center;             /* eixo cruzado: vertical */
+  gap: 1rem;
+  padding: .8rem 1.2rem;
+  position: sticky;
+  top: 0;
+}
+
+.menu {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;                 /* quebra para a linha seguinte no celular */
+  list-style: none;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+.cards .card-item {
+  flex: 1 1 260px;                 /* cresce, encolhe, largura-base 260px */
+}</code></pre>
+  </div>
+  <div class="table-comp table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>Propriedade</th><th>Valores / efeito</th></tr></thead>
+      <tbody>
+        <tr><td><code>justify-content</code></td><td><code>flex-start, center, flex-end, space-between, space-around, space-evenly</code> (eixo principal).</td></tr>
+        <tr><td><code>align-items</code></td><td><code>stretch, center, flex-start, flex-end, baseline</code> (eixo cruzado).</td></tr>
+        <tr><td><code>flex-direction</code></td><td><code>row (padrão) | row-reverse | column | column-reverse</code>.</td></tr>
+        <tr><td><code>gap</code></td><td>Espaçamento entre os filhos sem margem manual.</td></tr>
+        <tr><td><code>flex: 1 1 260px</code></td><td><code>grow shrink basis</code>: crescer, encolher e largura-base.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="demo-frame mt-3">
+    <div class="d-flex flex-wrap gap-2 justify-content-center">
+      <span class="demo-col">item 1</span><span class="demo-col">item 2</span>
+      <span class="demo-col">item 3</span><span class="demo-col">item 4</span>
+    </div>
+    <p class="small text-center text-muted mb-0 mt-2">Demonstração real: esses blocos usam <code>display:flex; gap; justify-content:center; flex-wrap</code>.</p>
+  </div>
+</section>
+
+<!-- 9 GRID -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">9. CSS Grid: layout bidimensional (linhas e colunas juntas)</h2>
+  <div class="code-wrap">
+    <div class="code-label">grid.css — galeria e grade automática com minmax</div>
+<pre><code class="language-css">.grade-cards {
+  display: grid;
+  /* repete colunas que cabem no espaço, mín. 260px */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+/* Layout de página com áreas nomeadas */
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-areas:
+    "header header"
+    "aside  main"
+    "footer footer";
+  gap: 1rem;
+}
+.layout header { grid-area: header; }
+.layout aside  { grid-area: aside; }
+.layout main   { grid-area: main; }
+.layout footer { grid-area: footer; }
+
+/* Ajuste em telas pequenas: vira uma coluna só (ver @media adiante) */</code></pre>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">Quando usar qual?</h6><p class="small mb-0">Flexbox: barras, menus, sequência de itens. Grid: página inteira e grades de cards.</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold"><code>1fr</code></h6><p class="small mb-0">Fração do espaço disponível; <code>repeat(3, 1fr)</code> faz três colunas iguais.</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">Grid areas</h6><p class="small mb-0">Nomes visuais facilitam mover blocos no responsivo sem reorganizar o HTML.</p></div></div>
+  </div>
+  <div class="demo-frame mt-3">
+    <div class="row g-2">
+      <div class="col-12 col-md-8"><div class="demo-col" style="min-height:64px">main (col-md-8)</div></div>
+      <div class="col-12 col-md-4"><div class="demo-col" style="min-height:64px">aside (col-md-4)</div></div>
+    </div>
+    <p class="small text-muted text-center mt-2 mb-0">No Bootstrap (próxima página), esse mesmo layout usa <code>row</code> + <code>col-md-*</code>.</p>
+  </div>
+</section>
+
+<!-- 10 RESPONSIVO -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">10. Responsividade: mobile-first e media queries</h2>
+  <p>Comece o estilo para celular e só amplie para telas grandes com <code>@media (min-width: ...)</code>. O <code>&lt;meta viewport&gt;</code> no HTML é obrigatório.</p>
+  <div class="code-wrap">
+    <div class="code-label">responsivo.css</div>
+<pre><code class="language-css">/* Mobile-first: estilos padrão = celular */
+.layout { grid-template-columns: 1fr; }
+.menu { flex-direction: column; }
+
+/* Tablet a partir de 768px */
+@media (min-width: 768px) {
+  .layout { grid-template-columns: 220px 1fr; }
+  .menu { flex-direction: row; }
+}
+
+/* Desktop a partir de 1024px */
+@media (min-width: 1024px) {
+  .layout { grid-template-columns: 260px 1fr 260px; }
+  .container { max-width: 1140px; margin-inline: auto; }
+}
+
+/* Container queries: estilizar conforme o TAMANHO DO BLOCO, não da tela */
+.wrapper-card { container-type: inline-size; }
+@container (min-width: 420px) {
+  .card-interno { display: flex; align-items: center; gap: 1rem; }
+}</code></pre>
+  </div>
+</section>
+
+<!-- 11 VISUAL -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">11. Visual: sombras, cantos, vidro, transições e animações</h2>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">glass.css — efeito vidro e tipografia fluida</div>
+<pre><code class="language-css">.painel-vidro {
+  background: rgba(15, 61, 77, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 16px;
+  color: #fff;
+}
+
+.titulo-fluido {
+  font-size: clamp(1.75rem, 3vw + 1rem, 3.25rem);
+}
+
+.card-sombra {
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(15, 61, 77, .12);
+}</code></pre>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">animacoes.css — transição e keyframes</div>
+<pre><code class="language-css">.botao {
+  transition: transform .2s ease, box-shadow .2s ease, background .2s;
+}
+.botao:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(20,184,166,.35);
+}
+
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+.icone-flutuante {
+  animation: flutuar 3s ease-in-out infinite;
+}
+
+/* Transform e filter comuns */
+.girar { transform: rotate(45deg) scale(1.1); }
+.foto { filter: grayscale(20%) contrast(1.05); }</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 FRAMEWORKS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">12. Frameworks: Bootstrap e Tailwind (aceleração com responsabilidade)</h2>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="card p-3 h-100">
+        <h6 class="fw-bold text-primary"><i class="bi bi-bootstrap me-1"></i>Bootstrap 5</h6>
+        <p class="small text-muted">CSS com classes prontas: Grid (container/row/col), navbar, cards, botões, modais e tabelas. CDN: só duas tags <code>&lt;link&gt;</code>/<code>&lt;script&gt;</code>. Exemplos reais na página <a href="infografico.html#bootstrap">Infográfico → Bootstrap</a>.</p>
+<pre><code class="language-html">&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"&gt;</code></pre>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-3 h-100">
+        <h6 class="fw-bold text-success"><i class="bi bi-lightning-charge me-1"></i>Tailwind CSS</h6>
+        <p class="small text-muted">Classes utilitárias direto no HTML (<code>p-4 flex gap-2 text-center</code>). Exige build (Node); ótimo para designs personalizados. O domínio das propriedades CSS puras permite mudar de framework rápido.</p>
+<pre><code class="language-html">&lt;div class="p-4 flex gap-2 items-center rounded-xl bg-white shadow-sm"&gt;</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14. POSICIONAMENTO / UNIDADES / CHEATSHEETS / GLOSSARIO -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">14. Posicionamento, overflow e z-index (camadas da tela)</h2>
+  <div class="code-wrap">
+    <div class="code-label">posicionamento.css — os cinco valores de position</div>
+<pre><code class="language-css">.normal      { position: static; }  /* padrão; ignora top/left */
+.relativo    { position: relative; top: 8px; left: 8px; }
+.absoluto    { position: absolute; top: 0; right: 0; }
+.fixo        { position: fixed; bottom: 16px; right: 16px; }
+.adesivo     { position: sticky; top: 0; }
+
+.modal-fundo { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 1040; }
+.modal-card  { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1050; }
+
+.galeria     { overflow-x: auto; white-space: nowrap; }
+.cartao      { overflow: hidden; border-radius: 16px; }</code></pre>
+  </div>
+  <div class="table-comp table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>Unidade</th><th>Base de cálculo</th><th>Uso comum</th></tr></thead>
+      <tbody>
+        <tr><td><code>px</code></td><td>Pixel absoluto</td><td>Detalhes finos e ícones.</td></tr>
+        <tr><td><code>rem</code></td><td>Font-size da raiz (padrão 16px)</td><td>Espaçamentos e tipos que acompanham acessibilidade.</td></tr>
+        <tr><td><code>em</code></td><td>Font-size do elemento pai</td><td>Escala local dentro de componentes.</td></tr>
+        <tr><td><code>%</code></td><td>Proporção do elemento pai</td><td>Larguras de coluna e imagens fluidas.</td></tr>
+        <tr><td><code>vh / vw</code></td><td>1% da altura/largura da janela</td><td>Hero em tela cheia: <code>min-height: 100vh</code>.</td></tr>
+        <tr><td><code>clamp(min, ideal, max)</code></td><td>Escala fluida</td><td>Fontes responsivas: <code>clamp(1.5rem, 4vw, 2.8rem)</code>.</td></tr>
+        <tr><td><code>fr</code></td><td>Fração do espaço do Grid</td><td><code>grid-template-columns: 2fr 1fr;</code>.</td></tr>
+        <tr><td><code>ch</code></td><td>Largura do "0" da fonte</td><td>Limite de leitura de texto: <code>max-width: 65ch</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">15. Cheat-sheet: Flexbox e Grid lado a lado</h2>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="code-wrap h-100">
+        <div class="code-label">Flexbox — uma dimensão (linha ou coluna)</div>
+<pre><code class="language-css">.fila {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;   /* eixo principal */
+  align-items: center;       /* eixo cruzado */
+  flex-wrap: wrap;           /* quebra em telas pequenas */
+}
+.item { flex: 1 1 200px; }   /* cresce, encolhe, base */
+.item-destaque { flex-grow: 2; }</code></pre>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="code-wrap h-100">
+        <div class="code-label">Grid — duas dimensões (linhas e colunas)</div>
+<pre><code class="language-css">.grade {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.destaque {
+  grid-column: span 2;       /* ocupa duas colunas */
+  grid-row: span 2;
+}</code></pre>
+      </div>
+    </div>
+  </div>
+  <div class="table-comp table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>Situação</th><th>Escolha</th></tr></thead>
+      <tbody>
+        <tr><td>Barra de navegação horizontal, botões de ação, cards em linha</td><td>Flexbox</td></tr>
+        <tr><td>Página inteira com sidebar + conteúdo, mosaico de galeria</td><td>Grid</td></tr>
+        <tr><td>Centralizar um elemento no meio do cartão</td><td>Flexbox com justify/align center</td></tr>
+        <tr><td>Alinhar form em duas colunas com tamanhos fixos</td><td>Grid com áreas nomeadas</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">16. Glossário de CSS</h2>
+  <div class="table-comp table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>Termo</th><th>Significado prático</th></tr></thead>
+      <tbody>
+        <tr><td>Regra CSS</td><td>Conjunto seletor { propriedade: valor; }.</td></tr>
+        <tr><td>Herança</td><td>Texto, fonte e cor propagam-se aos filhos por padrão.</td></tr>
+        <tr><td>Especificidade</td><td>Prioridade: id (100) &gt; classe (10) &gt; tag (1); !important quebra a regra.</td></tr>
+        <tr><td>Box model</td><td>conteúdo → padding → border → margin (total width = soma).</td></tr>
+        <tr><td>Reset / Normalize</td><td>Folha que iguala o estilo padrão dos navegadores.</td></tr>
+        <tr><td>Variável customizada</td><td><code>--primaria: #0d6efd;</code> usada com <code>var(--primaria)</code>.</td></tr>
+        <tr><td>Media query</td><td>Regra aplicada só em largura/característica de mídia.</td></tr>
+        <tr><td>Mobile-first</td><td>Estilo base para celular; regras maiores com <code>min-width</code>.</td></tr>
+        <tr><td>Pseudo-classe</td><td><code>:hover, :focus, :nth-child(2n), :disabled</code>.</td></tr>
+        <tr><td>Pseudo-elemento</td><td><code>::before, ::after, ::placeholder, ::selection</code>.</td></tr>
+        <tr><td>Transition / Animation</td><td>Mudança suave de estado / sequência de keyframes.</td></tr>
+        <tr><td>Transform</td><td>rotate, scale, translate, skew sem reposicionar o layout.</td></tr>
+        <tr><td>Gradient / Shadow / Filter</td><td>Fundos em degradê, sombras e filtros visuais.</td></tr>
+        <tr><td>Framework</td><td>Bootstrap (componentes prontos) ou Tailwind (classes utilitárias).</td></tr>
+        <tr><td>Preprocessador</td><td>Sass/Less: variáveis, aninhamento e mixins compilados para CSS.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- MEDIA QUERIES / PSEUDO TABELA -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">Media queries e pseudo-elementos de consulta</h2>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="code-wrap h-100">
+        <div class="code-label">responsivo-fluxo.css (mobile-first)</div>
+<pre><code class="language-css">.grade { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+
+/* ≥576px: duas colunas */
+@media (min-width: 576px) { .grade { grid-template-columns: repeat(2, 1fr); } }
+/* ≥992px: quatro colunas */
+@media (min-width: 992px) { .grade { grid-template-columns: repeat(4, 1fr); } }
+
+/* orientação em paisagem com pouca altura */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero { padding: 1rem; }
+}
+
+/* impressão: esconde menus e botões */
+@media print {
+  .navbar, .botao, .rodape { display: none !important; }
+  body { color: #000; background: #fff; }
+  a[href]::after { content: " (" attr(href) ")"; font-size: .8em; }
+}</code></pre>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="table-comp table-responsive">
+        <table class="table table-sm table-striped mb-0">
+          <thead><tr><th>Pseudo-classe / elemento</th><th>Quando aplica</th></tr></thead>
+          <tbody>
+            <tr><td><code>:hover</code></td><td>Ponteiro sobre o elemento.</td></tr>
+            <tr><td><code>:focus</code> / <code>:focus-visible</code></td><td>Foco de teclado/clicável.</td></tr>
+            <tr><td><code>:active</code></td><td>No momento do clique pressionado.</td></tr>
+            <tr><td><code>:first-child</code> / <code>:last-child</code></td><td>Primeiro / último filho do pai.</td></tr>
+            <tr><td><code>:nth-child(2n)</code></td><td>Elementos pares (zebra na tabela).</td></tr>
+            <tr><td><code>:not(.classe)</code></td><td>Tudo que não corresponde ao seletor.</td></tr>
+            <tr><td><code>::before</code> / <code>::after</code></td><td>Conteúdo virtual antes/depois (ícones, setas).</td></tr>
+            <tr><td><code>::placeholder</code></td><td>Texto de ajuda dentro de input.</td></tr>
+            <tr><td><code>::selection</code></td><td>Trecho selecionado pelo usuário (cor da marcação).</td></tr>
+            <tr><td><code>::marker</code></td><td>Bullet da lista (<code>ul/li::marker</code>).</td></tr>
+            <tr><td><code>:root</code></td><td>Elemento raiz (<code>html</code>); ideal para variáveis de tema.</td></tr>
+            <tr><td><code>:disabled</code> / <code>:checked</code></td><td>Estado de campos de formulário.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXEMPLOS COMPLETOS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">Exemplos completos reutilizáveis</h2>
+
+  <h5 class="fw-bold text-primary mt-2">Cartão glassmorphism com hover</h5>
+  <div class="code-wrap">
+    <div class="code-label">card-glass.css + estrutura</div>
+<pre><code class="language-css">.card-glass {
+  padding: 1.5rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.card-glass:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}</code></pre>
+  </div>
+
+  <h5 class="fw-bold text-primary mt-4">Tema escuro por variáveis com troca de classe</h5>
+  <div class="code-wrap">
+    <div class="code-label">tema.css</div>
+<pre><code class="language-css">:root {
+  --fundo: #f8fafc;
+  --superficie: #ffffff;
+  --texto: #0f172a;
+  --muted: #64748b;
+  --primaria: #0d6efd;
+  --borda: #e2e8f0;
+}
+[data-theme="dark"] {
+  --fundo: #0b1220;
+  --superficie: #131c2e;
+  --texto: #e2e8f0;
+  --muted: #94a3b8;
+  --primaria: #60a5fa;
+  --borda: #24334d;
+}
+body { background: var(--fundo); color: var(--texto); }
+.superficie { background: var(--superficie); border: 1px solid var(--borda); }
+.botao { background: var(--primaria); color: #fff; padding: .6rem 1.2rem; border-radius: .6rem; }</code></pre>
+  </div>
+
+  <h5 class="fw-bold text-primary mt-4">Tabela responsiva sem quebrar o layout</h5>
+  <div class="code-wrap">
+    <div class="code-label">tabela-mobile.css</div>
+<pre><code class="language-css">.tabela-wrap { overflow-x: auto; }
+.tabela-wrap table { min-width: 640px; width: 100%; border-collapse: collapse; }
+.tabela-wrap th, .tabela-wrap td { padding: .75rem 1rem; border-bottom: 1px solid var(--borda); }
+
+@media (max-width: 575.98px) {
+  .tabela-wrap th { display: none; }
+  .tabela-wrap td { display: flex; justify-content: space-between; gap: 1rem; }
+  .tabela-wrap td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--muted);
+  }
+}</code></pre>
+  </div>
+
+  <h5 class="fw-bold text-primary mt-4">Menu hambúrguer CSS puro (sem JavaScript)</h5>
+  <div class="code-wrap">
+    <div class="code-label">menu-css.css</div>
+<pre><code class="language-css">.menu input { display: none; }
+.icone { display: none; font-size: 1.6rem; cursor: pointer; }
+
+@media (max-width: 767.98px) {
+  .icone { display: block; }
+  .lista { display: none; flex-direction: column; gap: .75rem; }
+  .menu input:checked ~ .lista { display: flex; }
+}
+@media (min-width: 768px) {
+  .lista { display: flex; gap: 1.5rem; list-style: none; }</code></pre>
+  </div>
+</section>
+
+<!-- 13 EXERCICIOS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">13. Exercícios e roteiro</h2>
+  <div class="row g-3">
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-primary"><i class="bi bi-mortarboard me-1"></i>Básico</h6>
+      <ol class="small">
+        <li>Crie um arquivo <code>style.css</code> e troque a cor de todos os parágrafos e títulos da sua página.</li>
+        <li>Monte um menu horizontal com <code>display:flex; gap</code> e estado <code>:hover</code>.</li>
+        <li>Centralize um cartão de perfil com <code>margin:auto</code> e <code>max-width</code>.</li>
+        <li>Crie 5 variáveis de cor em <code>:root</code> e aplique no fundo, texto e botões.</li>
+      </ol>
+    </div>
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-success"><i class="bi bi-tools me-1"></i>Intermediário</h6>
+      <ol class="small">
+        <li>Galeria com Grid <code>auto-fit minmax(220px, 1fr)</code> e gap.</li>
+        <li>Página com <code>@media</code>: sidebar vira lista embaixo no celular.</li>
+        <li>Botão com transição de cor e levantamento no hover/focus.</li>
+        <li>Cartão glassmorphism com <code>backdrop-filter: blur()</code>.</li>
+      </ol>
+    </div>
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-danger"><i class="bi bi-rocket-takeoff me-1"></i>Projeto</h6>
+      <ol class="small">
+        <li>Reestruture a página HTML do seu TCC com CSS próprio (reset + variáveis + flex/grid).</li>
+        <li>Adicione modo claro/escuro trocando as variáveis em <code>[data-theme]</code> (igual este site).</li>
+        <li>Transforme o layout com Bootstrap e compare com a versão pura.</li>
+        <li>Publique em GitHub Pages e meça o Lighthouse (performance/acessibilidade/SEO).</li>
+      </ol>
+    </div>
+  </div>
+  <div class="timeline mt-4">
+    <div class="timeline-item"><div><h6>1. Seletores e box model</h6><p class="small mb-0">entrar na cascata, classes e espaçamentos; use o DevTools para inspecionar.</p></div></div>
+    <div class="timeline-item"><div><h6>2. Tipografia e cores</h6><p class="small mb-0">unidades relativas, variáveis e contraste WCAG.</p></div></div>
+    <div class="timeline-item"><div><h6>3. Flexbox e Grid</h6><p class="small mb-0">pratique com layouts de navbar, cards e página toda.</p></div></div>
+    <div class="timeline-item"><div><h6>4. Responsivo + animações + framework</h6><p class="small mb-0">media queries, transições e Bootstrap na página <a href="infografico.html#bootstrap">Infográfico</a>.</p></div></div>
+  </div>
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    <a class="btn btn-sm btn-outline-primary" href="php.html"><i class="bi bi-filetype-php me-1"></i>Próximo: PHP</a>
+    <a class="btn btn-sm btn-outline-success" href="html.html"><i class="bi bi-filetype-html me-1"></i>Voltar: HTML5</a>
+    <a class="btn btn-sm btn-outline-info" href="infografico.html"><i class="bi bi-diagram-3-fill me-1"></i>Bootstrap · DOM · API</a>
+  </div>
+</section>
+
+</main>
+
+<div id="atlas-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

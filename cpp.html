@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Dev: C++ — Referência Completa</title>
+<meta name="description" content="Guia de C++ moderno: STL, smart pointers, templates, concepts, ranges, Qt e games com exemplos e ferramentas.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div id="atlas-navbar"></div>
+
+<header class="hero-bg">
+  <div class="container">
+    <span class="hero-badge"><i class="bi bi-speedometer2"></i> Linguagem 05 · Performance Extrema · Games · Desktop</span>
+    <h1 class="display-4 fw-bold mb-3">C++: C com <span class="text-info">poder de OOP e STL</span></h1>
+    <p class="lead opacity-90 mb-4" style="max-width:780px">
+      Compatível com quase todo código C, adiciona orientação a objetos, templates e a Biblioteca Padrão (STL).
+      Unreal Engine, Qt, navegadores e sistemas críticos escolhem C++ por velocidade e controle de memória.
+    </p>
+    <div class="d-flex flex-wrap gap-3 mb-5">
+      <a href="#ambiente-cpp" class="btn-hero-primary"><i class="bi bi-tools me-2"></i>Compilar C++ moderno</a>
+      <a href="c.html" class="btn-hero-outline"><i class="bi bi-cpu me-2"></i>Base: Linguagem C</a>
+    </div>
+    <div class="row g-3 text-center">
+      <div class="col-6 col-md-3"><div class="stat-num">1985</div><div class="small opacity-75">Bjarne Stroustrup, Bell Labs</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">STL</div><div class="small opacity-75">vector, map, algoritmos prontos</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">Unreal</div><div class="small opacity-75">engine de games AAA em C++</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">RAII</div><div class="small opacity-75">limpeza automática de recursos</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+<!-- 1 -->
+<section class="card p-4 p-md-5 mb-4">
+  <span class="section-kicker"><span class="lang-dot dot-cpp"></span>Visão geral</span>
+  <h2 class="section-title h3">1. O que é o C++ e como ele se relaciona com o C</h2>
+  <p>
+    <strong>C++</strong> nasceu como "C with Classes": é quase um superconjunto do <a href="c.html">C</a>, que acrescenta
+    classes, herança, polimorfismo, templates, exceções e a <strong>STL (Standard Template Library)</strong>.
+    O programador continua controlando a memória, mas com ferramentas mais seguras (<code>std::vector</code>, smart pointers).
+  </p>
+  <div class="table-comp table-responsive">
+    <table class="table table-striped mb-0">
+      <thead><tr><th>Recurso</th><th>C</th><th>C++</th></tr></thead>
+      <tbody>
+        <tr><td>Entrada/saída</td><td><code>printf/scanf</code></td><td><code>cin/cout</code> (tipado) ou printf</td></tr>
+        <tr><td>Texto</td><td><code>char[]</code> + string.h</td><td><code>std::string</code> com métodos</td></tr>
+        <tr><td>Estruturas de dados</td><td>Vetores fixos + malloc</td><td><code>vector, map, set</code> (STL)</td></tr>
+        <tr><td>Orientação a objetos</td><td>Não (simulada com structs)</td><td>Classes, herança, virtual, interfaces</td></tr>
+        <tr><td>Segurança de memória</td><td>malloc/free manual</td><td>RAII + <code>unique_ptr/shared_ptr</code></td></tr>
+        <tr><td>Compilação</td><td><code>gcc</code></td><td><code>g++</code> (ou clang++)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 2 AMBIENTE -->
+<section id="ambiente-cpp" class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">2. Ambiente de desenvolvimento</h2>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-hammer"></i></div><div>
+    <h6>g++ (GCC) / clang++ / MSVC</h6><p>Linux: <code>sudo apt install g++</code>. Windows: MSYS2/MinGW ou Visual Studio Build Tools. macOS: Xcode Command Line Tools traz clang++.</p>
+  </div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-pc-display-horizontal"></i></div><div>
+    <h6>IDEs: Visual Studio 2022, CLion, Code::Blocks, VS Code (C/C++ Extension Pack)</h6><p>Visual Studio é referência para Unreal e Windows; CLion é pago mas poderoso; Code::Blocks e VS Code funcionam para o curso técnico.</p>
+  </div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-git"></i></div><div>
+    <h6>CMake (build moderno)</h6><p>Projetos reais usam CMake para organizar múltiplos arquivos e dependências (Qt, SFML, Boost). Exemplo: <code>cmake -B build &amp;&amp; cmake --build build</code>.</p>
+  </div></div>
+  <div class="code-wrap">
+    <div class="code-label">Terminal — compilar com padrão moderno</div>
+<pre><code class="language-bash">g++ main.cpp -o app -std=c++23 -Wall -Wextra -O2
+./app
+# projetos com vários arquivos:
+g++ src/*.cpp -o app -std=c++23 -lsfml-graphics -lsfml-window</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">main.cpp — primeiro programa</div>
+<pre><code class="language-cpp">#include &lt;iostream&gt;   // biblioteca de E/S do C++
+#include &lt;string&gt;
+
+int main() {
+    std::cout &lt;&lt; "Olá, C++! ⚡\n";
+
+    std::string nome;
+    std::cout &lt;&lt; "Digite seu nome: ";
+    std::getline(std::cin, nome);           // lê a linha inteira com espaços
+    std::cout &lt;&lt; "Seja bem-vindo(a), " &lt;&lt; nome &lt;&lt; "!\n";
+
+    return 0;
+}</code></pre>
+  </div>
+</section>
+
+<!-- 3 TIPOS / STRINGS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">3. Tipos, inferência, referências e <code>std::string</code></h2>
+  <div class="code-wrap">
+    <div class="code-label">Fundamentos.cpp</div>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;   // evita escrever std:: toda hora (em projetos grandes evite)
+
+int main() {
+    int idade = 17;
+    double nota = 8.5;
+    bool ativo = true;
+    char letra = 'A';
+    const double PI = 3.14159;       // imutável
+
+    auto salario = 2500.0;          // deduzido como double
+    auto texto = string("Atlas");    // deduzido como std::string
+
+    // Referência: apelido que ALTERA a variável original (diferente de ponteiro cru)
+    int valor = 10;
+    int &amp;ref = valor;
+    ref = 99;
+    cout &lt;&lt; valor &lt;&lt; "\n";          // 99
+
+    string curso = "Desenvolvimento";
+    cout &lt;&lt; curso.size() &lt;&lt; "\n";
+    cout &lt;&lt; curso.substr(0, 11) &lt;&lt; "\n";     // pedaço
+    cout &lt;&lt; (curso.find("env") != string::npos ? "achou\n" : "não achou\n");
+    return 0;
+}</code></pre>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">auto</h6><p class="small mb-0">O compilador deduce o tipo; deixe explícito quando o tipo importar para o aprendizado.</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">T&amp; ref</h6><p class="small mb-0">Referência é um apelido seguro; usada em parâmetros para não copiar objetos grandes.</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box warning mb-0"><h6 class="fw-bold">const</h6><p class="small mb-0">Marque o que não deve mudar; o compilador apita se você tentar alterar.</p></div></div>
+  </div>
+</section>
+
+<!-- 4 CONTROLE -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">4. Decisões e repetições (mesma lógica do C, sintaxe similar)</h2>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">if, switch e for com inicialização</div>
+<pre><code class="language-cpp">double media = 6.8;
+
+if (media &gt;= 7.0) cout &lt;&lt; "Aprovado\n";
+else if (media &gt;= 5.0) cout &lt;&lt; "Recuperação\n";
+else cout &lt;&lt; "Reprovado\n";
+
+int opcao = 2;
+switch (opcao) {
+    case 1: cout &lt;&lt; "Novo\n"; break;
+    case 2: cout &lt;&lt; "Buscar\n"; break;
+    default: cout &lt;&lt; "Sair\n";
+}
+
+// for com múltiplas variáveis e range-for (C++11)
+for (int i = 1; i &lt;= 5; ++i) cout &lt;&lt; i &lt;&lt; " ";
+
+vector&lt;string&gt; nomes = {"Ana", "Bruno"};
+for (const auto&amp; nome : nomes) cout &lt;&lt; nome &lt;&lt; "\n";</code></pre>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">while, do-while, break/continue e lambda</div>
+<pre><code class="language-cpp">int contador = 3;
+while (contador &gt; 0) {
+    cout &lt;&lt; contador-- &lt;&lt; " ";
+}
+
+// Lambda: função anônima capturando variáveis
+auto somar = [](int a, int b) { return a + b; };
+cout &lt;&lt; somar(4, 5) &lt;&lt; "\n";
+
+int multiplicador = 10;
+auto dobrarEMultiplicar = [multiplicador](int x) {
+    return x * 2 * multiplicador;
+};
+cout &lt;&lt; dobrarEMultiplicar(3) &lt;&lt; "\n";   // 60</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 FUNÇÕES E TEMPLATES -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">5. Funções, sobrecarga e templates genéricos</h2>
+  <div class="code-wrap">
+    <div class="code-label">Templates.cp — uma função que serve para qualquer tipo</div>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+// Sobrecarga de função
+int somar(int a, int b) { return a + b; }
+double somar(double a, double b) { return a + b; }
+
+// Template: tipo T genérico
+template &lt;typename T&gt;
+T maior(T a, T b) {
+    return (a &gt; b) ? a : b;
+}
+
+int main() {
+    cout &lt;&lt; maior(10, 20) &lt;&lt; "\n";          // int
+    cout &lt;&lt; maior(3.14, 2.71) &lt;&lt; "\n";      // double
+    cout &lt;&lt; maior(string("abc"), string("abd")) &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+  </div>
+</section>
+
+<!-- 6 POO -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">6. Programação Orientada a Objetos em C++</h2>
+  <div class="code-wrap">
+    <div class="code-label">Produto.hpp e main.cpp — classe, encapsulamento e herança</div>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Produto {
+private:                          // encapsulamento
+    string nome;
+    double preco;
+public:
+    // Construtor
+    Produto(string n, double p) : nome(move(n)), preco(p) {}
+
+    virtual ~Produto() = default;  // destrutor virtual para herança
+
+    string getNome() const { return nome; }
+    double getPreco() const { return preco; }
+
+    // virtual = polimorfismo: a versão da filha é chamada via ponteiro/base
+    virtual double desconto() const { return preco; }
+
+    virtual void exibir() const {
+        cout &lt;&lt; nome &lt;&lt; " -&gt; R$ " &lt;&lt; desconto() &lt;&lt; "\n";
+    }
+};
+
+class Livro : public Produto {
+public:
+    Livro(string n, double p) : Produto(move(n), p) {}
+    double desconto() const override { return getPreco() * 0.9; }
+    void exibir() const override {
+        cout &lt;&lt; "[Livro] " &lt;&lt; getNome() &lt;&lt; " R$ " &lt;&lt; desconto() &lt;&lt; "\n";
+    }
+};
+
+int main() {
+    Produto* itens[] = {
+        new Produto("Mouse", 120),
+        new Livro("C++ Moderno", 90)
+    };
+    for (const auto* item : itens) item-&gt;exibir();
+    for (auto* item : itens) delete item;
+    return 0;
+}</code></pre>
+  </div>
+  <div class="row g-3 mt-2">
+    <div class="col-md-3"><div class="mini-pillar"><i class="bi bi-shield-lock"></i><h6>public / private / protected</h6><p class="small mb-0">Controle de acesso dos membros da classe.</p></div></div>
+    <div class="col-md-3"><div class="mini-pillar"><i class="bi bi-diagram-3"></i><h6>Herança pública</h6><p class="small mb-0"><code>class Livro : public Produto</code> reaproveita membros.</p></div></div>
+    <div class="col-md-3"><div class="mini-pillar"><i class="bi bi-arrows-move"></i><h6>virtual / override</h6><p class="small mb-0">Métodos sobrescritos resolvem em tempo de execução.</p></div></div>
+    <div class="col-md-3"><div class="mini-pillar"><i class="bi bi-box-arrow-in-up"></i><h6>struct vs class</h6><p class="small mb-0">struct começa pública (dados); class começa privada (comportamento).</p></div></div>
+  </div>
+</section>
+
+<!-- 7 STL -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">7. STL: contêineres e algoritmos prontos</h2>
+  <div class="code-wrap">
+    <div class="code-label">STL.cpp — vector, map, set e algoritmos</div>
+<pre><code class="language-cpp">#include &lt;vector&gt;
+#include &lt;unordered_map&gt;
+#include &lt;set&gt;
+#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    // vector: array que cresce sozinho
+    vector&lt;int&gt; nums = {5, 2, 8, 1, 4};
+    nums.push_back(10);
+    sort(nums.begin(), nums.end());
+    bool existe = binary_search(nums.begin(), nums.end(), 8);
+
+    // unordered_map: chave -&gt; valor (hash table)
+    unordered_map&lt;string, int&gt; idade = {{"Ana", 17}, {"Bruno", 16}};
+    idade["Carla"] = 18;
+    for (const auto&amp; [aluno, anos] : idade)   // structured binding (C++17)
+        cout &lt;&lt; aluno &lt;&lt; " = " &lt;&lt; anos &lt;&lt; "\n";
+
+    // set: valores únicos e ordenados
+    set&lt;string&gt; tags = {"cpp", "stl", "cpp"};
+    cout &lt;&lt; "Tags únicas: " &lt;&lt; tags.size() &lt;&lt; "\n";
+
+    // transform + filter com lambda
+    vector&lt;int&gt; pares;
+    copy_if(nums.begin(), nums.end(), back_inserter(pares),
+            [](int n) { return n % 2 == 0; });
+    return 0;
+}</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Ranges (C++20) — pipeline funcional estilo LINQ</div>
+<pre><code class="language-cpp">#include &lt;vector&gt;
+#include &lt;ranges&gt;
+#include &lt;iostream&gt;
+
+int main() {
+    vector&lt;int&gt; v = {1, 2, 3, 4, 5, 6};
+    auto pares = v | std::views::filter([](int n) { return n % 2 == 0; })
+                   | std::views::transform([](int n) { return n * n; });
+    for (int valor : pares) std::cout &lt;&lt; valor &lt;&lt; " ";  // 4 16 36
+}</code></pre>
+  </div>
+  <div class="table-comp table-responsive mt-3">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>Contêiner / algoritmo</th><th>Quando usar</th></tr></thead>
+      <tbody>
+        <tr><td><code>vector&lt;T&gt;</code></td><td>Lista geral; iteração e acesso por índice rápidos.</td></tr>
+        <tr><td><code>map / unordered_map</code></td><td>Busca por chave; map ordena, unordered_map é mais rápido.</td></tr>
+        <tr><td><code>set / unordered_set</code></td><td>Garantir elementos únicos.</td></tr>
+        <tr><td><code>sort / find / count / accumulate</code></td><td>Algoritmos genéricos do <code>&lt;algorithm&gt;</code> e <code>&lt;numeric&gt;</code>.</td></tr>
+        <tr><td><code>stack / queue / priority_queue</code></td><td>Pilha, fila e fila de prioridade.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 8 SMART POINTERS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">8. Memória moderna: smart pointers e RAII</h2>
+  <p>Em vez de <code>new/delete</code> manual, use ponteiros inteligentes que liberam a memória automaticamente quando saem de escopo (princípio <strong>RAII</strong>).</p>
+  <div class="code-wrap">
+    <div class="code-label">SmartPtrs.cpp</div>
+<pre><code class="language-cpp">#include &lt;memory&gt;
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+struct Conexao {
+    Conexao()  { std::cout &lt;&lt; "Aberta\n"; }
+    ~Conexao() { std::cout &lt;&lt; "Fechada automaticamente\n"; }
+    void enviar(const std::string&amp; msg) { std::cout &lt;&lt; msg &lt;&lt; "\n"; }
+};
+
+int main() {
+    // unique_ptr: dono único da memória (leve, padrão na maioria dos casos)
+    auto conexao = std::make_unique&lt;Conexao&gt;();
+    conexao-&gt;enviar("Olá do unique_ptr");
+
+    // shared_ptr: vários donos; libera quando o último morre
+    auto compartilhado = std::make_shared&lt;int&gt;(42);
+    auto copia = compartilhado;
+    std::cout &lt;&lt; "Contagem de donos: " &lt;&lt; compartilhado.use_count() &lt;&lt; "\n";
+
+    // Ao sair do escopo, tudo é destruído na ordem inversa — sem leak.
+    return 0;
+}</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">expected (C++23) — retorno de erro sem exceção</div>
+<pre><code class="language-cpp">#include &lt;expected&gt;
+#include &lt;string&gt;
+#include &lt;iostream&gt;
+
+std::expected&lt;double, std::string&gt; dividir(double a, double b) {
+    if (b == 0.0) return std::unexpected("Divisão por zero");
+    return a / b;
+}
+
+int main() {
+    auto resultado = dividir(10, 0);
+    if (resultado) std::cout &lt;&lt; *resultado;
+    else std::cout &lt;&lt; resultado.error();
+}</code></pre>
+  </div>
+</section>
+
+<!-- 9 MODERNOS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">9. Recursos modernos (C++11 → C++23) que vale conhecer</h2>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">optional, structured bindings, concepts</div>
+<pre><code class="language-cpp">#include &lt;optional&gt;
+#include &lt;concepts&gt;
+#include &lt;map&gt;
+
+std::optional&lt;double&gt; buscarNota(const std::string&amp; nome) {
+    if (nome == "Ana") return 9.2;
+    return std::nullopt;          // ausência sem ponteiro nulo
+}
+
+// Concepts: restringe template a tipos numéricos
+template &lt;std::integral T&gt;
+T dobro(T x) { return x * 2; }
+
+auto [chave, valor] = std::map&lt;int, std::string&gt;{{1, "um"}}.begin()-&gt;*begin();</code></pre>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">std::println (C++23), strings literais e módulos</div>
+<pre><code class="language-cpp">#include &lt;print&gt;
+#include &lt;string&gt;
+using namespace std::literals;
+
+int main() {
+    std::println("Olá, {}! Versão {}", "C++", 23);
+    auto texto = "literal comum";        // const char*
+    auto nome = "std::string"s;          // com sufixo s vira string
+    std::println("Tamanho: {}", nome.size());
+}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 FERRAMENTAS / ONDE -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">10. Ferramentas do ecossistema e onde usar</h2>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-controller"></i></div><div><h6>Games: Unreal Engine, SFML, SDL2, Raylib</h6><p class="small">Unreal usa C++ pesadamente; SFML/SDL/Raylib são ótimos para aprender 2D com janela, áudio e teclado.</p></div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-window-sidebar"></i></div><div><h6>Desktop: Qt Framework, Dear ImGui</h6><p class="small">Qt cria apps multiplataforma (Windows/Linux/macOS) com widgets e QML; ImGui é interface imediata para ferramentas e editores.</p></div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-box"></i></div><div><h6>Bibliotecas: Boost, fmt, nlohmann/json, spdlog</h6><p class="small">Boost estende a STL; nlohmann/json trabalha a troca de dados JSON (veja a <a href="infografico.html#json">página JSON</a>).</p></div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-wrench"></i></div><div><h6>Build e qualidade: CMake, Ninja, Conan, CTest, sanitizers</h6><p class="small">CMake organiza dependências; <code>-fsanitize=address,undefined</code> detecta lixo de memória em teste.</p></div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-cpu"></i></div><div><h6>Embarcado e alto desempenho</h6><p class="small">Firmware avançado (ESP32 com Arduino-C++), sistemas de tempo real, compiladores, navegadores (Chrome/V8) e bancos (PostgreSQL tem partes em C).</p></div></div>
+</section>
+
+<!-- 12. CMAKE / QT / STL DETALHADO / GLOSSARIO -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">12. CMake moderno: build profissional com várias pastas</h2>
+  <div class="code-wrap">
+    <div class="code-label">CMakeLists.txt — projeto desktop com Qt dependência opcional</div>
+<pre><code class="language-cmake">cmake_minimum_required(VERSION 3.25)
+project(SistemaDesktop LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# biblioteca própria com as regras de negócio
+add_library(regras
+    src/Aluno.cpp
+    src/Repositorio.cpp
+)
+target_include_directories(regras PUBLIC include)
+
+# executável principal
+add_executable(app src/main.cpp)
+target_link_libraries(app PRIVATE regras)
+
+# testes com GoogleTest
+enable_testing()
+add_subdirectory(tests)
+
+# instalação em /usr/local/bin ou pasta de instalação do Windows
+install(TARGETS app DESTINATION bin)</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Terminal Linux/Windows (PowerShell)</div>
+<pre><code class="language-bash">cmake -B build -S .
+cmake --build build --config Release
+./build/app          # Linux/macOS
+build\Release\app.exe # Windows</code></pre>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">13. STL: algoritmos e contêineres de consulta rápida</h2>
+  <div class="table-comp table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>Contêiner / Algoritmo</th><th>Quando usar</th></tr></thead>
+      <tbody>
+        <tr><td><code>vector&lt;T&gt;</code></td><td>Lista dinâmica padrão; acesso aleatório O(1).</td></tr>
+        <tr><td><code>map&lt;K,V&gt;</code> / <code>unordered_map</code></td><td>Dicionário chave→valor; segundo é mais rápido em média.</td></tr>
+        <tr><td><code>set&lt;T&gt;</code> / <code>unordered_set</code></td><td>Conjunto sem duplicados e busca rápida.</td></tr>
+        <tr><td><code>stack / queue / priority_queue</code></td><td>Pilha, fila e fila de prioridade (heap).</td></tr>
+        <tr><td><code>algorithm: sort, find, count, max_element</code></td><td>Operações genéricas sobre qualquer faixa.</td></tr>
+        <tr><td><code>lower_bound / upper_bound</code></td><td>Busca binária em faixa ordenada.</td></tr>
+        <tr><td><code>for_each, transform, remove_if</code></td><td>Processamento funcional da faixa.</td></tr>
+        <tr><td><code>numeric: accumulate, iota, gcd</code></td><td>Somas, preenchimentos e matemática de faixa.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">stl_avancado.cpp — sort personalizado, map e ranges</div>
+<pre><code class="language-cpp">#include &lt;vector&gt;
+#include &lt;map&gt;
+#include &lt;algorithm&gt;
+#include &lt;ranges&gt;
+#include &lt;iostream&gt;
+
+struct Aluno { std::string nome; double nota; };
+
+int main() {
+    std::vector&lt;Aluno&gt; turma = {{"Ana", 9.0}, {"Beto", 6.5}, {"Caio", 7.8}};
+
+    // ordenar por nota decrescente
+    std::ranges::sort(turma, std::greater{}, &amp;Aluno::nota);
+
+    // só aprovados, extrair nomes, imprimir
+    for (const auto&amp; a : turma
+         | std::views::filter([](const Aluno&amp; x){ return x.nota &gt;= 7.0; })
+         | std::views::transform(&amp;Aluno::nome)) {
+        std::cout &lt;&lt; a &lt;&lt; '\n';
+    }
+
+    std::map&lt;std::string, int&gt; contagem;
+    for (char c : "banana") contagem[std::string(1, c)]++;
+    for (auto [letra, qtd] : contagem)
+        std::cout &lt;&lt; letra &lt;&lt; " = " &lt;&lt; qtd &lt;&lt; '\n';
+}</code></pre>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">14. Qt: interface gráfica em C++ (app desktop profissional)</h2>
+  <div class="code-wrap">
+    <div class="code-label">main_qt.cpp — janela com botão e contador</div>
+<pre><code class="language-cpp">#include &lt;QApplication&gt;
+#include &lt;QPushButton&gt;
+#include &lt;QLabel&gt;
+#include &lt;QVBoxLayout&gt;
+
+int main(int argc, char* argv[]) {
+    QApplication app(argc, argv);
+
+    auto* janela = new QWidget;
+    auto* rotulo = new QLabel("Clique 0 vezes");
+    auto* botao  = new QPushButton("Clique aqui");
+    int cliques = 0;
+
+    QObject::connect(botao, &amp;QPushButton::clicked, [&amp;]() {
+        rotulo-&gt;setText("Clique " + QString::number(++cliques) + " vezes");
+    });
+
+    auto* layout = new QVBoxLayout(janela);
+    layout-&gt;addWidget(rotulo);
+    layout-&gt;addWidget(botao);
+    janela-&gt;resize(280, 120);
+    janela-&gt;show();
+
+    return app.exec();
+}</code></pre>
+  </div>
+  <p class="small text-secondary">Qt usa sinais e slots (equivalente a eventos), compila para Windows, Linux e macOS com o mesmo código. Outras opções desktop: Dear ImGui (jogos/ferramentas), wxWidgets, GTKmm.</p>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">15. Glossário de C++</h2>
+  <div class="table-comp table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>Termo</th><th>Significado prático</th></tr></thead>
+      <tbody>
+        <tr><td>Compilação separada</td><td>Arquivos .cpp viram .obj e depois são linkados em um executável.</td></tr>
+        <tr><td>Linker</td><td>Liga objetos e bibliotecas; erros de "unresolved symbol" acontecem aqui.</td></tr>
+        <tr><td>STL</td><td>Biblioteca padrão com contêineres, algoritmos e iteradores.</td></tr>
+        <tr><td>Iterador</td><td>Ponteiro genérico que navega em vector, map, string etc.</td></tr>
+        <tr><td>RAII</td><td>Recurso é liberado automaticamente quando o objeto sai de escopo.</td></tr>
+        <tr><td>Smart pointer</td><td><code>unique_ptr / shared_ptr</code> liberam heap sem <code>delete</code>.</td></tr>
+        <tr><td>Template</td><td>Código genérico que funciona com qualquer tipo (<code>vector&lt;T&gt;</code>).</td></tr>
+        <tr><td>Constexpr / consteval</td><td>Cálculo em tempo de compilação, sem custo em execução.</td></tr>
+        <tr><td>Move semantics</td><td><code>std::move</code> transfere recursos em vez de copiar (eficiência).</td></tr>
+        <tr><td>Name mangling</td><td>O compilador emblaí nomes para suportar sobrecarga de funções.</td></tr>
+        <tr><td>ABI</td><td>Compatibilidade binária entre bibliotecas compiladas com versões diferentes.</td></tr>
+        <tr><td>Unreal Engine</td><td>Jogos AAA em C++ com Blueprint visual sobre a camada nativa.</td></tr>
+        <tr><td>CMake / Ninja / Make</td><td>Geradores e executores de build (scripts de compilação).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- EXERCICIOS RESOLVIDOS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">Exercícios resolvidos comentados</h2>
+
+  <h5 class="fw-bold text-primary mt-2"><i class="bi bi-layers me-2"></i>Básico — stack genérica com template</h5>
+  <div class="code-wrap">
+    <div class="code-label">pilha.hpp</div>
+<pre><code class="language-cpp">#include &lt;vector&gt;
+#include &lt;stdexcept&gt;
+
+template &lt;typename T&gt;
+class Pilha {
+    std::vector&lt;T&gt; itens;
+public:
+    void empilhar(T valor) { itens.push_back(std::move(valor)); }
+
+    T desempilhar() {
+        if (itens.empty()) throw std::runtime_error("Pilha vazia");
+        T topo = std::move(itens.back());
+        itens.pop_back();
+        return topo;
+    }
+
+    bool vazia() const noexcept { return itens.empty(); }
+};
+
+// uso: Pilha&lt;int&gt; numeros; Pilha&lt;std::string&gt; textos;</code></pre>
+  </div>
+
+  <h5 class="fw-bold text-primary mt-4"><i class="bi bi-table me-2"></i>Intermediário — vector com algoritmos da STL</h5>
+  <div class="code-wrap">
+    <div class="code-label">dados.cpp</div>
+<pre><code class="language-cpp">#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;numeric&gt;
+
+int main() {
+    std::vector&lt;int&gt; valores{9, 2, 7, 1, 8, 3};
+
+    std::sort(valores.begin(), valores.end());
+    auto achado = std::binary_search(valores.begin(), valores.end(), 7);
+
+    int soma = std::accumulate(valores.begin(), valores.end(), 0);
+    long acima = std::count_if(valores.begin(), valores.end(),
+                               [](int x){ return x &gt;= 5; });
+
+    std::cout &lt;&lt; "ordenado: ";
+    for (int x : valores) std::cout &lt;&lt; x &lt;&lt; ' ';
+    std::cout &lt;&lt; "\n7 existe? " &lt;&lt; achado
+              &lt;&lt; "\nsoma=" &lt;&lt; soma &lt;&lt; " &gt;=5: " &lt;&lt; acima &lt;&lt; '\n';
+}</code></pre>
+  </div>
+
+  <h5 class="fw-bold text-primary mt-4"><i class="bi bi-shield-check me-2"></i>Avançado — RAII com lock de mutex (threads em C++)</h5>
+  <div class="code-wrap">
+    <div class="code-label">contador.cpp</div>
+<pre><code class="language-cpp">#include &lt;thread&gt;
+#include &lt;mutex&gt;
+#include &lt;vector&gt;
+#include &lt;iostream&gt;
+
+std::mutex cadeado;
+long contador = 0;
+
+void incrementar(int vezes) {
+    for (int i = 0; i &lt; vezes; ++i) {
+        std::lock_guard&lt;std::mutex&gt; guard(cadeado); // trava no construtor
+        ++contador;                                   // destravada no fim do escopo
+    }
+}
+
+int main() {
+    std::vector&lt;std::thread&gt; threads;
+    for (int t = 0; t &lt; 4; ++t)
+        threads.emplace_back(incrementar, 25000);
+
+    for (auto&amp; t : threads) t.join();
+    std::cout &lt;&lt; "Resultado: " &lt;&lt; contador &lt;&lt; '\n'; // 100000 exato
+}</code></pre>
+  </div>
+</section>
+
+<!-- 11 EXERCICIOS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">11. Exercícios e roteiro de estudo</h2>
+  <div class="row g-3">
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-primary"><i class="bi bi-mortarboard me-1"></i>Básico</h6>
+      <ol class="small">
+        <li>Calculadora com menu <code>switch</code> usando <code>cin/cout</code>.</li>
+        <li>Converta um vetor de <code>int</code> para <code>vector&lt;int&gt;</code> e ordene com <code>sort</code>.</li>
+        <li>Contador de palavras de uma string com <code>stringstream</code>.</li>
+        <li>Use <code>optional</code> para buscar uma nota inexistente e trate o <code>nullopt</code>.</li>
+      </ol>
+    </div>
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-success"><i class="bi bi-tools me-1"></i>Intermediário</h6>
+      <ol class="small">
+        <li>Classe <code>Conta</code> com construtor, <code>depositar/sacar</code> e <code>exibir()</code> virtual.</li>
+        <li>Catálogo de produtos em <code>vector&lt;unique_ptr&lt;Produto&gt;&gt;</code> com filtro por preço.</li>
+        <li>Agenda: <code>map&lt;string, string&gt;</code> de contatos, buscar, adicionar e remover.</li>
+        <li>Leia um CSV com <code>ifstream</code> e grave o relatório com <code>ofstream</code>.</li>
+      </ol>
+    </div>
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-danger"><i class="bi bi-rocket-takeoff me-1"></i>Projeto</h6>
+      <ol class="small">
+        <li>Jogo 2D com Raylib/SFML: movimento, colisão e placar.</li>
+        <li>App de lista de tarefas em Qt ou ImGui persistindo em JSON.</li>
+        <li>Simulador de fila de banco com <code>queue</code> e prioridade com <code>priority_queue</code>.</li>
+        <li>Use conceitos do C na disciplina de embarcados: veja a <a href="grade.html">grade</a>.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="timeline mt-4">
+    <div class="timeline-item"><div><h6>1. Domine o C primeiro</h6><p class="small mb-0">Ponteiros, arrays, funções e arquivos em <a href="c.html">Linguagem C</a>.</p></div></div>
+    <div class="timeline-item"><div><h6>2. Sintaxe e STL do C++</h6><p class="small mb-0"><code>string, vector, map, sort, lambda</code>. Referência: <code>cplusplus.com</code> e <code>learncpp.com</code> (gratuito e excelente).</p></div></div>
+    <div class="timeline-item"><div><h6>3. POO e memória moderna</h6><p class="small mb-0">classes, herança, <code>unique_ptr/shared_ptr</code>, RAII.</p></div></div>
+    <div class="timeline-item"><div><h6>4. Escolha uma trilha</h6><p class="small mb-0">games (SFML/Unreal), desktop (Qt) ou desempenho (processamento de dados, IoT avançado).</p></div></div>
+  </div>
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    <a class="btn btn-sm btn-outline-primary" href="html.html"><i class="bi bi-filetype-html me-1"></i>Próximo: HTML5</a>
+    <a class="btn btn-sm btn-outline-success" href="c.html"><i class="bi bi-cpu me-1"></i>Voltar: Linguagem C</a>
+    <a class="btn btn-sm btn-outline-info" href="infografico.html"><i class="bi bi-diagram-3-fill me-1"></i>Web Stack</a>
+  </div>
+</section>
+
+</main>
+
+<div id="atlas-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

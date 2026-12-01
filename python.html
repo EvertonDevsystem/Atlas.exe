@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Dev: Python — Referência Completa</title>
+<meta name="description" content="Guia de Python 3: sintaxe, POO, collections, pip, pandas, Django/Flask, automação e exemplos práticos.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div id="atlas-navbar"></div>
+
+<header class="hero-bg">
+  <div class="container">
+    <span class="hero-badge"><i class="bi bi-filetype-py"></i> Linguagem 03 · Dados · IA · Automação · Backend</span>
+    <h1 class="display-4 fw-bold mb-3">Python: a linguagem <span class="text-info">mais versátil</span> do mundo</h1>
+    <p class="lead opacity-90 mb-4" style="max-width:780px">
+      Sintaxe limpa com indentação, tipagem dinâmica e uma quantidade enorme de bibliotecas:
+      web, dados, inteligência artificial, automação e scripts que resolvem o dia a dia.
+    </p>
+    <div class="d-flex flex-wrap gap-3 mb-5">
+      <a href="#ambiente-py" class="btn-hero-primary"><i class="bi bi-tools me-2"></i>Instalar e rodar Python</a>
+      <a href="infografico.html" class="btn-hero-outline"><i class="bi bi-diagram-3-fill me-2"></i>API · JSON · Bancos</a>
+    </div>
+    <div class="row g-3 text-center">
+      <div class="col-6 col-md-3"><div class="stat-num">1991</div><div class="small opacity-75">Criado por Guido van Rossum</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">500k+</div><div class="small opacity-75">pacotes no PyPI</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">#1</div><div class="small opacity-75">em dados, IA e ensino</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">REPL</div><div class="small opacity-75">teste código linha a linha</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+<!-- 1 -->
+<section class="card p-4 p-md-5 mb-4">
+  <span class="section-kicker"><span class="lang-dot dot-python"></span>Visão geral</span>
+  <h2 class="section-title h3">1. O que é o Python e onde ele brilha</h2>
+  <p>
+    <strong>Python 3</strong> é uma linguagem de alto nível, interpretada, com tipagem dinâmica forte e sintaxe que
+    usa <strong>indentação (espaços/tabulação)</strong> para delimitar blocos — o que força um código limpo e legível.
+    É a porta de entrada mais comum para iniciantes e ao mesmo tempo a ferramenta principal de profissionais de dados e IA.
+  </p>
+  <div class="row g-3 mt-2">
+    <div class="col-md-3"><div class="mini-pillar"><i class="bi bi-bar-chart-line"></i><h6>Dados &amp; IA</h6><p class="small mb-0">pandas, NumPy, scikit-learn, PyTorch e TensorFlow para análise e modelos.</p></div></div>
+    <div class="col-md-3"><div class="mini-pillar"><i class="bi bi-globe2"></i><h6>Web Backend</h6><p class="small mb-0">Django e Flask constroem APIs e sites completos rapidamente.</p></div></div>
+    <div class="col-md-3"><div class="mini-pillar"><i class="bi bi-robot"></i><h6>Automação</h6><p class="small mb-0">Scripts que organizam arquivos, raspam sites, automatizam tarefas repetitivas.</p></div></div>
+    <div class="col-md-3"><div class="mini-pillar"><i class="bi bi-terminal"></i><h6>Scripts e ferramentas</h6><p class="small mb-0">CLI, testes, CI/CD, integrações e prototipagem rápida.</p></div></div>
+  </div>
+</section>
+
+<!-- 2 AMBIENTE -->
+<section id="ambiente-py" class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">2. Ambiente de desenvolvimento</h2>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-download"></i></div><div>
+    <h6>Python (python.org/downloads)</h6><p>No Windows marque <strong>"Add python.exe to PATH"</strong> na instalação. No Linux/macOS costuma vir instalado; use <code>python3 --version</code>.</p>
+  </div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-pc-display-horizontal"></i></div><div>
+    <h6>VS Code + extensão Python (Microsoft) e Pylance</h6><p>Autocomplete, linter, depuração com breakpoints e terminal integrado. Outras opções: PyCharm Community, IDLE (vem com o Python) e Jupyter Lab.</p>
+  </div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-box-seam"></i></div><div>
+    <h6>pip e ambientes virtuais (venv)</h6><p>Cada projeto pode ter suas próprias versões de biblioteca, sem bagunçar o sistema.</p>
+    <div class="code-wrap mt-2"><div class="code-label">Terminal — criar projeto e instalar pacotes</div>
+<pre><code class="language-bash">python --version                  # ou python3 --version
+mkdir meu_projeto &amp;&amp; cd meu_projeto
+python -m venv .venv              # cria ambiente virtual
+# Windows:  .venv\Scripts\activate
+# Linux/macOS: source .venv/bin/activate
+pip install requests pandas flask # baixa do PyPI
+pip freeze &gt; requirements.txt     # salva as versões do projeto
+pip install -r requirements.txt   # reproduz em outra máquina</code></pre>
+    </div>
+  </div></div>
+  <div class="code-wrap">
+    <div class="code-label">OlaMundo.py — primeiro programa</div>
+<pre><code class="language-python"># Comentário de uma linha
+"""Docstring: comentário de bloco
+usada para documentar funções e arquivos."""
+
+nome = input("Digite seu nome: ")   # entrada de texto
+print(f"Olá, {nome}! Bem-vindo ao Python 🐍")
+print("Python roda com:", end=" ")
+import sys
+print(sys.version.split()[0])</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Terminal — executar o programa e usar o REPL</div>
+<pre><code class="language-bash">python OlaMundo.py        # executa o arquivo
+python                    # entra no REPL: digite &gt;&gt;&gt; 2 + 2 e veja a resposta
+exit()                    # sai do REPL</code></pre>
+  </div>
+</section>
+
+<!-- 3 TIPOS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">3. Variáveis, tipos de dados e type hints</h2>
+  <p>O tipo é <strong>inferido</strong> quando você atribui valor; não há declaração prévia de tipo, mas o Python 3 aceita anotações (<em>type hints</em>) para clareza e IDEs.</p>
+  <div class="table-comp table-responsive">
+    <table class="table table-striped mb-0">
+      <thead><tr><th>Tipo</th><th>Exemplo</th><th>Observação</th></tr></thead>
+      <tbody>
+        <tr><td><code>int</code></td><td><code>idade = 17</code></td><td>Inteiros sem limite de tamanho.</td></tr>
+        <tr><td><code>float</code></td><td><code>nota = 8.5</code></td><td>Ponto flutuante de precisão dupla.</td></tr>
+        <tr><td><code>bool</code></td><td><code>matriculado = True</code></td><td><code>True / False</code> com letra maiúscula.</td></tr>
+        <tr><td><code>str</code></td><td><code>nome = "Etec"</code></td><td>Imutável; aspas simples ou duplas.</td></tr>
+        <tr><td><code>NoneType</code></td><td><code>foto = None</code></td><td>Ausência de valor (similar ao null).</td></tr>
+        <tr><td><code>list / tuple / dict / set</code></td><td><code>[1,2], (1,2), {"k":1}, {1,2}</code></td><td>Coleções nativas, seção 6.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="code-wrap mt-3">
+    <div class="code-label">Tipos.py — type hints, f-strings e operadores</div>
+<pre><code class="language-python">nome: str = "Estudante"
+idade: int = 17
+media: float = 8.5
+ativo: bool = True
+
+# F-string: interpolação com formatação
+print(f"{nome} tem {idade} anos e média {media:.1f}")
+
+# Operadores aritméticos: + - * / // % **
+print(10 / 3)     # 3.333... (divisão real)
+print(10 // 3)    # 3       (divisão inteira)
+print(10 % 3)     # 1       (resto)
+print(2 ** 3)     # 8       (potência)
+
+# Relacionais e lógicos (and / or / not)
+aprovado = media &gt;= 7.0 and ativo
+maior_idade = idade &gt;= 18
+
+# Conversão de tipo
+texto = "42"
+numero = int(texto)
+valor = float("9.9")</code></pre>
+  </div>
+</section>
+
+<!-- 4 STRINGS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">4. Strings, fatiamento (slicing) e métodos úteis</h2>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">MetodosString.py</div>
+<pre><code class="language-python">curso = "  Desenvolvimento de Sistemas  "
+
+print(curso.strip())              # remove espaços nas pontas
+print(curso.upper())              # MAIÚSCULO
+print(curso.lower())              # minúsculo
+print(curso.title())              # Primeira Letra De Cada Palavra
+print(len(curso.strip()))         # tamanho
+print(curso.strip().startswith("Des"))
+print(curso.strip().replace("Sistemas", "Software"))
+print("de" in curso)               # True (contém substring)
+
+# split e join
+frase = "java,python,csharp"
+linguagens = frase.split(",")      # lista ["java", "python", "csharp"]
+csv = " | ".join(linguagens)      # volta a virar texto</code></pre>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">Slicing: fatiando textos e listas</div>
+<pre><code class="language-python">texto = "AtlasDev"
+print(texto[0])        # 'A'  (primeiro caractere)
+print(texto[-1])       # 'v'  (último)
+print(texto[0:5])      # 'Atlas' (início : fim exclusivo)
+print(texto[5:])       # 'Dev'
+print(texto[::-1])     # 'veDsaltA' (invertido)
+
+dados = [10, 20, 30, 40, 50, 60]
+pares = dados[::2]      # [10, 30, 50] de 2 em 2
+invertido = dados[::-1]
+
+# Operador morsa (:=) atribui dentro da expressão
+if (n := len(dados)) &gt; 3:
+    print(f"Total: {n} | Média: {sum(dados) / n:.2f}")</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 CONTROLE -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">5. Estruturas de controle (if, for, while, match)</h2>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">Decisão: if / elif / else e match/case</div>
+<pre><code class="language-python">media = 6.8
+
+if media &gt;= 7.0:
+    situacao = "Aprovado"
+elif media &gt;= 5.0:
+    situacao = "Recuperação"
+else:
+    situacao = "Reprovado"
+print(situacao)
+
+# Structural Pattern Matching (match/case)
+def processar(evento: dict) -&gt; str:
+    match evento:
+        case {"tipo": "clique", "x": x, "y": y}:
+            return f"Clique em ({x}, {y})"
+        case {"tipo": "tecla", "codigo": 27}:
+            return "ESC pressionado"
+        case _:
+            return "Evento desconhecido"
+
+print(processar({"tipo": "clique", "x": 120, "y": 40}))</code></pre>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">Repetição: for, while, break e continue</div>
+<pre><code class="language-python"># for percorre qualquer sequência
+for i in range(1, 6):          # 1,2,3,4,5
+    print(f"Volta {i}")
+
+frutas = ["Maçã", "Banana", "Uva"]
+for indice, fruta in enumerate(frutas):
+    print(indice, fruta)
+
+# while com contador
+contador = 3
+while contador &gt; 0:
+    print("Contagem:", contador)
+    contador -= 1
+
+# break / continue
+for n in range(10):
+    if n == 3:
+        continue   # pula o 3
+    if n == 8:
+        break      # para antes do 8
+    print(n, end=" ")</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 COLEÇÕES -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">6. Coleções nativas: list, tuple, dict e set</h2>
+  <div class="table-comp table-responsive">
+    <table class="table table-striped mb-0">
+      <thead><tr><th>Coleção</th><th>Característica</th><th>Uso típico</th></tr></thead>
+      <tbody>
+        <tr><td><code>list []</code></td><td>Mutável, ordenada, aceita repetidos</td><td>Sequência de itens que cresce/muda.</td></tr>
+        <tr><td><code>tuple ()</code></td><td>Imutável, ordenada</td><td>Dados fixos: coordenadas, registros constantes.</td></tr>
+        <tr><td><code>dict {}</code></td><td>Pares chave → valor</td><td>Busca rápida por nome/código (como objetos JSON).</td></tr>
+        <tr><td><code>set {}</code></td><td>Sem duplicatas, sem ordem</td><td>Tags únicas, e-mails únicos, operações de conjunto.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="code-wrap mt-3">
+    <div class="code-label">Colecoes.py — operações essenciais</div>
+<pre><code class="language-python"># LISTA
+alunos = ["Ana", "Bruno", "Carla"]
+alunos.append("Diego")        # adiciona no fim
+alunos.insert(0, "Eva")       # adiciona na posição
+alunos.remove("Bruno")        # remove por valor
+alunos.sort()                 # ordena
+print(alunos[0], len(alunos))
+
+# DICT
+pessoa = {"nome": "Ana", "idade": 17, "notas": [9.0, 8.5]}
+print(pessoa["nome"])
+pessoa["curso"] = "DS"        # nova chave
+for chave, valor in pessoa.items():
+    print(chave, "-&gt;", valor)
+
+# SET
+tags = {"python", "java", "python", "c#"}
+tags.add("php")
+print(len(tags))              # 3 (sem repetidos)
+print({"python", "sql"} &amp; tags)   # interseção
+
+# TUPLE
+coordenada = (10.5, 20.3)
+x, y = coordenada             # desempacotamento</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Comprehensions — criar coleções em uma linha</div>
+<pre><code class="language-python">nums = [1, 2, 3, 4, 5, 6]
+
+# lista: filtra pares e eleva ao quadrado
+quadrados_pares = [n ** 2 for n in nums if n % 2 == 0]
+# [4, 16, 36]
+
+# dict comprehension
+tamanhos = {lang: len(lang) for lang in ["Java", "Python", "C#"]}
+# {'Java': 4, 'Python': 6, 'C#': 2}
+
+# set comprehension
+letras = {c for c in "desenvolvimento"}
+
+# generator expression (economiza memória para muitos dados)
+soma = sum(n * 10 for n in nums)</code></pre>
+  </div>
+</section>
+
+<!-- 7 FUNÇÕES -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">7. Funções: def, lambda, args/kwargs, decoradores e geradores</h2>
+  <div class="code-wrap">
+    <div class="code-label">Funcoes.py</div>
+<pre><code class="language-python">def saudacao(nome: str, sobrenome: str = "") -&gt; str:
+    """Retorna uma mensagem de boas-vindas."""
+    return f"Olá, {nome} {sobrenome}".strip()
+
+print(saudacao("Ana"))
+print(saudacao("Bruno", "Silva"))
+
+# *args: vários argumentos posicionais; **kwargs: nomeados (chave=valor)
+def resumir_pedido(cliente: str, *itens: str, **valores: float) -&gt; dict:
+    return {
+        "cliente": cliente,
+        "qtd_itens": len(itens),
+        "total": sum(valores.values()),
+    }
+
+print(resumir_pedido("Ana", "Livro", "Café", frete=12.5, total=80.0))
+
+# lambda: função curta de uma linha
+dobro = lambda x: x * 2
+print(list(map(lambda n: n * 2, [1, 2, 3])))
+print(list(filter(lambda n: n % 2 == 0, [1, 2, 3, 4])))</code></pre>
+  </div>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">Decorador (@) — envolve a função</div>
+<pre><code class="language-python">from time import time
+
+def medir_tempo(funcao):
+    def interna(*args, **kwargs):
+        inicio = time()
+        resultado = funcao(*args, **kwargs)
+        print(f"Levou {time() - inicio:.4f}s")
+        return resultado
+    return interna
+
+@medir_tempo
+def calcular(n: int) -&gt; int:
+    return sum(i for i in range(n))
+
+calcular(1_000_000)</code></pre>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">Gerador (yield) — valores sob demanda</div>
+<pre><code class="language-python">def pares_ate(limite: int):
+    n = 0
+    while n &lt;= limite:
+        yield n          # entrega e pausa a execução
+        n += 2
+
+for valor in pares_ate(10):
+    print(valor, end=" ")   # 0 2 4 6 8 10
+
+# ótimo para ler arquivos grandes sem carregar tudo na RAM</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 MÓDULOS / STDLIB -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">8. Módulos, biblioteca padrão e pacotes do PyPI</h2>
+  <div class="code-wrap">
+    <div class="code-label">Modulos.py — importações e stdlib</div>
+<pre><code class="language-python">import math, random, datetime
+from pathlib import Path
+import json, os
+
+print(math.sqrt(144))              # 12.0
+print(math.pi)
+print(random.randint(1, 100))      # número aleatório
+hoje = datetime.date.today()
+print(hoje.strftime("%d/%m/%Y"))
+
+# pathlib: arquivos multiplataforma
+pasta = Path("dados")
+pasta.mkdir(exist_ok=True)
+arquivo = pasta / "config.json"
+
+# JSON: padrão de troca de dados de APIs (veja a página Infográfico)
+dados = {"tema": "dark", "ativo": True, "tags": ["py", "web"]}
+arquivo.write_text(json.dumps(dados, indent=2, ensure_ascii=False),
+                   encoding="utf-8")
+lido = json.loads(arquivo.read_text(encoding="utf-8"))
+print(lido["tema"])</code></pre>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">math / random / datetime</h6><p class="small mb-0">Matemática, aleatoriedade e datas — já vêm com o Python, não precisam de pip.</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">os / pathlib / shutil</h6><p class="small mb-0">Caminhos, pastas, renomear, mover e copiar arquivos em scripts de automação.</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">requests / flask / pandas</h6><p class="small mb-0">Baixados via pip: chamadas HTTP, web e análise de dados.</p></div></div>
+  </div>
+</section>
+
+<!-- 9 POO -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">9. Programação Orientada a Objetos em Python</h2>
+  <div class="code-wrap">
+    <div class="code-label">poo.py — classe, construtor, self e herança</div>
+<pre><code class="language-python">class Aluno:
+    # construtor
+    def __init__(self, nome: str, nota: float):
+        self.nome = nome          # atributo do objeto
+        self.nota = nota
+
+    def situacao(self) -&gt; str:    # método de instância
+        return "Aprovado" if self.nota &gt;= 7 else "Recuperação"
+
+    def __repr__(self) -&gt; str:
+        return f"Aluno({self.nome!r}, {self.nota})"
+
+
+class AlunoBolsista(Aluno):       # herança
+    def __init__(self, nome, nota, desconto: float):
+        super().__init__(nome, nota)
+        self.desconto = desconto
+
+    def mensalidade(self, base: float) -&gt; float:
+        return base * (1 - self.desconto)
+
+
+a1 = Aluno("Ana", 9.2)
+a2 = AlunoBolsista("Beto", 6.8, 0.30)
+print(a1.situacao(), a2.mensalidade(500))
+print(a2)</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">dataclass — classe de dados enxuta (similar ao record do C#)</div>
+<pre><code class="language-python">from dataclasses import dataclass, field
+
+@dataclass
+class Produto:
+    nome: str
+    preco: float
+    tags: list = field(default_factory=list)
+
+    def promocao(self, percentual: float) -&gt; float:
+        return self.preco * (1 - percentual / 100)
+
+p = Produto("Mouse", 120.0, ["periférico"])
+print(p.promocao(10))   # 108.0</code></pre>
+  </div>
+</section>
+
+<!-- 10 ARQUIVOS / EXCEÇÕES -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">10. Arquivos, exceções e CSV</h2>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">try / except / else / finally</div>
+<pre><code class="language-python">try:
+    numero = int(input("Digite um número: "))
+    resultado = 10 / numero
+except ValueError:
+    print("Você não digitou um número válido.")
+except ZeroDivisionError:
+    print("Não divida por zero!")
+else:
+    print(f"Resultado: {resultado:.2f}")
+finally:
+    print("Sempre executa (ex.: fechar arquivo).")
+
+# raise: lançar erro personalizado
+def idade_valida(idade: int):
+    if idade &lt; 0:
+        raise ValueError("Idade não pode ser negativa")
+    return True</code></pre>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">with open() — leitura e escrita seguras; CSV</div>
+<pre><code class="language-python">import csv
+
+# escrita com contexto (fecha sozinho)
+with open("alunos.csv", "w", newline="", encoding="utf-8") as f:
+    writer = csv.writer(f)
+    writer.writerow(["nome", "nota"])
+    writer.writerow(["Ana", 9.2])
+    writer.writerow(["Bruno", 6.4])
+
+# leitura
+with open("alunos.csv", encoding="utf-8") as f:
+    for linha in csv.DictReader(f):
+        print(linha["nome"], linha["nota"])</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 ECOSSISTEMA -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">11. Ecossistema: dados, web e automação</h2>
+  <div class="code-wrap">
+    <div class="code-label">Dados: NumPy + pandas + matplotlib (exemplo mínimo)</div>
+<pre><code class="language-python">import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.DataFrame({
+    "aluno": ["Ana", "Bruno", "Carla"],
+    "nota": [9.2, 6.4, 8.8]
+})
+print(df["nota"].mean())                 # média da coluna
+print(df[df["nota"] &gt;= 7])               # filtro tipo SQL
+df.plot.bar(x="aluno", y="nota")
+plt.title("Notas da turma")
+plt.savefig("notas.png", dpi=120)         # gera o gráfico em PNG</code></pre>
+  </div>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">Flask — micro framework web (uma API em minutos)</div>
+<pre><code class="language-python">from flask import Flask, jsonify, request
+
+app = Flask(__name__)
+
+tarefas = [{"id": 1, "titulo": "Estudar Python", "concluida": False}]
+
+@app.get("/tarefas")
+def listar():
+    return jsonify(tarefas)
+
+@app.post("/tarefas")
+def criar():
+    nova = request.get_json()
+    tarefas.append(nova)
+    return jsonify(nova), 201
+
+if __name__ == "__main__":
+    app.run(debug=True, port=5000)   # http://localhost:5000/tarefas</code></pre>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">requests — consumir API JSON; automação com os</div>
+<pre><code class="language-python">import requests, os, shutil
+
+# Consumir API pública de CEP
+resposta = requests.get("https://viacep.com.br/ws/15400000/json/", timeout=5)
+dados = resposta.json()
+print(dados["localidade"], dados["uf"])
+
+# Automação: organizar downloads por extensão
+pasta = os.path.expanduser("~/Downloads")
+for arquivo in os.listdir(pasta):
+    ext = arquivo.rsplit(".", 1)[-1].lower()
+    destino = os.path.join(pasta, ext)
+    os.makedirs(destino, exist_ok=True)
+    shutil.move(os.path.join(pasta, arquivo), destino)</code></pre>
+      </div>
+    </div>
+  </div>
+  <div class="row g-3 mt-2">
+    <div class="col-md-3"><div class="card p-3 h-100 text-center"><i class="bi bi-brain fs-3 text-success"></i><h6 class="mt-2 mb-1">IA / ML</h6><p class="small text-muted mb-0">scikit-learn, TensorFlow, PyTorch, LangChain.</p></div></div>
+    <div class="col-md-3"><div class="card p-3 h-100 text-center"><i class="bi bi-database fs-3 text-primary"></i><h6 class="mt-2 mb-1">Dados</h6><p class="small text-muted mb-0">pandas, NumPy, SQLite, PostgreSQL (psycopg).</p></div></div>
+    <div class="col-md-3"><div class="card p-3 h-100 text-center"><i class="bi bi-globe2 fs-3 text-info"></i><h6 class="mt-2 mb-1">Web</h6><p class="small text-muted mb-0">Django (completo), Flask/FastAPI (leves e APIs).</p></div></div>
+    <div class="col-md-3"><div class="card p-3 h-100 text-center"><i class="bi bi-robot fs-3 text-warning"></i><h6 class="mt-2 mb-1">Automação</h6><p class="small text-muted mb-0">Selenium, PyAutoGUI, pandas, planilhas openpyxl.</p></div></div>
+  </div>
+</section>
+
+<!-- 12 FERRAMENTAS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">12. Ferramentas recomendadas</h2>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-pc-display-horizontal"></i></div><div><h6>VS Code / PyCharm Community</h6><p class="small">VS Code com extensões Python, Pylance, Ruff; PyCharm traz projeto, banco e Docker prontos para dados.</p></div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-journal-code"></i></div><div><h6>Jupyter Notebook / Google Colab</h6><p class="small">Células interativas ideais para análise de dados e IA; Colab roda na nuvem de graça com GPU.</p></div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-diagram-3"></i></div><div><h6>Ambiente virtual + requirements.txt</h6><p class="small"><code>venv</code> / <code>conda</code> (Anaconda, popular em dados) isolam as dependências do projeto.</p></div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-cloud-arrow-up"></i></div><div><h6>Publicação</h6><p class="small">Flask/FastAPI no Render, Railway, Vercel (serverless); scripts com GitHub Actions; scripts desktop com PyInstaller (<code>pyinstaller --onefile app.py</code>) geram .exe.</p></div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-database"></i></div><div><h6>Bancos de dados em Python</h6><p class="small">sqlite3 (nativo), SQLAlchemy (ORM), psycopg (PostgreSQL), mysql-connector; veja comandos SQL em <a href="infografico.html#bancos">Infográfico Web → Bancos</a>.</p></div></div>
+</section>
+
+<!-- 14. DJANGO / PANDAS / REQUESTS / LOG / GLOSSARIO -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">14. Web fullstack com Django (MTV) e dados com pandas</h2>
+  <div class="code-wrap">
+    <div class="code-label">django_setup.sh — comandos do projeto</div>
+<pre><code class="language-bash">pip install django
+django-admin startproject meu_site .
+python manage.py startapp alunos
+python manage.py makemigrations
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver 8000</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">alunos/models.py — modelo que vira tabela no banco</div>
+<pre><code class="language-python">from django.db import models
+
+class Aluno(models.Model):
+    nome = models.CharField(max_length=100)
+    nota = models.FloatField()
+    ativo = models.BooleanField(default=True)
+    criado_em = models.DateTimeField(auto_now_add=True)
+
+    def aprovado(self):
+        return self.nota &gt;= 7.0
+
+    def __str__(self):
+        return f"{self.nome} ({self.nota})"</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">alunos/views.py — função view que responde à URL</div>
+<pre><code class="language-python">from django.http import JsonResponse
+from .models import Aluno
+
+def lista_alunos(request):
+    alunos = Aluno.objects.filter(ativo=True).order_by("nome")
+    dados = [{"id": a.id, "nome": a.nome, "nota": a.nota,
+              "aprovado": a.aprovado()} for a in alunos]
+    return JsonResponse({"alunos": dados, "total": len(dados)})</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">analise_vendas.py — leitura de CSV com pandas</div>
+<pre><code class="language-python">import pandas as pd
+
+df = pd.read_csv("vendas.csv", parse_dates=["data"])
+
+# filtros e agregações
+media_por_vendedor = df.groupby("vendedor")["valor"].mean().round(2)
+maiores = df.nlargest(5, "valor")[["data", "cliente", "valor"]]
+df["comissao"] = df["valor"] * 0.05
+
+# grafico rápido (matplotlib)
+df.groupby(df["data"].dt.month)["valor"].sum().plot(kind="bar", title="Vendas por mês")
+import matplotlib.pyplot as plt
+plt.tight_layout()
+plt.savefig("vendas_mes.png", dpi=120)
+plt.show()
+
+print(media_por_vendedor)</code></pre>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">15. requests, regex, logs e empacotamento do projeto</h2>
+  <div class="code-wrap">
+    <div class="code-label">consulta_api.py — chamadas HTTP com a biblioteca requests</div>
+<pre><code class="language-python">import requests
+
+# GET com query string
+resp = requests.get("https://viacep.com.br/ws/01310100/json/", timeout=10)
+dados = resp.json()
+print(dados.get("logradouro"), dados.get("cidade"))
+
+# POST enviando JSON para sua própria API
+envio = {"nome": "Ana", "nota": 9.0}
+r = requests.post("http://localhost:8000/alunos/", json=envio, timeout=10)
+if r.status_code == 201:
+    print("Criado:", r.json())</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">padroes.py — re (expressões regulares) e logging</div>
+<pre><code class="language-python">import re, logging
+
+logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+logging.info("Serviço iniciado")
+
+texto = "Contatos: ana@email.com e (17) 99999-1234"
+emails = re.findall(r"[\w.-]+@[\w.-]+\.\w+", texto)
+telefones = re.findall(r"\(?\d{2}\)?\s?\d{4,5}-\d{4}", texto)
+print(emails)
+print(telefones)</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">requirements.txt + .gitignore (publicação no GitHub)</div>
+<pre><code class="language-properties">Django==5.1.4
+requests==2.32.3
+pandas==2.2.3
+matplotlib==3.9.2
+
+# .gitignore
+venv/
+__pycache__/
+*.pyc
+.env
+db.sqlite3</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">venv no Windows e no Linux/macOS</div>
+<pre><code class="language-bash"># criar ambiente virtual isolado
+python -m venv venv
+
+# Windows PowerShell
+venv\Scripts\Activate.ps1
+# Linux / macOS
+source venv/bin/activate
+
+pip install -r requirements.txt
+deactivate          # sair do ambiente</code></pre>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">16. Glossário Python</h2>
+  <div class="table-comp table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>Termo</th><th>Significado prático</th></tr></thead>
+      <tbody>
+        <tr><td>REPL</td><td>Console interativo <code>&gt;&gt;&gt;</code> onde cada linha executa na hora.</td></tr>
+        <tr><td>PEP 8</td><td>Guia de estilo: 4 espaços, nomes <code>snake_case</code>, funções pequenas.</td></tr>
+        <tr><td>Indentação</td><td>Os blocos <code>for/if/def</code> são definidos pela indentação, não por chaves.</td></tr>
+        <tr><td>Duck typing</td><td>"Se anda como pato e faz quack, é pato": o tipo importa menos que os métodos disponíveis.</td></tr>
+        <tr><td>List comprehension</td><td><code>[x*2 for x in lista if x &gt; 0]</code> gera lista em uma linha.</td></tr>
+        <tr><td>Generator (yield)</td><td>Entrega itens sob demanda, economizando memória em bases grandes.</td></tr>
+        <tr><td>Decorator (@)</td><td>Envolve uma função para adicionar comportamento (login, cache, tempo de execução).</td></tr>
+        <tr><td>Virtualenv / venv</td><td>Ambiente isolado por projeto; cada projeto tem suas próprias versões.</td></tr>
+        <tr><td>pip / PyPI</td><td>Instalador e repositório oficial de bibliotecas.</td></tr>
+        <tr><td>NumPy</td><td>Arrays numéricos de alta performance, base de ciência de dados.</td></tr>
+        <tr><td>pandas</td><td>DataFrames (tabelas) com filtro, agrupamento e leitura de CSV/Excel/SQL.</td></tr>
+        <tr><td>Flask</td><td>Microframework web; rota simples com <code>@app.get("/")</code>.</td></tr>
+        <tr><td>Django MTV</td><td>Model (dados), Template (HTML), View (lógica); admin gratuito.</td></tr>
+        <tr><td>FastAPI</td><td>API moderna com tipos, documentação automática em <code>/docs</code>.</td></tr>
+        <tr><td>Scrapy / Selenium</td><td>Coleta de sites (raspagem) e automação de navegador.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FLASK API COMPLETA -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">Flask completo: API de tarefas com JSON e método POST</h2>
+  <div class="code-wrap">
+    <div class="code-label">app.py</div>
+<pre><code class="language-python">from flask import Flask, jsonify, request, abort
+
+app = Flask(__name__)
+tarefas = [
+    {"id": 1, "titulo": "Estudar HTML", "concluida": False},
+    {"id": 2, "titulo": "Resolver exercícios SQL", "concluida": True},
+]
+proximo_id = 3
+
+@app.get("/tarefas")
+def listar():
+    return jsonify({"total": len(tarefas), "dados": tarefas})
+
+@app.get("/tarefas/&lt;int:tid&gt;")
+def buscar(tid):
+    t = next((x for x in tarefas if x["id"] == tid), None)
+    if t is None:
+        abort(404, description="Tarefa não encontrada")
+    return jsonify(t)
+
+@app.post("/tarefas")
+def criar():
+    global proximo_id
+    corpo = request.get_json(silent=True) or {}
+    if not corpo.get("titulo"):
+        return jsonify({"erro": "Campo titulo é obrigatório"}), 400
+    nova = {"id": proximo_id, "titulo": corpo["titulo"], "concluida": False}
+    tarefas.append(nova)
+    proximo_id += 1
+    return jsonify(nova), 201
+
+@app.put("/tarefas/&lt;int:tid&gt;")
+def concluir(tid):
+    t = next((x for x in tarefas if x["id"] == tid), None)
+    if t is None:
+        abort(404)
+    t["concluida"] = True
+    return jsonify(t)
+
+@app.delete("/tarefas/&lt;int:tid&gt;")
+def remover(tid):
+    global tarefas
+    tarefas = [x for x in tarefas if x["id"] != tid]
+    return jsonify({"removido": tid}), 204
+
+if __name__ == "__main__":
+    app.run(debug=True, port=5000)</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Requisições via terminal (curl/Postman)</div>
+<pre><code class="language-bash">pip install flask
+python app.py
+
+# listar
+curl http://localhost:5000/tarefas
+# criar
+curl -X POST http://localhost:5000/tarefas \
+  -H "Content-Type: application/json" \
+  -d '{"titulo":"Revisar o TCC"}'
+# concluir
+curl -X PUT http://localhost:5000/tarefas/1
+# remover
+curl -X DELETE http://localhost:5000/tarefas/2</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Cliente autenticado — requests com token Bearer</div>
+<pre><code class="language-python">import requests
+
+LOGIN = requests.post("http://localhost:5000/login",
+                      json={"usuario": "admin", "senha": "123456"}, timeout=10)
+token = LOGIN.json()["access_token"]
+
+cabecalhos = {"Authorization": f"Bearer {token}",
+              "Content-Type": "application/json"}
+
+resp = requests.get("http://localhost:5000/tarefas",
+                    headers=cabecalhos, timeout=10)
+resp.raise_for_status()   # levanta erro em 4xx/5xx
+for t in resp.json()["dados"]:
+    print(t["id"], t["titulo"], "OK" if t["concluida"] else "pendente")</code></pre>
+  </div>
+</section>
+
+<!-- EXERCICIOS RESOLVIDOS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">Exercícios resolvidos comentados</h2>
+
+  <h5 class="fw-bold text-primary mt-2"><i class="bi bi-journal-bookmark me-2"></i>Básico — agenda em dicionário com menu</h5>
+  <div class="code-wrap">
+    <div class="code-label">agenda.py</div>
+<pre><code class="language-python">agenda = {}
+
+def adicionar():
+    nome = input("Nome: ").strip()
+    telefone = input("Telefone: ").strip()
+    email = input("E-mail: ").strip()
+    agenda[nome] = {"tel": telefone, "email": email}
+    print("Contato salvo!\n")
+
+def buscar():
+    nome = input("Nome para buscar: ").strip()
+    contato = agenda.get(nome)
+    if contato:
+        print(f"{nome}: {contato['tel']} / {contato['email']}")
+    else:
+        print("Não encontrado.")
+
+def listar():
+    for nome, dados in agenda.items():
+        print(f"- {nome} | {dados['tel']} | {dados['email']}")
+
+opcoes = {"1": adicionar, "2": buscar, "3": listar}
+while True:
+    print("\n1-Adicionar  2-Buscar  3-Listar  0-Sair")
+    escolha = input("Opção: ")
+    if escolha == "0":
+        break
+    acao = opcoes.get(escolha)
+    if acao:
+        acao()
+    else:
+        print("Opção inválida.")</code></pre>
+  </div>
+
+  <h5 class="fw-bold text-primary mt-4"><i class="bi bi-filetype-csv me-2"></i>Intermediário — leitura de CSV, filtro e novo arquivo</h5>
+  <div class="code-wrap">
+    <div class="code-label">resultados.py</div>
+<pre><code class="language-python">import csv
+
+with open("alunos.csv", encoding="utf-8") as f:
+    alunos = list(csv.DictReader(f))
+
+aprovados = []
+for a in alunos:
+    nota = float(a["nota"])
+    if nota &gt;= 7.0 and a["status"].lower() == "ativo":
+        aprovados.append({"nome": a["nome"], "nota": nota, "turma": a["turma"]})
+
+aprovados.sort(key=lambda x: x["nota"], reverse=True)
+
+with open("aprovados.csv", "w", newline="", encoding="utf-8") as f:
+    writer = csv.DictWriter(f, fieldnames=["nome", "nota", "turma"])
+    writer.writeheader()
+    writer.writerows(aprovados)
+
+print(f"{len(aprovados)} aprovados exportados.")</code></pre>
+  </div>
+
+  <h5 class="fw-bold text-primary mt-4"><i class="bi bi-hdd-network me-2"></i>Avançado — classe de banco (sqlite3) com CRUD</h5>
+  <div class="code-wrap">
+    <div class="code-label">banco.py</div>
+<pre><code class="language-python">import sqlite3
+
+class BancoAlunos:
+    def __init__(self, nome="escola.db"):
+        self.conn = sqlite3.connect(nome)
+        self._criar_tabela()
+
+    def _criar_tabela(self):
+        self.conn.execute("""
+            CREATE TABLE IF NOT EXISTS alunos (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                nome TEXT NOT NULL,
+                nota REAL CHECK(nota BETWEEN 0 AND 10)
+            )
+        """)
+        self.conn.commit()
+
+    def inserir(self, nome, nota):
+        self.conn.execute(
+            "INSERT INTO alunos (nome, nota) VALUES (?, ?)", (nome, nota))
+        self.conn.commit()
+
+    def listar(self):
+        return self.conn.execute(
+            "SELECT id, nome, nota FROM alunos ORDER BY nome").fetchall()
+
+    def atualizar_nota(self, id_aluno, nova_nota):
+        self.conn.execute(
+            "UPDATE alunos SET nota = ? WHERE id = ?", (nova_nota, id_aluno))
+        self.conn.commit()
+
+    def excluir(self, id_aluno):
+        self.conn.execute("DELETE FROM alunos WHERE id = ?", (id_aluno,))
+        self.conn.commit()
+
+    def fechar(self):
+        self.conn.close()
+
+
+if __name__ == "__main__":
+    db = BancoAlunos()
+    db.inserir("Ana", 9.0)
+    db.inserir("Beto", 6.5)
+    for linha in db.listar():
+        print(linha)
+    db.atualizar_nota(2, 7.5)
+    db.fechar()</code></pre>
+  </div>
+</section>
+
+<!-- 13 EXERCICIOS + ROADMAP -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">13. Exercícios e roteiro</h2>
+  <div class="row g-3">
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-primary"><i class="bi bi-mortarboard me-1"></i>Básico</h6>
+      <ol class="small">
+        <li>Calculadora de média com entrada do usuário e situação.</li>
+        <li>Conversor de moeda com taxa fixa; use f-strings formatados.</li>
+        <li>Verificador de número primo com <code>for</code> + <code>break</code>.</li>
+        <li>Lista de compras: adicionar, remover e listar itens com menu <code>while</code>.</li>
+      </ol>
+    </div>
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-success"><i class="bi bi-tools me-1"></i>Intermediário</h6>
+      <ol class="small">
+        <li>Dicionário de alunos com notas; retorne a média da turma com comprehensions.</li>
+        <li>Classe <code>Conta</code> com depósito/saque e classe filha <code>ContaPoupanca</code>.</li>
+        <li>Leia um CSV de vendas e gere total por categoria com pandas.</li>
+        <li>Web Scraping simples: liste títulos de uma página pública com <code>requests</code> + BeautifulSoup.</li>
+      </ol>
+    </div>
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-danger"><i class="bi bi-rocket-takeoff me-1"></i>Projeto</h6>
+      <ol class="small">
+        <li>API de tarefas com FastAPI/Flask + SQLite; documente no Swagger.</li>
+        <li>Relatório automático de vendas: lê planilha, gera gráfico e envia e-mail.</li>
+        <li>Bot de Telegram/WhatsApp com comandos e consulta de CEP (ViaCEP).</li>
+        <li>Mini modelo de IA de classificação com scikit-learn sobre dados da Etec.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="timeline mt-4">
+    <div class="timeline-item"><div><h6>Semanas 1–3: sintaxe e coleções</h6><p class="small mb-0">variáveis, controle, funções, listas/dicts. Pratique no Beecrowd e no <code>pythonbrasil.org.br</code>.</p></div></div>
+    <div class="timeline-item"><div><h6>Semanas 4–6: POO + arquivos/CSV/JSON</h6><p class="small mb-0">classes, exceptions, stdlib; projetos de console persistindo em arquivo.</p></div></div>
+    <div class="timeline-item"><div><h6>Semanas 7–10: uma vertical</h6><p class="small mb-0">web (Flask/Django) ou dados (pandas/visualização) ou automação (Selenium/PyInstaller).</p></div></div>
+    <div class="timeline-item"><div><h6>Projeto de TCC</h6><p class="small mb-0">integre frontend (<a href="html.html">HTML</a>/<a href="css.html">CSS</a>/Bootstrap), backend e banco; veja a <a href="grade.html">grade do curso</a>.</p></div></div>
+  </div>
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    <a class="btn btn-sm btn-outline-primary" href="c.html"><i class="bi bi-cpu me-1"></i>Próximo: Linguagem C</a>
+    <a class="btn btn-sm btn-outline-success" href="csharp.html"><i class="bi bi-hash me-1"></i>Voltar: C#</a>
+    <a class="btn btn-sm btn-outline-info" href="infografico.html"><i class="bi bi-diagram-3-fill me-1"></i>API · JSON · Bancos</a>
+  </div>
+</section>
+
+</main>
+
+<div id="atlas-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

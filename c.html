@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Dev: Linguagem C — Referência Completa</title>
+<meta name="description" content="Guia de C: compilador GCC, ponteiros, structs, alocação dinâmica, arquivos e aplicações em sistemas embarcados.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div id="atlas-navbar"></div>
+
+<header class="hero-bg">
+  <div class="container">
+    <span class="hero-badge"><i class="bi bi-cpu"></i> Linguagem 04 · Sistemas · Embarcados · IoT</span>
+    <h1 class="display-4 fw-bold mb-3">Linguagem C: a <span class="text-info">raiz</span> de quase tudo</h1>
+    <p class="lead opacity-90 mb-4" style="max-width:780px">
+      Compilada, leve e direta ao hardware. É a base de C++, Java, C#, Python e do Linux.
+      Ponteiros, memória manual e controle total — ideal para Arduino, microcontroladores e drivers.
+    </p>
+    <div class="d-flex flex-wrap gap-3 mb-5">
+      <a href="#ambiente-c" class="btn-hero-primary"><i class="bi bi-tools me-2"></i>Compilar seu primeiro C</a>
+      <a href="cpp.html" class="btn-hero-outline"><i class="bi bi-speedometer2 me-2"></i>Próximo: C++ (que herda do C)</a>
+    </div>
+    <div class="row g-3 text-center">
+      <div class="col-6 col-md-3"><div class="stat-num">1972</div><div class="small opacity-75">Bell Labs · Dennis Ritchie</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">ZERO</div><div class="small opacity-75">gerenciador automático de lixo</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">gcc</div><div class="small opacity-75">compilador padrão (GNU)</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">MCU</div><div class="small opacity-75">Arduino, ESP32, STM32</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+<!-- 1 -->
+<section class="card p-4 p-md-5 mb-4">
+  <span class="section-kicker"><span class="lang-dot dot-c"></span>Visão geral</span>
+  <h2 class="section-title h3">1. O que é o C e por que estudá-lo</h2>
+  <p>
+    <strong>C</strong> é uma linguagem compilada, de nível próximo ao hardware, criada para escrever o sistema Unix.
+    Cada comando vira instrução de máquina rápida e pequena. Não existe orientação a objetos nativa, mas existe
+    <strong>controle direto da memória</strong> com ponteiros, o que ensina fundamentos que nenhuma linguagem moderna esconde.
+  </p>
+  <div class="row g-3 mt-2">
+    <div class="col-md-3"><div class="mini-pillar"><i class="bi bi-motherboard"></i><h6>Microcontroladores</h6><p class="small mb-0">Arduino (C++ simplificado), ESP32, STM32 e placas IoT usam C/C++.</p></div></div>
+    <div class="col-md-3"><div class="mini-pillar"><i class="bi bi-hdd-stack"></i><h6>Sistemas operacionais</h6><p class="small mb-0">Linux, Windows, macOS e drivers de dispositivos nasceram em C.</p></div></div>
+    <div class="col-md-3"><div class="mini-pillar"><i class="bi bi-speedometer2"></i><h6>Performance</h6><p class="small mb-0">Compiladores otimizam ao máximo; usado em bibliotecas de matemática e jogos.</p></div></div>
+    <div class="col-md-3"><div class="mini-pillar"><i class="bi bi-book"></i><h6>Fundamento</h6><p class="small mb-0">Entender memória, pilha e endereços facilita C++, Java, C# e Assembly.</p></div></div>
+  </div>
+</section>
+
+<!-- 2 AMBIENTE -->
+<section id="ambiente-c" class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">2. Ambiente: compilador GCC e IDEs</h2>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-hammer"></i></div><div>
+    <h6>GCC (GNU Compiler Collection)</h6><p>No Linux já vem instalado (<code>sudo apt install gcc</code>); no Windows use <strong>MinGW-w64</strong> ou o <strong>MSYS2</strong>; no macOS <code>xcode-select --install</code> traz o clang. Verifique com <code>gcc --version</code>.</p>
+  </div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-pc-display-horizontal"></i></div><div>
+    <h6>Code::Blocks, VS Code + extensão C/C++ (Microsoft) ou CLion</h6><p>Code::Blocks já vem com MinGW configurado (bom para o curso técnico). VS Code: instale a extensão <strong>C/C++</strong> e use o terminal para compilar.</p>
+  </div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-cpu"></i></div><div>
+    <h6>PlatformIO / Arduino IDE (embarcados)</h6><p>Para placas: Arduino IDE usa C++ com APIs de C; PlatformIO no VS Code compila para ESP32, STM32 e Raspberry Pi Pico.</p>
+  </div></div>
+  <div class="code-wrap">
+    <div class="code-label">Terminal — compilar e executar</div>
+<pre><code class="language-bash">gcc programa.c -o programa     # compila para executável "programa"
+gcc programa.c -o programa -Wall -Wextra -O2   # avisos e otimização
+./programa                     # Linux/macOS
+programa.exe                   # Windows (MinGW)
+
+# Com Makefile (projetos com vários arquivos):
+make &amp;&amp; make run</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">OlaMundo.c — estrutura mínima</div>
+<pre><code class="language-c">#include &lt;stdio.h&gt;   // biblioteca de entrada/saída (printf, scanf)
+
+int main(void) {
+    printf("Olá, Mundo! Programando em C 🖥️\n");
+    return 0;              // 0 = sucesso para o sistema operacional
+}</code></pre>
+  </div>
+  <div class="row g-3 mt-2">
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">#include</h6><p class="small mb-0">Traiz o cabeçalho (biblioteca) antes da compilação: <code>stdio.h</code>, <code>stdlib.h</code>, <code>string.h</code>, <code>math.h</code>.</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">main()</h6><p class="small mb-0">Ponto de entrada do programa; <code>int main(void)</code> não recebe argumentos; <code>int main(int argc, char **argv)</code> recebe parâmetros de terminal.</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box warning mb-0"><h6 class="fw-bold">Ponto e vírgula</h6><p class="small mb-0">Todo comando termina com <code>;</code>. Blocos usam <code>{ }</code>; a indentação é estilo, não sintaxe (diferente do Python).</p></div></div>
+  </div>
+</section>
+
+<!-- 3 TIPOS / E/S -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">3. Tipos de dados, entrada e saída</h2>
+  <div class="table-comp table-responsive">
+    <table class="table table-striped mb-0">
+      <thead><tr><th>Tipo</th><th>Especifier no printf</th><th>Exemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>int</code></td><td><code>%d</code> / <code>%i</code></td><td><code>int idade = 17;</code></td></tr>
+        <tr><td><code>float</code></td><td><code>%f</code></td><td><code>float pi = 3.14f;</code></td></tr>
+        <tr><td><code>double</code></td><td><code>%lf</code></td><td><code>double salario = 2500.50;</code></td></tr>
+        <tr><td><code>char</code></td><td><code>%c</code></td><td><code>char letra = 'A';</code></td></tr>
+        <tr><td><code>char[]</code> (texto)</td><td><code>%s</code></td><td><code>char nome[50] = "Etec";</code></td></tr>
+        <tr><td><code>long</code> / <code>short</code></td><td><code>%ld / %hd</code></td><td>Inteiros maiores ou menores.</td></tr>
+        <tr><td><code>unsigned</code></td><td><code>%u</code></td><td>Apenas valores não negativos.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="code-wrap mt-3">
+    <div class="code-label">EntradaSaida.c — scanf com &amp; (endereço da variável)</div>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void) {
+    char nome[50];
+    int idade;
+    double nota;
+
+    printf("Digite seu nome: ");
+    scanf("%49s", nome);              // texto sem espaços; limita tamanho
+    printf("Digite sua idade: ");
+    scanf("%d", &amp;idade);              // &amp; = endereço da variável (ponteiro!)
+    printf("Digite sua nota: ");
+    scanf("%lf", &amp;nota);
+
+    printf("\n%s, você tem %d anos e nota %.1f\n", nome, idade, nota);
+    printf("Idade em 5 anos: %d\n", idade + 5);
+    return 0;
+}</code></pre>
+  </div>
+  <div class="explicacao-box danger"><p class="mb-0 small"><strong>Cuidado clássico:</strong> esqueça o <code>&amp;</code> no <code>scanf</code> de variáveis numéricas e o programa escreve em lixo de memória (comportamento indefinido, travamentos e falhas).</p></div>
+</section>
+
+<!-- 4 CONTROLE -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">4. Estruturas de controle</h2>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">Decisão: if / else e switch</div>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void) {
+    double media = 6.8;
+
+    if (media &gt;= 7.0) {
+        printf("Aprovado!\n");
+    } else if (media &gt;= 5.0) {
+        printf("Recuperação.\n");
+    } else {
+        printf("Reprovado.\n");
+    }
+
+    int opcao = 2;
+    switch (opcao) {
+        case 1: printf("Cadastrar\n"); break;
+        case 2: printf("Consultar\n"); break;
+        case 3: printf("Sair\n"); break;
+        default: printf("Opção inválida\n");
+    }
+    return 0;
+}</code></pre>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">Repetição: for, while, do-while</div>
+<pre><code class="language-c">for (int i = 1; i &lt;= 5; i++) {
+    printf("Volta %d\n", i);
+}
+
+int contador = 3;
+while (contador &gt; 0) {
+    printf("Contagem: %d\n", contador--);
+}
+
+int senha;
+do {
+    printf("Digite a senha (9999 =&gt; sai): ");
+    scanf("%d", &amp;senha);
+} while (senha != 9999);
+
+for (int n = 0; n &lt; 10; n++) {
+    if (n == 5) continue;   // pula a iteração
+    if (n == 8) break;     // interrompe tudo
+    printf("%d ", n);
+}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 FUNÇÕES -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">5. Funções e protótipos</h2>
+  <div class="code-wrap">
+    <div class="code-label">Funcoes.c — protótipo, retorno e passagem por valor</div>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+// Protótipo (assinatura) avisa ao compilador antes de usar
+int somar(int a, int b);
+void imprimirCabecalho(void);
+int fatorial(int n);
+
+int main(void) {
+    imprimirCabecalho();
+    printf("Soma: %d\n", somar(10, 20));
+    printf("Fatorial de 5: %d\n", fatorial(5));
+    return 0;
+}
+
+int somar(int a, int b) {
+    return a + b;
+}
+
+void imprimirCabecalho(void) {
+    puts("======= Sistema de Cálculo =======");
+}
+
+int fatorial(int n) {           // recursão
+    if (n &lt;= 1) return 1;
+    return n * fatorial(n - 1);
+}</code></pre>
+  </div>
+  <div class="explicacao-box warning"><p class="mb-0 small">No C, valores passados para funções são <strong>cópia</strong>; para alterar a variável original, passe o <em>endereço</em> (ponteiro) — próxima seção.</p></div>
+</section>
+
+<!-- 6 ARRAYS / STRINGS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">6. Vetores, matrizes e strings em C</h2>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">Vetor e matriz</div>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void) {
+    int notas[4] = {8, 5, 9, 7};
+    int soma = 0;
+
+    for (int i = 0; i &lt; 4; i++) {
+        soma += notas[i];
+    }
+    printf("Média: %.2f\n", soma / 4.0);
+
+    // Matriz 2x3
+    int tabuleiro[2][3] = {{1, 2, 3}, {4, 5, 6}};
+    printf("Posição [1][0] = %d\n", tabuleiro[1][0]);
+
+    for (int l = 0; l &lt; 2; l++)
+        for (int c = 0; c &lt; 3; c++)
+            printf("%d ", tabuleiro[l][c]);
+    return 0;
+}</code></pre>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">string.h — texto com arrays de char terminados em '\0'</div>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char destino[32];
+    char origem[] = "Olímpia";
+
+    strcpy(destino, origem);              // copia texto
+    strcat(destino, " - SP");             // concatena
+    printf("Tamanho: %zu\n", strlen(destino));
+
+    if (strcmp(origem, "Olímpia") == 0)   // compara (0 = igual)
+        puts("Textos iguais!");
+
+    // snprintf monta texto com segurança (evita estouro de buffer)
+    snprintf(destino, sizeof(destino), "Cidade: %s (%d)", origem, 15400);
+    puts(destino);
+    return 0;
+}</code></pre>
+      </div>
+    </div>
+  </div>
+  <div class="explicacao-box danger"><p class="mb-0 small"><strong>Estouro de buffer:</strong> <code>strcpy</code>/<code>gets</code> escrevem além do array se o texto for maior. Use sempre <code>snprintf</code>, <code>strncpy</code> com limite e valide o tamanho.</p></div>
+</section>
+
+<!-- 7 PONTEIROS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">7. Ponteiros: o recurso mais importante do C</h2>
+  <p>
+    Ponteiro é uma variável que guarda o <strong>endereço de memória</strong> de outra variável.
+    <code>&amp;x</code> pega o endereço; <code>*p</code> acessa o valor no endereço.
+  </p>
+  <div class="code-wrap">
+    <div class="code-label">Ponteiros.c — fundamentos</div>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+void trocar(int *a, int *b) {   // recebe endereços
+    int temp = *a;             // valor apontado por a
+    *a = *b;
+    *b = temp;
+}
+
+int main(void) {
+    int x = 10, y = 20;
+    int *p = &amp;x;             // p aponta para x
+
+    printf("Valor de x: %d\n", x);
+    printf("Endereço de x: %p\n", (void*)&amp;x);
+    printf("Valor via p: %d\n", *p);
+
+    *p = 99;                 // muda x pelo ponteiro
+    printf("Agora x = %d\n", x);
+
+    trocar(&amp;x, &amp;y);          // passa os endereços para inverter
+    printf("x=%d y=%d\n", x, y);
+    return 0;
+}</code></pre>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">Array é ponteiro</h6><p class="small mb-0"><code>notas[i]</code> equivale a <code>*(notas + i)</code>; por isso vetores funcionam passados para funções.</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">Ponteiro nulo</h6><p class="small mb-0">Use <code>NULL</code> para indicar ausência; sempre cheque antes de usar <code>*p</code>.</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box warning mb-0"><h6 class="fw-bold">Ponteiro selvagem</h6><p class="small mb-0">Nunca dereference um ponteiro não inicializado ou já liberado (segmentation fault).</p></div></div>
+  </div>
+</section>
+
+<!-- 8 STRUCTS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">8. Structs, typedef, enums e ponteiros de função</h2>
+  <div class="code-wrap">
+    <div class="code-label">Estruturas.c — agrupar dados como em uma "classe simples"</div>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+typedef struct {
+    int id;
+    char nome[50];
+    double nota;
+} Aluno;
+
+typedef enum { REPROVADO, RECUPERACAO, APROVADO } Situacao;
+
+// Ponteiro de função: tratador de operação genérica
+typedef int (*Operacao)(int, int);
+
+int somar(int a, int b) { return a + b; }
+int multiplicar(int a, int b) { return a * b; }
+
+int main(void) {
+    Aluno aluno = {.id = 1, .nome = "Ana", .nota = 9.2};
+
+    Situacao s = aluno.nota &gt;= 7.0 ? APROVADO : RECUPERACAO;
+    printf("%s | nota %.1f | situação %d\n",
+           aluno.nome, aluno.nota, s);
+
+    Operacao op = somar;
+    printf("10 + 20 = %d\n", op(10, 20));
+    op = multiplicar;
+    printf("10 * 20 = %d\n", op(10, 20));
+    return 0;
+}</code></pre>
+  </div>
+</section>
+
+<!-- 9 MEMORIA DINAMICA -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">9. Alocação dinâmica de memória (heap)</h2>
+  <p>Vetores fixos (<code>int v[5];</code>) têm tamanho definido na compilação. Com <code>malloc/calloc</code> você cresce a memória em tempo de execução e precisa <strong>liberar com <code>free()</code></strong>.</p>
+  <div class="code-wrap">
+    <div class="code-label">Memoria.c — calloc, realoc e free</div>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void) {
+    int quantidade = 5;
+    int *vetor = calloc(quantidade, sizeof(int));  // zeros e estrutura válida
+
+    if (vetor == NULL) {
+        puts("Sem memória!");
+        return 1;
+    }
+
+    for (int i = 0; i &lt; quantidade; i++)
+        vetor[i] = (i + 1) * 10;
+
+    // Crescer para 8 posições
+    int *temp = realloc(vetor, 8 * sizeof(int));
+    if (temp != NULL) vetor = temp;
+
+    printf("Item 2: %d\n", vetor[2]);
+
+    free(vetor);        // devolve a memória ao SO
+    vetor = NULL;       // evita "ponteiro pendurado"
+    return 0;
+}</code></pre>
+  </div>
+</section>
+
+<!-- 10 ARQUIVOS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">10. Arquivos: <code>FILE *</code> e persistência simples</h2>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">Gravando texto — fopen/fprintf/fclose</div>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void) {
+    FILE *arquivo = fopen("alunos.txt", "w");  // w = escrita (sobrescreve)
+    if (arquivo == NULL) {
+        puts("Não abriu!");
+        return 1;
+    }
+
+    fprintf(arquivo, "Ana;9.2\n");
+    fprintf(arquivo, "Bruno;6.4\n");
+    fclose(arquivo);
+    return 0;
+}</code></pre>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">Lendo texto — fscanf / fgets</div>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void) {
+    FILE *arquivo = fopen("alunos.txt", "r");   // r = leitura
+    char nome[50];
+    double nota;
+
+    while (fscanf(arquivo, "%49[^;];%lf\n", nome, &amp;nota) == 2) {
+        printf("%s -&gt; %.1f\n", nome, nota);
+    }
+    fclose(arquivo);
+
+    // Modos: "a" anexar, "rb"/"wb" binário, "r+" leitura e escrita
+    return 0;
+}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 BITWISE -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">11. Operadores bit-a-bit e flags (usados em IoT e registros)</h2>
+  <div class="code-wrap">
+    <div class="code-label">Bitwise.c — controle de bits de um byte</div>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdint.h&gt;
+
+// Cada macro liga um bit (1 &lt;&lt; n desloca o 1 para a posição n)
+#define FLAG_LER   (1 &lt;&lt; 0)   // 00000001
+#define FLAG_ESCREVER (1 &lt;&lt; 1) // 00000010
+#define FLAG_EXECUTAR (1 &lt;&lt; 2) // 00000100
+
+int main(void) {
+    uint8_t permissoes = FLAG_LER | FLAG_ESCREVER;   // liga bits (OR)
+
+    if (permissoes &amp; FLAG_LER) puts("Pode ler");      // testa bit (AND)
+    permissoes &amp;= ~FLAG_ESCREVER;                    // desliga bit (AND NOT)
+    permissoes ^= FLAG_EXECUTAR;                     // inverte bit (XOR)
+
+    printf("Permissões: %u (0b", permissoes);
+    for (int i = 7; i &gt;= 0; i--) printf("%d", (permissoes &gt;&gt; i) &amp; 1);
+    puts(")");
+    return 0;
+}</code></pre>
+  </div>
+  <div class="explicacao-box tip"><p class="mb-0 small">Em Arduino/ESP32, <code>digitalRead</code>, registradores de GPIO e protocolos (I²C, SPI) usam exatamente esses operadores para ligar/desligar pinos e montar bytes de comando.</p></div>
+</section>
+
+<!-- 13. REFERENCIA DE BIBLIOTECAS / MAKEFILE / GLOSSARIO -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">13. Referência das bibliotecas padrão mais usadas</h2>
+  <div class="row g-3">
+    <div class="col-lg-4">
+      <div class="table-comp table-responsive">
+        <table class="table table-sm table-striped mb-0">
+          <thead><tr><th>&lt;stdio.h&gt;</th><th>Função</th></tr></thead>
+          <tbody>
+            <tr><td><code>printf("...", v)</code></td><td>Escreve formatado na tela.</td></tr>
+            <tr><td><code>scanf("%d", &amp;x)</code></td><td>Lê valor do teclado.</td></tr>
+            <tr><td><code>fopen/fclose</code></td><td>Abre/fecha arquivo.</td></tr>
+            <tr><td><code>fgets(buf, n, f)</code></td><td>Lê linha inteira.</td></tr>
+            <tr><td><code>fprintf(f, ...)</code></td><td>Escreve no arquivo.</td></tr>
+            <tr><td><code>getchar()</code></td><td>Lê um caractere.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="table-comp table-responsive">
+        <table class="table table-sm table-striped mb-0">
+          <thead><tr><th>&lt;string.h&gt;</th><th>Função</th></tr></thead>
+          <tbody>
+            <tr><td><code>strlen(s)</code></td><td>Tamanho da string.</td></tr>
+            <tr><td><code>strcpy(d, o)</code></td><td>Copia para d.</td></tr>
+            <tr><td><code>strcat(d, o)</code></td><td>Concatena em d.</td></tr>
+            <tr><td><code>strcmp(a, b)</code></td><td>0 se iguais.</td></tr>
+            <tr><td><code>strstr(s, x)</code></td><td>Achado da substring.</td></tr>
+            <tr><td><code>sprintf(s, fmt, ...)</code></td><td>Monta string formatada.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="table-comp table-responsive">
+        <table class="table table-sm table-striped mb-0">
+          <thead><tr><th>&lt;stdlib.h&gt; / &lt;math.h&gt;</th><th>Função</th></tr></thead>
+          <tbody>
+            <tr><td><code>malloc/calloc/free</code></td><td>Memória dinâmica.</td></tr>
+            <tr><td><code>atoi/atof</code></td><td>String para número.</td></tr>
+            <tr><td><code>exit(codigo)</code></td><td>Encerra programa.</td></tr>
+            <tr><td><code>rand()/srand()</code></td><td>Números aleatórios.</td></tr>
+            <tr><td><code>sqrt/pow/ceil/fabs</code></td><td>Matemática real.</td></tr>
+            <tr><td><code>qsort</code></td><td>Ordenação da stdlib.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">bibliotecas_demo.c — combinando as três bibliotecas</div>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+
+int main(void) {
+    char nome[50];
+    printf("Seu nome: ");
+    fgets(nome, sizeof nome, stdin);
+    nome[strcspn(nome, "\n")] = '\0';       /* remove o \n do fgets */
+
+    char saudacao[80] = "Olá, ";
+    strcat(saudacao, nome);
+    strcat(saudacao, "!");
+    printf("Tamanho: %zu | %s\n", strlen(saudacao), saudacao);
+
+    double lado = 3.0;
+    printf("Área do quadrado: %.2f\n", pow(lado, 2));
+    return 0;
+}
+/* compilar com math: gcc demo.c -o demo -lm */</code></pre>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">14. Makefile: automatizando compilação de múltiplos arquivos</h2>
+  <div class="code-wrap">
+    <div class="code-label">Makefile — projeto com vários .c (use tab, não espaços, nas receitas)</div>
+<pre><code class="language-makefile">CC = gcc
+CFLAGS = -Wall -Wextra -std=c11
+
+app: main.o cadastro.o relatorio.o
+	$(CC) $(CFLAGS) main.o cadastro.o relatorio.o -o app -lm
+
+main.o: main.c cadastro.h
+	$(CC) $(CFLAGS) -c main.c
+
+cadastro.o: cadastro.c cadastro.h
+	$(CC) $(CFLAGS) -c cadastro.c
+
+relatorio.o: relatorio.c cadastro.h
+	$(CC) $(CFLAGS) -c relatorio.c
+
+run: app
+	./app
+
+clean:
+	rm -f *.o app</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Terminal</div>
+<pre><code class="language-bash">make          # compila o que mudou
+make run      # compila e executa
+make clean    # remove objetos e binário</code></pre>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">15. Glossário de C</h2>
+  <div class="table-comp table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>Termo</th><th>Significado prático</th></tr></thead>
+      <tbody>
+        <tr><td>Compilador</td><td>Traduz C para instruções de máquina (GCC, Clang, MSVC).</td></tr>
+        <tr><td>Header (.h)</td><td>Declarações de funções e structs compartilhadas entre arquivos.</td></tr>
+        <tr><td>Include guard</td><td><code>#ifndef</code>/<code>#define</code>/<code>#endif</code> evita include duplicado.</td></tr>
+        <tr><td>Ponteiro</td><td>Variável que guarda um endereço de memória (<code>int *p = &amp;x</code>).</td></tr>
+        <tr><td>Desreferência</td><td><code>*p</code> acessa o valor no endereço armazenado.</td></tr>
+        <tr><td>Stack / Heap</td><td>Memória automática (variáveis locais) / memória pedida com malloc.</td></tr>
+        <tr><td>Vazamento (leak)</td><td>malloc sem free: a memória nunca retorna ao sistema.</td></tr>
+        <tr><td>Segmentation fault</td><td>Acesso a memória inválida: ponteiro nulo, fora do vetor, uso após free.</td></tr>
+        <tr><td>struct / typedef / enum</td><td>Agrupar campos / apelido de tipo / conjunto de constantes nomeadas.</td></tr>
+        <tr><td>Bitwise</td><td>Operações sobre bits: flags de hardware, protocolos, otimização.</td></tr>
+        <tr><td>volatile / const</td><td>Aviso ao otimizador (hardware) / valor que não muda.</td></tr>
+        <tr><td>Cross-compiler</td><td>Compila para arquivos embarcados (Arduino, ESP32, microcontroladores).</td></tr>
+        <tr><td>Arduino / ESP-IDF</td><td>C++/C para placas; C é a base dos registros e drivers.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- EXERCICIOS RESOLVIDOS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">Exercícios resolvidos comentados</h2>
+
+  <h5 class="fw-bold text-primary mt-2"><i class="bi bi-sort-down me-2"></i>Básico — bolha (bubble sort) em vetor</h5>
+  <div class="code-wrap">
+    <div class="code-label">bolha.c</div>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+void bolha(int v[], int n) {
+    for (int i = 0; i &lt; n - 1; i++) {
+        int trocou = 0;
+        for (int j = 0; j &lt; n - 1 - i; j++) {
+            if (v[j] &gt; v[j + 1]) {
+                int temp = v[j];
+                v[j] = v[j + 1];
+                v[j + 1] = temp;
+                trocou = 1;
+            }
+        }
+        if (!trocou) break; /* já está ordenado */
+    }
+}
+
+int main(void) {
+    int numeros[] = {42, 7, 19, 3, 88, 23};
+    int n = sizeof(numeros) / sizeof(numeros[0]);
+    bolha(numeros, n);
+    for (int i = 0; i &lt; n; i++) printf("%d ", numeros[i]);
+    return 0;
+}</code></pre>
+  </div>
+
+  <h5 class="fw-bold text-primary mt-4"><i class="bi bi-type me-2"></i>Intermediário — validar CPF-like: tamanho e dígitos numéricos</h5>
+  <div class="code-wrap">
+    <div class="code-label">valida_cpf.c</div>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;ctype.h&gt;
+
+int cpfValido(const char cpf[]) {
+    int digitos = 0;
+    for (int i = 0; cpf[i]; i++) {
+        if (isdigit((unsigned char)cpf[i])) digitos++;
+        else if (cpf[i] != '.' &amp;&amp; cpf[i] != '-') return 0; /* caractere estranho */
+    }
+    return digitos == 11;
+}
+
+int main(void) {
+    char entrada[20];
+    printf("CPF (xxx.xxx.xxx-xx): ");
+    fgets(entrada, sizeof entrada, stdin);
+    entrada[strcspn(entrada, "\n")] = '\0';
+    puts(cpfValido(entrada) ? "Formato aceito (11 dígitos)."
+                            : "Formato inválido.");
+    return 0;
+}</code></pre>
+  </div>
+
+  <h5 class="fw-bold text-primary mt-4"><i class="bi bi-database me-2"></i>Avançado — struct de cadastro gravada em arquivo binário</h5>
+  <div class="code-wrap">
+    <div class="code-label">cadastro.c</div>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+typedef struct {
+    int id;
+    char nome[50];
+    float nota;
+} Aluno;
+
+void cadastrar(FILE *f) {
+    Aluno a;
+    printf("Id: ");    scanf("%d", &amp;a.id);
+    getchar();
+    printf("Nome: ");  fgets(a.nome, sizeof a.nome, stdin);
+    a.nome[strcspn(a.nome, "\n")] = '\0';
+    printf("Nota: ");  scanf("%f", &amp;a.nota);
+    fwrite(&amp;a, sizeof(Aluno), 1, f);
+}
+
+void listar(FILE *f) {
+    Aluno a;
+    rewind(f);
+    while (fread(&amp;a, sizeof(Aluno), 1, f))
+        printf("%d | %s | %.1f\n", a.id, a.nome, a.nota);
+}
+
+int main(void) {
+    FILE *f = fopen("alunos.dat", "ab+");
+    if (!f) { perror("Erro ao abrir"); return 1; }
+    cadastrar(f);
+    listar(f);
+    fclose(f);
+    return 0;
+}</code></pre>
+  </div>
+</section>
+
+<!-- 12 FERRAMENTAS / ONDE / EXERCICIOS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">12. Ferramentas, onde usar e exercícios</h2>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-hammer"></i></div><div><h6>GCC / Clang / Make</h6><p class="small">Compiladores gratuitos; <code>make</code> automatiza projetos com múltiplos arquivos <code>.c</code>.</p></div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-motherboard"></i></div><div><h6>Arduino IDE / PlatformIO / STM32CubeIDE</h6><p class="small">Ecossistemas de placas: Arduino Uno, ESP32, Raspberry Pi Pico (C/C++) e STM32.</p></div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-bug"></i></div><div><h6>Depuração: GDB, LLDB e breakpoints da IDE</h6><p class="small">Inspeção de variáveis e memória; Valgrind detecta vazamentos de <code>malloc</code> não liberado.</p></div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-book"></i></div><div><h6>Referências</h6><p class="small">K&amp;R "The C Programming Language" (clássico), <code>cplusplus.com/reference/clibrary</code>, man pages do Linux (<code>man printf</code>).</p></div></div>
+
+  <div class="table-comp table-responsive mt-3">
+    <table class="table table-striped mb-0">
+      <thead><tr><th>Área</th><th>Exemplos de uso do C</th></tr></thead>
+      <tbody>
+        <tr><td>Microcontroladores / IoT</td><td>Firmware de sensores, estações meteorológicas, automação residencial (ESP32, Arduino).</td></tr>
+        <tr><td>Sistemas operacionais</td><td>Núcleo do Linux, drivers de placa, kernels embutidos em roteadores.</td></tr>
+        <tr><td>Bibliotecas de alto desempenho</td><td>Python, Node.js e Java usam bibliotecas C para matemática e criptografia.</td></tr>
+        <tr><td>Games e engines</td><td>Código crítico de Unreal,SDL e emuladores; visão geral em <a href="cpp.html">C++</a>.</td></tr>
+        <tr><td>Tratamento de sinal e médica</td><td>Equipamentos embarcados que exigem tempo de resposta previsível.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="row g-3 mt-3">
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-primary">Básico</h6>
+      <ol class="small">
+        <li>Conversor Celsius ↔ Fahrenheit com <code>scanf/printf</code>.</li>
+        <li>Tabuada completa de 1 a 10 com <code>for</code> aninhado.</li>
+        <li>Maior e menor de um vetor de 10 números.</li>
+        <li>Contador de vogais de uma frase digitada.</li>
+      </ol>
+    </div>
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-success">Intermediário</h6>
+      <ol class="small">
+        <li>Função que inverte um vetor usando ponteiros.</li>
+        <li>Cadastro de 5 alunos em <code>struct</code> com notas e média.</li>
+        <li>Lista de compras com <code>calloc</code> crescendo com <code>realloc</code>.</li>
+        <li>Persista o cadastro em arquivo CSV e recarregue no início.</li>
+      </ol>
+    </div>
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-danger">Embarcado (liga com a disciplina IoT)</h6>
+      <ol class="small">
+        <li>LED pisante com botão no Arduino (digitalRead/digitalWrite).</li>
+        <li>Leitor de temperatura DHT11 exibido em display LCD.</li>
+        <li>Semáforo com temporizador e LEDs usando bitwise.</li>
+        <li>Leia a disciplina de Sistemas Embarcados na <a href="grade.html">grade curricular</a>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="d-flex flex-wrap gap-2 mt-4">
+    <a class="btn btn-sm btn-outline-primary" href="cpp.html"><i class="bi bi-speedometer2 me-1"></i>Próximo: C++</a>
+    <a class="btn btn-sm btn-outline-success" href="python.html"><i class="bi bi-filetype-py me-1"></i>Anterior: Python</a>
+    <a class="btn btn-sm btn-outline-info" href="mobile.html"><i class="bi bi-phone me-1"></i>Ferramentas Mobile</a>
+  </div>
+</section>
+
+</main>
+
+<div id="atlas-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

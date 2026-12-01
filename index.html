@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Dev: Java — Referência Completa (Página Principal)</title>
+<meta name="description" content="Guia completo de Java: sintaxe, POO, collections, JDBC, Spring Boot, ferramentas, exemplos e exercícios. Página principal do Atlas Dev.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div id="atlas-navbar"></div>
+
+<!-- ================= HERO ================= -->
+<header class="hero-bg">
+  <div class="container">
+    <span class="hero-badge"><i class="bi bi-star-fill"></i> Página principal · Linguagem âncora do Atlas</span>
+    <h1 class="display-4 fw-bold mb-3">Java: a linguagem que <span class="text-info">move o mundo corporativo</span></h1>
+    <p class="lead opacity-90 mb-4" style="max-width:780px">
+      Guia completo da linguagem âncora do curso: da primeira linha <code>Hello World</code> até Spring Boot,
+      passando por POO, collections, exceções e banco de dados. Ao lado, o mapa de todas as outras linguagens
+      e tecnologias do Atlas Dev.
+    </p>
+    <div class="d-flex flex-wrap gap-3 mb-5">
+      <a href="#java" class="btn-hero-primary"><i class="bi bi-code-slash me-2"></i>Começar a estudar Java</a>
+      <a href="infografico.html" class="btn-hero-outline"><i class="bi bi-diagram-3-fill me-2"></i>Infográfico Web (DOM · API · JSON · Bootstrap)</a>
+      <a href="grade.html" class="btn-hero-outline"><i class="bi bi-mortarboard-fill me-2"></i>Grade Curricular</a>
+    </div>
+    <div class="row g-3 text-center">
+      <div class="col-6 col-md-3"><div class="stat-num">1995</div><div class="small opacity-75">Ano de lançamento</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">3+ bilhões</div><div class="small opacity-75">de dispositivos Android</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">#1</div><div class="small opacity-75">em vagas enterprise</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">WORA</div><div class="small opacity-75">Write Once, Run Anywhere</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+<!-- ================= MAPA DO ATLAS ================= -->
+<section class="mb-5">
+  <span class="section-kicker">Mapa do Atlas</span>
+  <h2 class="section-title h3">Todas as tecnologias deste guia</h2>
+  <div class="row g-3">
+    <div class="col-6 col-md-4 col-lg-3">
+      <a class="tech-card" href="index.html">
+        <div class="tech-icon" style="background:var(--java)"><i class="bi bi-cup-hot"></i></div>
+        <h5>Java</h5><p>Linguagem âncora: backend, Android e sistemas corporativos.</p>
+        <div class="tech-tags"><span>POO</span><span>Spring</span><span>Android</span></div>
+      </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+      <a class="tech-card" href="csharp.html">
+        <div class="tech-icon" style="background:var(--csharp)"><i class="bi bi-hash"></i></div>
+        <h5>C#</h5><p>.NET, Unity (games) e aplicações Windows.</p>
+        <div class="tech-tags"><span>.NET</span><span>Unity</span><span>LINQ</span></div>
+      </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+      <a class="tech-card" href="python.html">
+        <div class="tech-icon" style="background:var(--python)"><i class="bi bi-filetype-py"></i></div>
+        <h5>Python</h5><p>Dados, automação, IA e backend com Django/Flask.</p>
+        <div class="tech-tags"><span>IA</span><span>Scripts</span><span>Dados</span></div>
+      </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+      <a class="tech-card" href="c.html">
+        <div class="tech-icon" style="background:var(--c)"><i class="bi bi-cpu"></i></div>
+        <h5>Linguagem C</h5><p>Base de sistemas, drivers e microcontroladores.</p>
+        <div class="tech-tags"><span>Ponteiros</span><span>IoT</span><span>Embarcados</span></div>
+      </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+      <a class="tech-card" href="cpp.html">
+        <div class="tech-icon" style="background:var(--cpp)"><i class="bi bi-speedometer2"></i></div>
+        <h5>C++</h5><p>Performance extrema: games, engines e sistemas críticos.</p>
+        <div class="tech-tags"><span>STL</span><span>Games</span><span>Qt</span></div>
+      </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+      <a class="tech-card" href="html.html">
+        <div class="tech-icon" style="background:var(--html)"><i class="bi bi-filetype-html"></i></div>
+        <h5>HTML5</h5><p>A estrutura de toda página da web.</p>
+        <div class="tech-tags"><span>Tags</span><span>Forms</span><span>SEO</span></div>
+      </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+      <a class="tech-card" href="css.html">
+        <div class="tech-icon" style="background:var(--css)"><i class="bi bi-filetype-css"></i></div>
+        <h5>CSS3</h5><p>Estilo, layout, Flexbox, Grid e animações.</p>
+        <div class="tech-tags"><span>Flexbox</span><span>Grid</span><span>Responsivo</span></div>
+      </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+      <a class="tech-card" href="php.html">
+        <div class="tech-icon" style="background:var(--php)"><i class="bi bi-filetype-php"></i></div>
+        <h5>PHP</h5><p>Backend clássico da web: WordPress, e-commerces, PDO.</p>
+        <div class="tech-tags"><span>Web</span><span>MySQL</span><span>Laravel</span></div>
+      </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+      <a class="tech-card" href="mobile.html">
+        <div class="tech-icon" style="background:var(--mobile)"><i class="bi bi-phone"></i></div>
+        <h5>Mobile APK</h5><p>Ferramentas para criar e publicar aplicativos Android.</p>
+        <div class="tech-tags"><span>Flutter</span><span>Kotlin</span><span>React Native</span></div>
+      </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+      <a class="tech-card" href="infografico.html">
+        <div class="tech-icon" style="background:var(--web)"><i class="bi bi-diagram-3-fill"></i></div>
+        <h5>Infográfico Web</h5><p>DOM, API REST, JSON, Bootstrap e bancos de dados.</p>
+        <div class="tech-tags"><span>DOM</span><span>API</span><span>JSON</span><span>DB</span></div>
+      </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+      <a class="tech-card" href="grade.html">
+        <div class="tech-icon" style="background:linear-gradient(135deg,#14b8a6,#0ea5e9)"><i class="bi bi-mortarboard-fill"></i></div>
+        <h5>Grade Curricular</h5><p>As 12 disciplinas do Técnico em Desenvolvimento de Sistemas.</p>
+        <div class="tech-tags"><span>Etec</span><span>Plano de Estudos</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JAVA ================= -->
+<section id="java" class="card p-4 p-md-5 mb-4">
+  <span class="section-kicker"><span class="lang-dot dot-java"></span>Referência central</span>
+  <h2 class="section-title h3">1. O que é o Java e por que ele importa</h2>
+  <p>
+    <strong>Java</strong> é uma linguagem de programação <strong>orientada a objetos</strong>, fortemente tipada e
+    compilada para a <strong>JVM</strong> (Java Virtual Machine). Criada em 1995 por James Gosling na Sun Microsystems
+    (hoje Oracle), seu lema histórico é <em>“Write Once, Run Anywhere”</em> — o mesmo bytecode roda em Windows, Linux,
+    macOS e servidores na nuvem sem recompilar.
+  </p>
+  <div class="explicacao-box tip">
+    <h6 class="fw-bold"><i class="bi bi-lightbulb-fill text-warning me-2"></i>Entenda em uma linha</h6>
+    <p class="mb-0">O código <code>.java</code> vira <code>.class</code> (bytecode) pelo compilador <code>javac</code>, e a JVM interpreta esse bytecode na máquina alvo. É por isso que o Java funciona em tantos lugares diferentes.</p>
+  </div>
+  <div class="row g-3 mt-2">
+    <div class="col-md-4">
+      <div class="card p-3 h-100"><h6 class="fw-bold"><i class="bi bi-android2 me-2 text-success"></i>Android</h6><p class="small text-muted mb-0">A linguagem oficial histórica dos aplicativos Android (junto com Kotlin).</p></div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-3 h-100"><h6 class="fw-bold"><i class="bi bi-hdd-network me-2 text-primary"></i>Backend corporativo</h6><p class="small text-muted mb-0">Bancos, seguradoras, varejo e ERPs usam Java/Spring em servidores Linux na nuvem.</p></div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-3 h-100"><h6 class="fw-bold"><i class="bi bi-cpu me-2 text-danger"></i>Grandes sistemas</h6><p class="small text-muted mb-0">Hadoop, Kafka, Elasticsearch e muito ecossistema open-source são escritos em Java.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">2. Ferramentas e ambiente de desenvolvimento</h2>
+  <p>Antes de programar, instale o <strong>JDK</strong> (Java Development Kit) — é ele que traz o compilador <code>javac</code> e a JVM para executar.</p>
+
+  <div class="tool-row">
+    <div class="tool-ico"><i class="bi bi-box-seam"></i></div>
+    <div><h6>JDK (Java Development Kit)</h6><p>Kit de desenvolvimento. Inclui <code>javac</code> (compilador), <code>java</code> (executor) e bibliotecas. Baixe na Oracle ou use distribuições gratuitas como <strong>Amazon Corretto</strong>, <strong>Adoptium/Temurin</strong> ou <strong>Azul Zulu</strong>. Versão recomendada: LTS 21 ou 17.</p></div>
+  </div>
+  <div class="tool-row">
+    <div class="tool-ico"><i class="bi bi-pc-display"></i></div>
+    <div><h6>IDEs (Editores com inteligência)</h6><p><strong>IntelliJ IDEA Community</strong> (gratuito, o mais usado no mercado), <strong>Eclipse</strong> (clássico do curso técnico), <strong>Apache NetBeans</strong> e <strong>VS Code</strong> (extensão Language Support for Java by Red Hat).</p></div>
+  </div>
+  <div class="tool-row">
+    <div class="tool-ico"><i class="bi bi-diagram-3"></i></div>
+    <div><h6>Gerenciadores de build</h6><p><strong>Maven</strong> (pom.xml) e <strong>Gradle</strong> (build.gradle): baixam dependências, organizam o projeto e empacotam o JAR/WAR. O Spring Boot usa ambos por padrão.</p></div>
+  </div>
+  <div class="tool-row">
+    <div class="tool-ico"><i class="bi bi-database"></i></div>
+    <div><h6>Banco de dados para testar</h6><p><strong>MySQL</strong> / <strong>MariaDB</strong> com <strong>MySQL Workbench</strong> ou <strong>DBeaver</strong>; para apps web, use também <strong>Apache Tomcat</strong> (servidor de servlet) quando trabalhar com JSP/Servlets.</p></div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-label">Terminal — verificar a instalação</div>
+<pre><code class="language-bash">java -version        # mostra a JVM instalada
+javac -version       # mostra o compilador
+mkdir meu-projeto && cd meu-projeto
+javac MeuPrograma.java   # compila gera MeuPrograma.class
+java MeuPrograma          # executa (não usa .class no comando)</code></pre>
+  </div>
+  <div class="explicacao-box warning">
+    <h6 class="fw-bold"><i class="bi bi-exclamation-triangle-fill me-2 text-warning"></i>Atenção com o nome do arquivo</h6>
+    <p class="mb-0">Em Java, o nome do arquivo <strong>.java</strong> deve ser exatamente igual ao da classe pública, com a mesma grafia e maiúsculas: <code>OlaMundo.java</code> contém <code>public class OlaMundo</code>.</p>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">3. Sintaxe básica: primeiro programa, estrutura e comentários</h2>
+  <div class="code-wrap">
+    <div class="code-label">OlaMundo.java — seu primeiro programa</div>
+<pre><code class="language-java">// Comentário de uma linha
+/* Comentário
+   de várias linhas */
+public class OlaMundo {
+
+    // método principal: ponto de entrada de qualquer programa Java
+    public static void main(String[] args) {
+        System.out.println("Olá, Mundo! Bem-vindo ao Atlas Dev ☕");
+        System.out.print("Mensagem sem quebra de linha. ");
+        System.out.println("Próxima fica na mesma linha anterior.");
+    }
+}</code></pre>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="explicacao-box tip mb-0">
+        <h6 class="fw-bold">Anatomia explicada</h6>
+        <ul class="small mb-0">
+          <li><code>public</code> — modificador de acesso (visível de qualquer lugar).</li>
+          <li><code>class</code> — define uma classe, bloco fundamental do Java.</li>
+          <li><code>static</code> — pertence à classe, não ao objeto; permite executar sem instanciar.</li>
+          <li><code>void</code> — o método não retorna valor.</li>
+          <li><code>main(String[] args)</code> — assinatura padrão que a JVM procura para iniciar.</li>
+          <li><code>System.out.println()</code> — imprime no console com quebra de linha.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="explicacao-box mb-0">
+        <h6 class="fw-bold">Regras de estilo</h6>
+        <ul class="small mb-0">
+          <li>Nomes de classe: <strong>UpperCamelCase</strong> → <code>ClientePedido</code>.</li>
+          <li>Nomes de variável/método: <strong>lowerCamelCase</strong> → <code>calcularFrete</code>.</li>
+          <li>Constantes: <strong>UPPER_SNAKE_CASE</strong> → <code>TAXA_JUROS</code>.</li>
+          <li>Todo comando termina com <code>;</code> e blocos ficam entre <code>{ }</code>.</li>
+          <li>O Java é sensível a maiúsculas e minúsculas: <code>idade</code> ≠ <code>Idade</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">4. Tipos de dados, variáveis e operadores</h2>
+  <p>Java é <strong>fortemente tipado</strong>: toda variável declara seu tipo antes de receber valor.</p>
+  <div class="table-comp table-responsive">
+    <table class="table table-striped mb-0">
+      <thead><tr><th>Tipo</th><th>Uso</th><th>Exemplo de valor</th><th>Tamanho aproximado</th></tr></thead>
+      <tbody>
+        <tr><td><code>int</code></td><td>Números inteiros</td><td><code>42</code></td><td>32 bits</td></tr>
+        <tr><td><code>long</code></td><td>Inteiros grandes</td><td><code>15000000000L</code></td><td>64 bits</td></tr>
+        <tr><td><code>double</code></td><td>Casas decimais</td><td><code>3.14</code></td><td>64 bits</td></tr>
+        <tr><td><code>float</code></td><td>Decimal com menos precisão</td><td><code>1.99f</code></td><td>32 bits</td></tr>
+        <tr><td><code>boolean</code></td><td>Verdadeiro/falso</td><td><code>true / false</code></td><td>1 bit lógico</td></tr>
+        <tr><td><code>char</code></td><td>Um caractere</td><td><code>'A'</code></td><td>16 bits</td></tr>
+        <tr><td><code>String</code></td><td>Texto (classe)</td><td><code>"Atlas Dev"</code></td><td>Objeto</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="code-wrap mt-3">
+    <div class="code-label">Variaveis.java — declaração, entrada e operadores</div>
+<pre><code class="language-java">import java.util.Scanner;
+
+public class Variaveis {
+    public static void main(String[] args) {
+        String nome = "Estudante";
+        int idade = 17;
+        double nota = 8.5;
+        boolean matriculado = true;
+        final double PI = 3.14159; // final = constante, não pode mudar
+
+        // Operadores aritméticos: + - * / %
+        int soma = 10 + 3;        // 13
+        int resto = 10 % 3;        // 1 (módulo)
+
+        // Operadores relacionais: == != &gt; &lt; &gt;= &lt;=
+        boolean maior = idade &gt; 15;
+
+        // Operadores lógicos: &amp;&amp; (e) || (ou) ! (não)
+        boolean podeDirigir = idade &gt;= 18 &amp;&amp; matriculado;
+
+        System.out.println(nome + " tem " + idade + " anos.");
+        System.out.println("Soma = " + soma + " | Resto = " + resto);
+
+        // Entrada de dados pelo teclado
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Digite sua nota: ");
+        double entrada = sc.nextDouble();
+        System.out.println("Você digitou: " + entrada);
+        sc.close();
+    }
+}</code></pre>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">5. Estruturas de controle (decisão e repetição)</h2>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">Decisão: if / else if / else e switch</div>
+<pre><code class="language-java">double media = 6.8;
+
+if (media &gt;= 7.0) {
+    System.out.println("Aprovado!");
+} else if (media &gt;= 5.0) {
+    System.out.println("Recuperação.");
+} else {
+    System.out.println("Reprovado.");
+}
+
+int dia = 3;
+switch (dia) {
+    case 1 -&gt; System.out.println("Domingo");
+    case 2 -&gt; System.out.println("Segunda");
+    default -&gt; System.out.println("Dia útil qualquer");
+}</code></pre>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">Repetição: for, while e do-while</div>
+<pre><code class="language-java">// for: quando sabemos quantas vezes repetir
+for (int i = 1; i &lt;= 5; i++) {
+    System.out.println("Volta número " + i);
+}
+
+// while: repete enquanto a condição for verdadeira
+int contador = 3;
+while (contador &gt; 0) {
+    System.out.println("Contagem: " + contador);
+    contador--;
+}
+
+// do-while: executa pelo menos uma vez
+int senha;
+do {
+    senha = 1234; // simulando leitura
+} while (senha != 9999);
+
+// break interrompe; continue pula para a próxima iteração
+for (int n = 0; n &lt; 10; n++) {
+    if (n == 5) continue;
+    if (n == 8) break;
+    System.out.print(n + " ");
+}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">6. Arrays e Strings</h2>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">Array vetor e matriz</div>
+<pre><code class="language-java">// Vetor (uma dimensão)
+int[] notas = new int[4];
+notas[0] = 8;
+notas[1] = 5;
+notas[2] = 9;
+notas[3] = 7;
+
+// Forma curta com valores já prontos
+String[] frutas = {"Maçã", "Banana", "Laranja"};
+
+for (int i = 0; i &lt; frutas.length; i++) {
+    System.out.println(i + " -&gt; " + frutas[i]);
+}
+
+// for-each (não precisa de índice)
+for (int nota : notas) {
+    System.out.println("Nota: " + nota);
+}
+
+// Matriz (duas dimensões)
+int[][] tabuleiro = {{1, 2, 3}, {4, 5, 6}};
+System.out.println(tabuleiro[1][0]); // 4</code></pre>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">Strings — métodos úteis</div>
+<pre><code class="language-java">String nome = "  Atlas Dev  ";
+
+System.out.println(nome.trim());          // remove espaços
+System.out.println(nome.length());        // tamanho
+System.out.println(nome.toUpperCase());   // MAIÚSCULO
+System.out.println(nome.toLowerCase());   // minúsculo
+System.out.println(nome.charAt(2));       // caractere da posição
+System.out.println(nome.contains("Dev")); // true
+System.out.println(nome.replace("Dev", "Java"));
+
+// IGUALDADE DE TEXTO: use equals(), nunca ==
+String a = new String("java");
+String b = new String("java");
+System.out.println(a.equals(b));          // true
+System.out.println(a == b);                // false (compara referência)
+
+// quebra de texto em array
+String csv = "maçã,banana,uva";
+String[] itens = csv.split(",");</code></pre>
+      </div>
+      <div class="explicacao-box danger">
+        <p class="mb-0 small"><strong>Erro clássico:</strong> comparar strings com <code>==</code> compara o endereço do objeto, não o conteúdo. Sempre use <code>.equals()</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">7. Métodos: reutilize lógica em blocos nomeados</h2>
+  <p>Método é uma função dentro de uma classe. Ele recebe dados (parâmetros), processa e pode <code>return</code> um resultado.</p>
+  <div class="code-wrap">
+    <div class="code-label">Metodos.java — assinatura, retorno e sobrecarga</div>
+<pre><code class="language-java">public class Metodos {
+
+    // método que não retorna nada (void)
+    static void saudacao(String nome) {
+        System.out.println("Olá, " + nome + "!");
+    }
+
+    // método com retorno: soma dois inteiros
+    static int somar(int a, int b) {
+        return a + b;
+    }
+
+    // SOBRECARGA: mesmo nome, parâmetros diferentes
+    static double somar(double a, double b) {
+        return a + b;
+    }
+
+    static int fatorial(int n) {           // recursividade
+        if (n &lt;= 1) return 1;
+        return n * fatorial(n - 1);
+    }
+
+    public static void main(String[] args) {
+        saudacao("Estudante");
+        System.out.println(somar(2, 3));          // 5 (int)
+        System.out.println(somar(2.5, 3.5));      // 6.0 (double)
+        System.out.println("Fatorial de 5 = " + fatorial(5)); // 120
+    }
+}</code></pre>
+  </div>
+  <div class="row g-3 mt-2">
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">Assinatura</h6><p class="small mb-0"><code>public static int somar(int a, int b)</code>: modificador → retorno → nome → parâmetros.</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">Sobrecarga</h6><p class="small mb-0">Vários métodos com o mesmo nome, mas tipos/quantidade de parâmetros diferentes.</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">Recursão</h6><p class="small mb-0">Método que chama a si mesmo até bater em uma condição de parada (base).</p></div></div>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">8. Programação Orientada a Objetos (POO) — o coração do Java</h2>
+  <p>POO organiza o software em <strong>classes</strong> (modelos) e <strong>objetos</strong> (casos reais). Pilares: <strong>Encapsulamento, Herança, Polimorfismo e Abstração</strong>.</p>
+
+  <div class="code-wrap">
+    <div class="code-label">ContaBancaria.java — classe, atributos, construtor e métodos</div>
+<pre><code class="language-java">public class ContaBancaria {
+    // Atributos (encapsulados com private)
+    private String titular;
+    private double saldo;
+
+    // Construtor: executado quando new ContaBancaria(...)
+    public ContaBancaria(String titular, double saldoInicial) {
+        this.titular = titular;
+        this.saldo = saldoInicial;
+    }
+
+    public void depositar(double valor) {
+        if (valor &gt; 0) {
+            saldo += valor;
+            System.out.println("Depósito de R$" + valor + " realizado.");
+        }
+    }
+
+    public boolean sacar(double valor) {
+        if (valor &gt; 0 &amp;&amp; valor &lt;= saldo) {
+            saldo -= valor;
+            return true;
+        }
+        return false;
+    }
+
+    // Getters e Setters (acesso controlado aos atributos privados)
+    public double getSaldo() { return saldo; }
+    public String getTitular() { return titular; }
+    public void setTitular(String titular) { this.titular = titular; }
+}</code></pre>
+  </div>
+
+  <div class="code-wrap mt-3">
+    <div class="code-label">Heranca.java — herança, sobrescrita e polimorfismo</div>
+<pre><code class="language-java">// Classe pai (superclasse)
+class Animal {
+    protected String nome;
+    public Animal(String nome) { this.nome = nome; }
+    public void fazerSom() { System.out.println("Som genérico"); }
+}
+
+// Classe filha (subclasse) herda tudo de Animal
+class Cachorro extends Animal {
+    public Cachorro(String nome) { super(nome); }
+
+    @Override // sobrescreve o método da pai (polimorfismo)
+    public void fazerSom() { System.out.println(nome + " faz: Au Au!"); }
+}
+
+class Gato extends Animal {
+    public Gato(String nome) { super(nome); }
+    @Override
+    public void fazerSom() { System.out.println(nome + " faz: Miau!"); }
+}
+
+class TesteHeranca {
+    public static void main(String[] args) {
+        Animal[] bichos = { new Cachorro("Rex"), new Gato("Mia") };
+        for (Animal b : bichos) {
+            b.fazerSom(); // cada objeto executa sua própria versão
+        }
+    }
+}</code></pre>
+  </div>
+
+  <div class="code-wrap mt-3">
+    <div class="code-label">interface.java — contrato que a classe assina</div>
+<pre><code class="language-java">interface Pagavel {
+    double calcularPagamento();   // sem corpo: contrato
+}
+
+class Funcionario implements Pagavel {
+    private double salario;
+    public Funcionario(double s) { this.salario = s; }
+    @Override
+    public double calcularPagamento() { return salario * 0.9; }
+}
+
+class Produto implements Pagavel {
+    private double preco;
+    public Produto(double p) { this.preco = p; }
+    @Override
+    public double calcularPagamento() { return preco + preco * 0.1; }
+}</code></pre>
+  </div>
+
+  <div class="row g-3 mt-2">
+    <div class="col-md-3"><div class="mini-pillar"><i class="bi bi-shield-lock"></i><h6>Encapsulamento</h6><p class="small mb-0">Atributos <code>private</code> acessados por <code>get/set</code> e métodos da própria classe.</p></div></div>
+    <div class="col-md-3"><div class="mini-pillar"><i class="bi bi-diagram-3"></i><h6>Herança</h6><p class="small mb-0"><code>extends</code> reaproveita atributos e métodos da superclasse.</p></div></div>
+    <div class="col-md-3"><div class="mini-pillar"><i class="bi bi-arrows-move"></i><h6>Polimorfismo</h6><p class="small mb-0">Mesma chamada (<code>fazerSom()</code>) comporta-se diferente por objeto.</p></div></div>
+    <div class="col-md-3"><div class="mini-pillar"><i class="bi bi-lightning-charge"></i><h6>Abstração</h6><p class="small mb-0">Interfaces e classes abstratas expõem só o essencial ao mundo externo.</p></div></div>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">9. Collections: listas, mapas e conjuntos prontos da API</h2>
+  <p>O pacote <code>java.util</code> traz estruturas de dados prontas — não precisa criar vetores de tamanho fixo o tempo todo.</p>
+  <div class="code-wrap">
+    <div class="code-label">CollectionsDemo.java</div>
+<pre><code class="language-java">import java.util.*;
+
+public class CollectionsDemo {
+    public static void main(String[] args) {
+
+        // LIST: sequência ordenada, aceita repetidos, cresce sozinha
+        List&lt;String&gt; alunos = new ArrayList&lt;&gt;();
+        alunos.add("Ana");
+        alunos.add("Bruno");
+        alunos.add("Ana");              // repetido permitido
+        alunos.remove(0);
+        System.out.println(alunos.size());
+        for (String a : alunos) System.out.println(a);
+
+        // MAP: pares chave -&gt; valor (como dicionário)
+        Map&lt;String, Double&gt; notas = new HashMap&lt;&gt;();
+        notas.put("Ana", 9.0);
+        notas.put("Bruno", 7.5);
+        System.out.println(notas.get("Ana"));
+        for (Map.Entry&lt;String, Double&gt; par : notas.entrySet()) {
+            System.out.println(par.getKey() + " = " + par.getValue());
+        }
+
+        // SET: não aceita duplicatas
+        Set&lt;Integer&gt; numeros = new HashSet&lt;&gt;();
+        numeros.add(10); numeros.add(10); numeros.add(20);
+        System.out.println(numeros.size()); // 2
+
+        // Stream API: filtro e transformação functional style
+        List&lt;Integer&gt; valores = List.of(4, 9, 1, 7, 3);
+        int somaPares = valores.stream()
+                               .filter(n -&gt; n % 2 == 0)
+                               .mapToInt(Integer::intValue)
+                               .sum();
+        System.out.println("Soma dos pares: " + somaPares);
+    }
+}</code></pre>
+  </div>
+  <div class="table-comp table-responsive mt-3">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>Estrutura</th><th>Quando usar</th></tr></thead>
+      <tbody>
+        <tr><td><code>ArrayList</code></td><td>Lista simples, busca por índice, iteração rápida.</td></tr>
+        <tr><td><code>LinkedList</code></td><td>Muita inserção/remoção no meio da lista.</td></tr>
+        <tr><td><code>HashMap</code></td><td>Busca rápida por chave (ex.: ID do cliente → objeto).</td></tr>
+        <tr><td><code>HashSet</code></td><td>Garantir valores únicos (ex.: tags, e-mails).</td></tr>
+        <tr><td><code>TreeMap / TreeSet</code></td><td>Manter os dados automaticamente ordenados.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">10. Tratamento de exceções: não deixe o programa “quebrar”</h2>
+  <div class="code-wrap">
+    <div class="code-label">ExcecoesDemo.java — try, catch, finally e throws</div>
+<pre><code class="language-java">import java.util.Scanner;
+
+public class ExcecoesDemo {
+
+    static double dividir(int a, int b) throws ArithmeticException {
+        return a / b;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        try {
+            System.out.print("Numerador: ");
+            int n = sc.nextInt();
+            System.out.print("Denominador: ");
+            int d = sc.nextInt();
+            System.out.println("Resultado: " + dividir(n, d));
+        } catch (ArithmeticException erro) {
+            System.out.println("Não pode dividir por zero!");
+        } catch (Exception erro) {
+            System.out.println("Erro inesperado: " + erro.getMessage());
+        } finally {
+            sc.close();
+            System.out.println("Bloco finally: sempre executa (fechar recurso).");
+        }
+    }
+}</code></pre>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">try / catch</h6><p class="small mb-0">O código arriscado vai no <code>try</code>; o erro é tratado no <code>catch</code> correspondente.</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">finally</h6><p class="small mb-0">Executa com ou sem erro — ideal para fechar conexões e arquivos.</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">Exception x Error</h6><p class="small mb-0">Tratamos <code>Exception</code> (erros previsíveis); <code>Error</code> geralmente é fatal (ex.: falta de memória).</p></div></div>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">11. Java com banco de dados: JDBC + MySQL</h2>
+  <p>O <strong>JDBC</strong> (Java Database Connectivity) é a ponte padrão do Java para bancos SQL. Baixe o driver MySQL (Maven: <code>mysql-connector-j</code>) e use a classe <code>Connection</code>.</p>
+  <div class="code-wrap">
+    <div class="code-label">CadastroAluno.java — consultando e inserindo com PreparedStatement</div>
+<pre><code class="language-java">import java.sql.*;
+
+public class CadastroAluno {
+    public static void main(String[] args) {
+        String url = "jdbc:mysql://localhost:3306/escola?useSSL=false&amp;serverTimezone=UTC";
+        String usuario = "root";
+        String senha = "sua_senha";
+
+        // try-with-resources fecha a conexão automaticamente
+        try (Connection conn = DriverManager.getConnection(url, usuario, senha)) {
+
+            // INSERT com PreparedStatement (evita SQL Injection)
+            String sqlInsert = "INSERT INTO alunos (nome, nota) VALUES (?, ?)";
+            try (PreparedStatement ps = conn.prepareStatement(sqlInsert)) {
+                ps.setString(1, "Maria Silva");
+                ps.setDouble(2, 9.2);
+                int linhas = ps.executeUpdate();
+                System.out.println("Linhas inseridas: " + linhas);
+            }
+
+            // SELECT
+            String sqlSelect = "SELECT id, nome, nota FROM alunos ORDER BY nota DESC";
+            try (Statement st = conn.createStatement();
+                 ResultSet rs = st.executeQuery(sqlSelect)) {
+                while (rs.next()) {
+                    System.out.printf("%d | %s | %.1f%n",
+                            rs.getInt("id"),
+                            rs.getString("nome"),
+                            rs.getDouble("nota"));
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Erro no banco: " + e.getMessage());
+        }
+    }
+}</code></pre>
+  </div>
+  <div class="explicacao-box warning">
+    <p class="mb-0 small"><strong>Por que PreparedStatement?</strong> Ele separa o comando SQL dos valores, protegendo contra SQL Injection e evitando erros de aspas. Nunca monte a query concatenando strings digitadas pelo usuário.</p>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">12. Spring Boot: o framework mais usado do mercado Java</h2>
+  <p><strong>Spring Boot</strong> elimina configurações manuais e permite criar APIs REST e sistemas web com pouca configuração. Gere o projeto no <a href="https://start.spring.io" target="_blank" rel="noopener">start.spring.io</a> (dependências: Spring Web, Spring Data JPA, MySQL Driver, Lombok).</p>
+  <div class="code-wrap">
+    <div class="code-label">ProdutoController.java — uma rota de API REST</div>
+<pre><code class="language-java">package com.atlas.produtos;
+
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+
+@RestController
+@RequestMapping("/produtos")
+public class ProdutoController {
+
+    private final ProdutoRepository repository;
+
+    public ProdutoController(ProdutoRepository repository) {
+        this.repository = repository;
+    }
+
+    @GetMapping
+    public List&lt;Produto&gt; listarTodos() {
+        return repository.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public Produto buscarPorId(@PathVariable Long id) {
+        return repository.findById(id).orElseThrow();
+    }
+
+    @PostMapping
+    public Produto criar(@RequestBody Produto produto) {
+        return repository.save(produto);
+    }
+}</code></pre>
+  </div>
+  <div class="code-wrap mt-3">
+    <div class="code-label">application.properties — conexão com o MySQL</div>
+<pre><code class="language-properties">spring.datasource.url=jdbc:mysql://localhost:3306/loja?createDatabaseIfNotExist=true
+spring.datasource.username=root
+spring.datasource.password=sua_senha
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+server.port=8080</code></pre>
+  </div>
+  <div class="row g-3 mt-2">
+    <div class="col-md-3"><div class="card p-3 h-100 text-center"><i class="bi bi-globe2 fs-3 text-primary"></i><h6 class="mt-2">REST API</h6><p class="small mb-0">Endpoints JSON consumidos por apps web e mobile.</p></div></div>
+    <div class="col-md-3"><div class="card p-3 h-100 text-center"><i class="bi bi-database fs-3 text-success"></i><h6 class="mt-2">JPA / Hibernate</h6><p class="small mb-0">Mapeia tabelas do banco em objetos Java (ORM).</p></div></div>
+    <div class="col-md-3"><div class="card p-3 h-100 text-center"><i class="bi bi-shield-check fs-3 text-danger"></i><h6 class="mt-2">Spring Security</h6><p class="small mb-0">Login, JWT e permissões de usuários prontos.</p></div></div>
+    <div class="col-md-3"><div class="card p-3 h-100 text-center"><i class="bi bi-cloud-arrow-up fs-3 text-info"></i><h6 class="mt-2">Microsserviços</h6><p class="small mb-0">Spring Cloud para sistemas distribuídos na nuvem.</p></div></div>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">13. Onde usar o Java no dia a dia (mapa de carreiras)</h2>
+  <div class="table-comp table-responsive">
+    <table class="table table-striped mb-0">
+      <thead><tr><th>Área</th><th>Ferramentas comuns</th><th>Exemplos reais</th></tr></thead>
+      <tbody>
+        <tr><td>Backend Web / APIs</td><td>Spring Boot, Spring Security, Tomcat, Docker</td><td>Bancos digitais, e-commerces, sistemas de RH</td></tr>
+        <tr><td>Android Nativo</td><td>Android Studio, Kotlin/Java, Gradle, Room</td><td>Apps de banco, delivery, streaming</td></tr>
+        <tr><td>Desktop</td><td>JavaFX, Swing, Scene Builder</td><td>Caixa de loja, sistemas internos offline</td></tr>
+        <tr><td>Dados e Big Data</td><td>Hadoop, Spark, Kafka, Flink</td><td>Processamento de bilhões de eventos por dia</td></tr>
+        <tr><td>Games e ferramentas</td><td>LibGDX, jMonkeyEngine</td><td>Jogos 2D e simulações educativas</td></tr>
+        <tr><td>Integrações / ERP</td><td>Quarkus, Micronaut, SOAP/REST</td><td>Totvs, SAP e sistemas governamentais</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">14. Exercícios práticos para treinar</h2>
+  <div class="row g-3">
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-primary"><i class="bi bi-mortarboard me-1"></i>Nível 1 — Básico</h6>
+      <ol class="small">
+        <li>Leia nome, idade e três notas; mostre a média e se passou.</li>
+        <li>Converta Celsius para Fahrenheit.</li>
+        <li>Mostre todos os números pares de 0 a 100 com <code>for</code>.</li>
+        <li>Calcule o maior e o menor valor de um vetor de 5 números.</li>
+        <li>Tabuada de um número digitado pelo usuário.</li>
+      </ol>
+    </div>
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-success"><i class="bi bi-tools me-1"></i>Nível 2 — Intermediário</h6>
+      <ol class="small">
+        <li>Classe <code>Aluno</code> com encapsulamento, média e status aprovado/reprovado.</li>
+        <li>Herança: <code>Funcionario</code> → <code>Gerente</code> com bônus no salário.</li>
+        <li>ArrayList de produtos com busca por nome e remoção por código.</li>
+        <li>Caixa simples: depósito, saque e extrato usando uma classe <code>Conta</code>.</li>
+        <li>Trate erro de entrada numérica inválida com <code>InputMismatchException</code>.</li>
+      </ol>
+    </div>
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-danger"><i class="bi bi-rocket-takeoff me-1"></i>Nível 3 — Projeto</h6>
+      <ol class="small">
+        <li>CRUD de alunos com MySQL via JDBC (inserir, listar, atualizar, excluir).</li>
+        <li>API REST de tarefas (To-Do) com Spring Boot + PostgreSQL.</li>
+        <li>App Android de lista de compras com Room (banco local).</li>
+        <li>Sistema de biblioteca: empréstimo, devolução e multa por atraso.</li>
+        <li>Publique uma API no Render/Railway e consuma no Postman.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">15. Roadmap de estudos e ferramentas de apoio</h2>
+  <div class="timeline">
+    <div class="timeline-item"><div><h6>1. Fundamentos (2–4 semanas)</h6><p class="small mb-0">Sintaxe, tipos, controle, métodos e arrays. IDE: IntelliJ Community. Pratique no <strong>Beecrowd (URI Online Judge)</strong> e <strong>HackerRank</strong>.</p></div></div>
+    <div class="timeline-item"><div><h6>2. POO + Collections (4–6 semanas)</h6><p class="small mb-0">Classes, herança, interfaces, polimorfismo, listas e mapas. Projetos: caixa bancário, biblioteca, agenda de contatos.</p></div></div>
+    <div class="timeline-item"><div><h6>3. Banco de dados + JDBC (2–3 semanas)</h6><p class="small mb-0">SQL básico (SELECT, INSERT, UPDATE, DELETE), MySQL Workbench, conexão via JDBC. Veja a página <a href="infografico.html#bancos">Infográfico Web → Bancos de Dados</a>.</p></div></div>
+    <div class="timeline-item"><div><h6>4. Spring Boot / APIs (4–6 semanas)</h6><p class="small mb-0">REST, JPA, autenticação JWT, testes com Postman/Insomnia. Conteúdo ligado à página <a href="php.html">PHP</a> (backend web) e <a href="html.html">HTML</a> (frontend).</p></div></div>
+    <div class="timeline-item"><div><h6>5. Android ou Desktop (4 semanas)</h6><p class="small mb-0">Android Studio + Kotlin/Java, ou JavaFX para desktop. Detalhes na página <a href="mobile.html">Mobile APK</a>.</p></div></div>
+  </div>
+  <div class="row g-3 mt-2">
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">Cursos gratuitos</h6><p class="small mb-0">Oracle Java Tutorials, Curso em Vídeo (Guanabara), DevDojo, YouTube: "Spring Boot" de AlgaWorks e DevMedia.</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">Documentação oficial</h6><p class="small mb-0"><code>docs.oracle.com/en/java/javase</code> (Java 21) e <code>docs.spring.io/spring-boot</code> — sempre a fonte mais confiável.</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">Comunidade</h6><p class="small mb-0">Stack Overflow, GitHub (leia projetos open-source Java), Discord de programação e grupos de estudo da Etec.</p></div></div>
+  </div>
+</section>
+
+<!-- 16. REFERÊNCIAS RÁPIDAS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">16. Referência rápida: String, Math e exceções comuns</h2>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="table-comp table-responsive">
+        <table class="table table-sm table-striped mb-0">
+          <thead><tr><th>Método de String</th><th>O que faz</th></tr></thead>
+          <tbody>
+            <tr><td><code>length()</code></td><td>Número de caracteres.</td></tr>
+            <tr><td><code>charAt(i)</code></td><td>Caractere na posição i.</td></tr>
+            <tr><td><code>substring(a, b)</code></td><td>Fatia do índice a até b.</td></tr>
+            <tr><td><code>indexOf("x")</code></td><td>Posição da primeira ocorrência (-1 se não achar).</td></tr>
+            <tr><td><code>contains(s)</code></td><td>True se contiver o texto.</td></tr>
+            <tr><td><code>replace(a, b)</code></td><td>Troca todas as ocorrências.</td></tr>
+            <tr><td><code>trim() / strip()</code></td><td>Remove espaços das pontas.</td></tr>
+            <tr><td><code>split(",")</code></td><td>Quebra em array pelo separador.</td></tr>
+            <tr><td><code>toUpperCase() / toLowerCase()</code></td><td>Muda caixa do texto.</td></tr>
+            <tr><td><code>String.join("-", lista)</code></td><td>Junta uma lista com separador.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="table-comp table-responsive">
+        <table class="table table-sm table-striped mb-0">
+          <thead><tr><th>Math e Exceções frequentes</th><th>Uso</th></tr></thead>
+          <tbody>
+            <tr><td><code>Math.pow(a,b)</code> / <code>Math.sqrt(x)</code></td><td>Potência e raiz quadrada.</td></tr>
+            <tr><td><code>Math.max/min(a,b)</code> / <code>Math.abs(x)</code></td><td>Maior, menor e valor absoluto.</td></tr>
+            <tr><td><code>Random.nextInt(n)</code></td><td>Número inteiro aleatório entre 0 e n-1.</td></tr>
+            <tr><td><code>ArithmeticException</code></td><td>Divisão por zero em inteiros.</td></tr>
+            <tr><td><code>NullPointerException</code></td><td>Uso de objeto que é <code>null</code>.</td></tr>
+            <tr><td><code>ArrayIndexOutOfBoundsException</code></td><td>Índice fora do tamanho do vetor.</td></tr>
+            <tr><td><code>NumberFormatException</code></td><td><code>Integer.parseInt("abc")</code>.</td></tr>
+            <tr><td><code>InputMismatchException</code></td><td>Scanner recebeu tipo inesperado.</td></tr>
+            <tr><td><code>SQLException</code></td><td>Falha no JDBC/ banco.</td></tr>
+            <tr><td><code>IOException</code></td><td>Leitura/escrita de arquivos.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="code-wrap mt-3">
+    <div class="code-label">StringsMath.java — prática com a referência acima</div>
+<pre><code class="language-java">String frase = "  Programação em Java é prática  ";
+System.out.println(frase.strip().toUpperCase());
+System.out.println("Palavra 'Java' existe? " + frase.contains("Java"));
+
+double raiz = Math.sqrt(144);
+int aleatorio = new java.util.Random().nextInt(60) + 1;
+
+String[] partes = "ana,bruno,carla".split(",");
+for (String p : partes) System.out.println("- " + p.trim());</code></pre>
+  </div>
+</section>
+
+<!-- 17. MAVEN / PROJETO -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">17. Estrutura de projeto e Maven (gerenciador de dependências)</h2>
+  <div class="code-wrap">
+    <div class="code-label">Árvore padrão de um projeto Maven/Spring Boot</div>
+<pre><code class="language-bash">meu-sistema/
+├─ pom.xml                         # dependências e build (Maven)
+└─ src/
+   ├─ main/
+   │  ├─ java/com/atlas/sistema/
+   │  │  ├─ SistemaApplication.java   # classe que sobe o Spring
+   │  │  ├─ controller/              # rotas da API
+   │  │  ├─ model/                   # entidades (tabelas)
+   │  │  ├─ repository/               # acesso ao banco (JPA)
+   │  │  └─ service/                 # regras de negócio
+   │  └─ resources/
+   │     ├─ application.properties   # conexão, porta
+   │     └─ static/                   # CSS, JS, imagens do front
+   └─ test/java/                     # testes automatizados</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">pom.xml — dependências essenciais do Spring Web + MySQL</div>
+<pre><code class="language-xml">&lt;project xmlns="http://maven.apache.org/POM/4.0.0"&gt;
+  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+  &lt;parent&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+    &lt;version&gt;3.3.5&lt;/version&gt;
+  &lt;/parent&gt;
+  &lt;groupId&gt;com.atlas&lt;/groupId&gt;
+  &lt;artifactId&gt;sistema-escolar&lt;/artifactId&gt;
+  &lt;dependencies&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+      &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+      &lt;artifactId&gt;spring-boot-starter-data-jpa&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+      &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+  &lt;/dependencies&gt;
+&lt;/project&gt;</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Comandos Maven no terminal</div>
+<pre><code class="language-bash">mvn clean            # remove a pasta target/
+mvn compile         # compila o código
+mvn test            # roda os testes unitários
+mvn spring-boot:run # sobe a aplicação em dev
+mvn package         # gera o .jar executável em target/
+java -jar target/sistema-escolar-1.0.jar   # executa o jar</code></pre>
+  </div>
+</section>
+
+<!-- 18. THREADS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">18. Concorrência básica: threads (uso em sistemas e backend)</h2>
+  <p>Threads executam tarefas em paralelo: uma consulta ao banco não precisa travar o que a tela faz. No Spring Boot, requisições já usam um pool de threads; em projetos de console você pode criar as suas.</p>
+  <div class="code-wrap">
+    <div class="code-label">ThreadsDemo.java — Runnable e execução assíncrona simples</div>
+<pre><code class="language-java">public class ThreadsDemo {
+    public static void main(String[] args) throws InterruptedException {
+
+        // Forma 1: implementar Runnable (recomendado)
+        Runnable tarefa = () -&gt; {
+            for (int i = 1; i &lt;= 3; i++) {
+                System.out.println(Thread.currentThread().getName() + " -&gt; " + i);
+                try { Thread.sleep(500); } catch (InterruptedException e) { break; }
+            }
+        };
+
+        Thread t1 = new Thread(tarefa, "download-1");
+        Thread t2 = new Thread(tarefa, "download-2");
+        t1.start();          // inicia a thread (não chame run() diretamente)
+        t2.start();
+        t1.join();           // main espera t1 terminar
+        t2.join();
+        System.out.println("Todas as tarefas finalizaram.");
+    }
+}</code></pre>
+  </div>
+  <div class="explicacao-box tip"><p class="mb-0 small">No Java 21 existe o <strong>Virtual Thread</strong> (<code>Thread.ofVirtual().start(tarefa)</code>) para milhares de requisições leves em servidores. Para filas e agendamento, use <code>ExecutorService</code> e <code>@Scheduled</code> no Spring.</p></div>
+</section>
+
+<!-- 19. DESKTOP SWING -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">19. Aplicação desktop: JavaFX/Swing (opção fora da web)</h2>
+  <div class="code-wrap">
+    <div class="code-label">TelaSimples.java — janela com botão e mensagem (Swing)</div>
+<pre><code class="language-java">import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+
+public class TelaSimples extends JFrame {
+    public TelaSimples() {
+        setTitle("Atlas Desktop");
+        setSize(360, 220);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setLayout(new FlowLayout());
+
+        JLabel rotulo = new JLabel("Digite seu nome:");
+        JTextField campo = new JTextField(15);
+        JButton botao = new JButton("Dizer Olá!");
+        JLabel saida = new JLabel(" ");
+
+        botao.addActionListener((ActionEvent e) -&gt;
+            saida.setText("Olá, " + campo.getText() + "!"));
+
+        add(rotulo); add(campo); add(botao); add(saida);
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; new TelaSimples().setVisible(true));
+    }
+}</code></pre>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-6"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">Swing</h6><p class="small mb-0">Biblioteca antiga e inclusa no JDK; ideal para caixas de atendimento e sistemas internos simples.</p></div></div>
+    <div class="col-md-6"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">JavaFX</h6><p class="small mb-0">Interface moderna com CSS próprio, FXML (equivalente ao HTML) e controles ricos; Scene Builder arrasta componentes.</p></div></div>
+  </div>
+</section>
+
+<!-- 20. GLOSSÁRIO -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">20. Glossário rápido do ecossistema Java</h2>
+  <div class="table-comp table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>Termo</th><th>Significado prático</th></tr></thead>
+      <tbody>
+        <tr><td>JDK / JRE / JVM</td><td>Kit de desenvolvimento / ambiente de execução / máquina virtual que roda o bytecode.</td></tr>
+        <tr><td>Bytecode</td><td>Arquivo <code>.class</code> intermediário, independente de sistema operacional.</td></tr>
+        <tr><td>Compilação</td><td><code>.java</code> vira <code>.class</code> pelo <code>javac</code> antes da execução.</td></tr>
+        <tr><td>Classe / Objeto</td><td>Molde e caso concreto; <code>new</code> cria o objeto.</td></tr>
+        <tr><td>Encapsulamento</td><td>Proteger atributos com <code>private</code> e expor via métodos <code>get/set</code>.</td></tr>
+        <tr><td>Herança</td><td><code>extends</code> reaproveita atributos e métodos da superclasse.</td></tr>
+        <tr><td>Polimorfismo</td><td>Mesma chamada de método comporta-se conforme o objeto real.</td></tr>
+        <tr><td>Generics</td><td>Lista tipada <code>List&lt;Aluno&gt;</code> evita casts e erros de tipo.</td></tr>
+        <tr><td>Checked / unchecked</td><td>Exceções exigidas no assinatura (IOException) ou não (NullPointer).</td></tr>
+        <tr><td>Bean / POJO</td><td>Objeto simples com atributos, getters e setters, usado em camadas.</td></tr>
+        <tr><td>ORM / JPA / Hibernate</td><td>Mapeia tabelas em objetos; SQL gerado automaticamente.</td></tr>
+        <tr><td>Dependency Injection</td><td>Spring entrega os objetos prontos (<code>@Autowired</code>/construtor) em vez de <code>new</code>.</td></tr>
+        <tr><td>REST / JSON</td><td>Padrão de URLs com verbos HTTP e respostas JSON (ver página <a href="infografico.html">Infográfico</a>).</td></tr>
+        <tr><td>Microsserviço</td><td>Sistema dividido em serviços pequenos independentes (Spring Cloud).</td></tr>
+        <tr><td>Jar / War / Executable Jar</td><td>Pacote de distribuição; Spring Boot gera jar com embutido o servidor.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- EDICOES JAVA / CRUD JDBC -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">Edições da plataforma Java e CRUD completo com JDBC</h2>
+  <div class="row g-3">
+    <div class="col-lg-5">
+      <div class="table-comp table-responsive">
+        <table class="table table-sm table-striped mb-0">
+          <thead><tr><th>Edição / versão</th><th>Foco</th></tr></thead>
+          <tbody>
+            <tr><td>Java SE (Standard Edition)</td><td>Desktop, console e bibliotecas locais; é o core aprendido no técnico.</td></tr>
+            <tr><td>Java EE / Jakarta EE</td><td>Servidores corporativos: servlets, JPA, segurança e transações.</td></tr>
+            <tr><td>Spring Boot (ecossistema)</td><td>API web, microsserviços e integração com nuvem.</td></tr>
+            <tr><td>Java ME / Android</td><td>Dispositivos limitados; Android usa Kotlin/Java na SDK legada.</td></tr>
+            <tr><td>LTS (17, 21, 25…)</td><td>Suporte longo das empresas; versões não-LTS duram meses.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="code-wrap h-100">
+        <div class="code-label">CrudJdbc.java — INSERT, UPDATE e DELETE com PreparedStatement</div>
+<pre><code class="language-java">import java.sql.*;
+
+public class CrudJdbc {
+
+    static final String URL = "jdbc:mysql://localhost:3306/atlas_dev?useSSL=false&amp;serverTimezone=UTC";
+
+    public static void inserir(String nome, double nota) throws SQLException {
+        String sql = "INSERT INTO alunos (nome, nota) VALUES (?, ?)";
+        try (Connection c = DriverManager.getConnection(URL, "root", "");
+             PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            ps.setString(1, nome);
+            ps.setDouble(2, nota);
+            int linhas = ps.executeUpdate();
+            ResultSet ids = ps.getGeneratedKeys();
+            if (ids.next()) System.out.println("Id gerado: " + ids.getLong(1));
+            System.out.println(linhas + " linha(s) inserida(s).");
+        }
+    }
+
+    public static void atualizarNota(long id, double novaNota) throws SQLException {
+        String sql = "UPDATE alunos SET nota = ? WHERE id = ?";
+        try (Connection c = DriverManager.getConnection(URL, "root", "");
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setDouble(1, novaNota);
+            ps.setLong(2, id);
+            System.out.println(ps.executeUpdate() + " linha(s) atualizada(s).");
+        }
+    }
+
+    public static void excluir(long id) throws SQLException {
+        String sql = "DELETE FROM alunos WHERE id = ?";
+        try (Connection c = DriverManager.getConnection(URL, "root", "");
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setLong(1, id);
+            System.out.println(ps.executeUpdate() + " linha(s) removida(s).");
+        }
+    }
+
+    public static void main(String[] args) {
+        try {
+            inserir("Fernanda", 8.7);
+            atualizarNota(1, 9.1);
+            excluir(2);
+        } catch (SQLException e) {
+            System.err.println("Erro: " + e.getMessage());
+        }
+    }
+}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPRING BOOT NA PRATICA -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">Spring Boot na prática: três arquivos de uma API de produtos</h2>
+  <div class="code-wrap">
+    <div class="code-label">Produto.java — entidade (tabela no banco)</div>
+<pre><code class="language-java">package com.atlas.api.model;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+
+@Entity
+@Table(name = "produtos")
+public class Produto {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 100)
+    private String nome;
+
+    private BigDecimal preco;
+    private int estoque;
+
+    public Produto() {}
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getNome() { return nome; }
+    public void setNome(String nome) { this.nome = nome; }
+    public BigDecimal getPreco() { return preco; }
+    public void setPreco(BigDecimal preco) { this.preco = preco; }
+    public int getEstoque() { return estoque; }
+    public void setEstoque(int estoque) { this.estoque = estoque; }
+}</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">ProdutoRepository.java — consulta com JPA</div>
+<pre><code class="language-java">package com.atlas.api.repository;
+
+import com.atlas.api.model.Produto;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.math.BigDecimal;
+import java.util.List;
+
+public interface ProdutoRepository extends JpaRepository&lt;Produto, Long&gt; {
+    List&lt;Produto&gt; findByNomeContainingIgnoreCase(String nome);
+    List&lt;Produto&gt; findByPrecoLessThan(BigDecimal teto);
+}</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">ProdutoController.java — rotas REST (verbos HTTP)</div>
+<pre><code class="language-java">package com.atlas.api.controller;
+
+import com.atlas.api.model.Produto;
+import com.atlas.api.repository.ProdutoRepository;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import java.net.URI;
+import java.util.List;
+
+@RestController
+@RequestMapping("/produtos")
+public class ProdutoController {
+
+    private final ProdutoRepository repository;
+    public ProdutoController(ProdutoRepository repository) { this.repository = repository; }
+
+    @GetMapping
+    public List&lt;Produto&gt; listar() { return repository.findAll(); }
+
+    @GetMapping("/{id}")
+    public ResponseEntity&lt;Produto&gt; buscar(@PathVariable Long id) {
+        return repository.findById(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PostMapping
+    public ResponseEntity&lt;Produto&gt; criar(@RequestBody Produto produto) {
+        Produto salvo = repository.save(produto);
+        return ResponseEntity.created(URI.create("/produtos/" + salvo.getId())).body(salvo);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity&lt;Produto&gt; atualizar(@PathVariable Long id, @RequestBody Produto dados) {
+        return repository.findById(id).map(p -&gt; {
+            p.setNome(dados.getNome());
+            p.setPreco(dados.getPreco());
+            p.setEstoque(dados.getEstoque());
+            return ResponseEntity.ok(repository.save(p));
+        }).orElse(ResponseEntity.notFound().build());
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity&lt;Void&gt; excluir(@PathVariable Long id) {
+        if (repository.existsById(id)) {
+            repository.deleteById(id);
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.notFound().build();
+    }
+}</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">application.properties — conexão com MySQL</div>
+<pre><code class="language-properties">spring.datasource.url=jdbc:mysql://localhost:3306/atlas_api?createDatabaseIfNotExist=true&amp;serverTimezone=UTC
+spring.datasource.username=root
+spring.datasource.password=
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+server.port=8080</code></pre>
+  </div>
+</section>
+
+<!-- 21. EXERCICIOS RESOLVIDOS COMENTADOS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">21. Exercícios resolvidos comentados (básico → avançado)</h2>
+
+  <h5 class="fw-bold text-primary mt-2"><i class="bi bi-123 me-2"></i>Básico — agenda em array de objetos com busca</h5>
+  <div class="code-wrap">
+    <div class="code-label">AgendaContatos.java</div>
+<pre><code class="language-java">import java.util.ArrayList;
+import java.util.Scanner;
+
+public class AgendaContatos {
+    static class Contato {
+        String nome;
+        String telefone;
+        Contato(String nome, String telefone) { this.nome = nome; this.telefone = telefone; }
+        public String toString() { return nome + " | " + telefone; }
+    }
+
+    public static void main(String[] args) {
+        ArrayList&lt;Contato&gt; lista = new ArrayList&lt;&gt;();
+        Scanner sc = new Scanner(System.in);
+        int op;
+        do {
+            System.out.println("\n1-Adicionar  2-Buscar  3-Listar  0-Sair");
+            op = sc.nextInt(); sc.nextLine();
+            if (op == 1) {
+                System.out.print("Nome: "); String n = sc.nextLine();
+                System.out.print("Tel:  "); String t = sc.nextLine();
+                lista.add(new Contato(n, t));
+            } else if (op == 2) {
+                System.out.print("Buscar: "); String q = sc.nextLine().toLowerCase();
+                for (Contato c : lista)
+                    if (c.nome.toLowerCase().contains(q)) System.out.println(c);
+            } else if (op == 3) {
+                lista.forEach(System.out::println);
+            }
+        } while (op != 0);
+        sc.close();
+    }
+}</code></pre>
+  </div>
+
+  <h5 class="fw-bold text-primary mt-4"><i class="bi bi-diagram-3 me-2"></i>Intermediário — herança e polimorfismo (sistema de funcionários)</h5>
+  <div class="code-wrap">
+    <div class="code-label">Funcionarios.java</div>
+<pre><code class="language-java">import java.util.ArrayList;
+
+abstract class Funcionario {
+    protected String nome;
+    protected double salario;
+    public Funcionario(String nome, double salario) { this.nome = nome; this.salario = salario; }
+    public abstract double calcularBonus();
+    public String detalhe() { return nome + " | R$ " + salario + " | bônus R$ " + calcularBonus(); }
+}
+
+class Gerente extends Funcionario {
+    public Gerente(String nome, double salario) { super(nome, salario); }
+    @Override public double calcularBonus() { return salario * 0.20; }
+}
+
+class Programador extends Funcionario {
+    public Programador(String nome, double salario) { super(nome, salario); }
+    @Override public double calcularBonus() { return salario * 0.10; }
+}
+
+public class Funcionarios {
+    public static void main(String[] args) {
+        ArrayList&lt;Funcionario&gt; equipe = new ArrayList&lt;&gt;();
+        equipe.add(new Gerente("Ana", 8000));
+        equipe.add(new Programador("Beto", 5000));
+        equipe.add(new Programador("Caio", 4500));
+        for (Funcionario f : equipe) System.out.println(f.detalhe());
+    }
+}</code></pre>
+  </div>
+
+  <h5 class="fw-bold text-primary mt-4"><i class="bi bi-fire me-2"></i>Avançado — Stream pipeline + JDBC simplificado</h5>
+  <div class="code-wrap">
+    <div class="code-label">StreamBonus.java — filtro, ordenação e coleta em uma passada</div>
+<pre><code class="language-java">import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+public class StreamBonus {
+    record Produto(String nome, String categoria, double preco, int estoque) {}
+
+    public static void main(String[] args) {
+        List&lt;Produto&gt; produtos = List.of(
+            new Produto("Mouse", "Periférico", 120, 30),
+            new Produto("Teclado", "Periférico", 250, 12),
+            new Produto("Monitor", "Tela", 900, 5),
+            new Produto("Cadeira", "Móveis", 750, 8)
+        );
+
+        // caros com estoque baixo, ordenados por preço desc
+        List&lt;Produto&gt; alerta = produtos.stream()
+            .filter(p -&gt; p.estoque() &lt;= 10)
+            .sorted((a, b) -&gt; Double.compare(b.preco(), a.preco()))
+            .toList();
+
+        Map&lt;String, Double&gt; totalPorCategoria = produtos.stream()
+            .collect(Collectors.groupingBy(Produto::categoria,
+                     Collectors.summingDouble(Produto::preco)));
+
+        alerta.forEach(p -&gt; System.out.println("ALERTA: " + p));
+        System.out.println(totalPorCategoria);
+    }
+}</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Conexao.java — modelo de conexão JDBC reutilizável</div>
+<pre><code class="language-java">import java.sql.*;
+
+public class Conexao {
+    private static final String URL =
+        "jdbc:mysql://localhost:3306/atlas_dev?useSSL=false&amp;serverTimezone=UTC";
+    private static final String USER = "root";
+    private static final String PASS = "";
+
+    public static Connection abrir() throws SQLException {
+        return DriverManager.getConnection(URL, USER, PASS);
+    }
+
+    public static void listarAlunos() {
+        String sql = "SELECT id, nome, nota FROM alunos ORDER BY nome";
+        try (Connection c = abrir();
+             PreparedStatement ps = c.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                System.out.printf("%d | %s | %.1f%n",
+                    rs.getInt("id"), rs.getString("nome"), rs.getDouble("nota"));
+            }
+        } catch (SQLException e) {
+            System.err.println("Erro no banco: " + e.getMessage());
+        }
+    }
+}</code></pre>
+  </div>
+</section>
+
+<!-- Próximas páginas -->
+<section class="card p-4 p-md-5 mb-0 border-info">
+  <h3 class="h5 fw-bold"><i class="bi bi-signpost-split me-2 text-info"></i>Continue no Atlas Dev</h3>
+  <div class="row g-3 mt-1">
+    <div class="col-md-3"><a class="btn btn-outline-primary w-100" href="csharp.html"><i class="bi bi-hash me-1"></i>C# / .NET</a></div>
+    <div class="col-md-3"><a class="btn btn-outline-success w-100" href="python.html"><i class="bi bi-filetype-py me-1"></i>Python</a></div>
+    <div class="col-md-3"><a class="btn btn-outline-danger w-100" href="cpp.html"><i class="bi bi-speedometer2 me-1"></i>C / C++</a></div>
+    <div class="col-md-3"><a class="btn btn-outline-warning w-100" href="infografico.html"><i class="bi bi-diagram-3-fill me-1"></i>Web Stack &amp; Bancos</a></div>
+  </div>
+</section>
+
+</main>
+
+<div id="atlas-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

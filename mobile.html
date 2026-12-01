@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Dev: Desenvolvimento Mobile — Ferramentas para Criar APK</title>
+<meta name="description" content="Guia de apps Android: Android Studio/Kotlin, Flutter, React Native/Expo, Kodular, publicação na Play Store, exemplos de código e bancos locais.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div id="atlas-navbar"></div>
+
+<header class="hero-bg">
+  <div class="container">
+    <span class="hero-badge"><i class="bi bi-phone"></i> Linguagem 09 · Aplicativos Android · APK e AAB</span>
+    <h1 class="display-4 fw-bold mb-3">Criar apps: das <span class="text-info">ferramentas</span> ao APK publicado</h1>
+    <p class="lead opacity-90 mb-4" style="max-width:780px">
+      Comparativo prático das formas de construir um aplicativo Android: nativo (Kotlin/Java),
+      multiplataforma (Flutter, React Native) e no-code (Kodular/App Inventor), com código,
+      armazenamento local, API JSON e publicação na Play Store.
+    </p>
+    <div class="d-flex flex-wrap gap-3 mb-5">
+      <a href="#ferramentas" class="btn-hero-primary"><i class="bi bi-grid me-2"></i>Comparar ferramentas</a>
+      <a href="infografico.html#api" class="btn-hero-outline"><i class="bi bi-diagram-3-fill me-2"></i>Consumir API JSON no app</a>
+    </div>
+    <div class="row g-3 text-center">
+      <div class="col-6 col-md-3"><div class="stat-num">APK</div><div class="small opacity-75">pacote instalável do Android</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">AAB</div><div class="small opacity-75">formato exigido na Play Store</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">Kotlin</div><div class="small opacity-75">linguagem oficial do Android</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">$25</div><div class="small opacity-75">conta única Google Play Developer</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+<!-- 1 -->
+<section class="card p-4 p-md-5 mb-4">
+  <span class="section-kicker"><span class="lang-dot dot-mobile"></span>Visão geral</span>
+  <h2 class="section-title h3">1. O que é um app Android e o caminho até o APK</h2>
+  <p>
+    O <strong>APK</strong> (Android Package) é o arquivo <code>.apk</code> que instala o aplicativo. Na publicação oficial usa-se o
+    <strong>AAB</strong> (Android App Bundle, <code>.aab</code>), e a Play Store gera o APK adequado para cada celular.
+    O app pode ser <strong>nativo</strong> (Kotlin/Java direto no Android), <strong>multiplataforma</strong> (um código para Android e iOS)
+    ou <strong>no-code/low-code</strong> (blocos visuais).
+  </p>
+  <div class="timeline">
+    <div class="timeline-item"><div><h6>1. Ideia e protótipo</h6><p class="small mb-0">Desenhe telas no Figma; liste funcionalidades e o banco de dados necessário (veja <a href="infografico.html#bancos">bancos</a>).</p></div></div>
+    <div class="timeline-item"><div><h6>2. Escolha da ferramenta</h6><p class="small mb-0">Seu objetivo e equipe definem Kotlin, Flutter, React Native ou Kodular (tabela abaixo).</p></div></div>
+    <div class="timeline-item"><div><h6>3. Codar e testar</h6><p class="small mb-0">Emulador no computador ou celular físico com depuração USB; testar telas, permissões e API.</p></div></div>
+    <div class="timeline-item"><div><h6>4. Gerar build de release</h6><p class="small mb-0">Assinar com keystore; exportar APK (testes e lojas alternativas) ou AAB (Play Store).</p></div></div>
+    <div class="timeline-item"><div><h6>5. Publicar e manter</h6><p class="small mb-0">Cadastro na Google Play Console, ficha com screenshots, política de privacidade e atualizações por versão.</p></div></div>
+  </div>
+</section>
+
+<!-- 2 FERRAMENTAS -->
+<section id="ferramentas" class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">2. Comparativo das ferramentas para criar APK</h2>
+  <div class="table-comp table-responsive">
+    <table class="table table-striped mb-0">
+      <thead><tr><th>Ferramenta</th><th>Linguagem / base</th><th>Melhor para</th><th>Saída</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Android Studio</strong></td>
+          <td>Kotlin (oficial) · Java · Jetpack Compose</td>
+          <td>App nativo de alta performance, Play Store oficial, carreira Android</td>
+          <td>APK / AAB assinado</td>
+        </tr>
+        <tr>
+          <td><strong>Flutter</strong> (Google)</td>
+          <td>Dart · Widgets visuais próprios</td>
+          <td>Um código para Android + iOS + Web + Desktop; UI bonita e rápida</td>
+          <td>APK / AAB / IPA</td>
+        </tr>
+        <tr>
+          <td><strong>React Native + Expo</strong></td>
+          <td>JavaScript / TypeScript · React</td>
+          <td>Quem já sabe web (HTML/CSS/JS); recarregamento instantâneo (Fast Refresh)</td>
+          <td>APK via EAS Build / Expo</td>
+        </tr>
+        <tr>
+          <td><strong>.NET MAUI</strong></td>
+          <td>C# (ver <a href="csharp.html">página C#</a>)</td>
+          <td>Equipe .NET; apps Windows + Android + iOS com C#</td>
+          <td>APK / MSIX</td>
+        </tr>
+        <tr>
+          <td><strong>Kodular / App Inventor</strong></td>
+          <td>Blocos visuais (arrastar e soltar)</td>
+          <td>Aprendizado no curso técnico, protótipos rápidos, sem experiência em código</td>
+          <td>APK direto no navegador</td>
+        </tr>
+        <tr>
+          <td><strong>Thunkable / Glide / Adalo</strong></td>
+          <td>No-code visual + planilha/banco próprio</td>
+          <td>Apps de catálogo, lista de clientes e formulários sem programar quase nada</td>
+          <td>APK / publicação nas lojas</td>
+        </tr>
+        <tr>
+          <td><strong>Power Apps / Bubble</strong></td>
+          <td>Low-code empresarial visual</td>
+          <td>Apps internos corporativos conectados a dados do Excel/SharePoint</td>
+          <td>App web/Android gerenciado</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="explicacao-box tip mt-3">
+    <h6 class="fw-bold"><i class="bi bi-lightbulb-fill text-warning me-2"></i>Qual escolher no curso técnico?</h6>
+    <p class="mb-0">Comece por <strong>Kodular/App Inventor</strong> para entender telas, eventos e banco em blocos; depois evolua para <strong>Kotlin no Android Studio</strong> ou <strong>Flutter</strong> — os dois aparecem no mercado de estágio. Se você já domina JavaScript/web, o <strong>React Native/Expo</strong> encurta o caminho.</p>
+  </div>
+</section>
+
+<!-- 3 CONCEITOS ANDROID -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">3. Conceitos fundamentais do Android nativo</h2>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="explicacao-box tip mb-3">
+        <h6 class="fw-bold">Componentes de interface</h6>
+        <ul class="small mb-0">
+          <li><strong>Activity</strong>: uma tela (Java/Kotlin). No Flutter equivalem às <em>pages</em> com widgets.</li>
+          <li><strong>TextView, EditText, Button, ImageView</strong>: textos, campos, botões e imagens.</li>
+          <li><strong>RecyclerView/ListView</strong>: listas roláveis com muitos itens (Tarefas, Produtos).</li>
+          <li><strong>Layouts</strong>: <code>LinearLayout</code>, <code>ConstraintLayout</code> (XML) ou <code>Column/Row</code> (Compose/Flutter).</li>
+        </ul>
+      </div>
+      <div class="explicacao-box tip">
+        <h6 class="fw-bold">Ciclo de vida da Activity</h6>
+        <p class="small mb-0"><code>onCreate()</code> cria a tela → <code>onStart()</code> → <code>onResume()</code> (interativa) → <code>onPause()</code> → <code>onStop()</code> → <code>onDestroy()</code>. Salve dados em <code>onPause/onSaveInstanceState</code> para não perder estado quando o celular gira ou o app é minimizado.</p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="explicacao-box tip mb-3">
+        <h6 class="fw-bold">Permissões (AndroidManifest.xml)</h6>
+<pre><code class="language-html">&lt;uses-permission android:name="android.permission.INTERNET"/&gt;
+&lt;uses-permission android:name="android.permission.CAMERA"/&gt;
+&lt;uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/&gt;</code></pre>
+        <p class="small mb-0 mt-1">Permissões sensíveis (câmera, localização, arquivos) pedidas em tempo de execução com <code>requestPermissions()</code>; explique para o usuário <em>por que</em> cada uma é necessária.</p>
+      </div>
+      <div class="explicacao-box tip">
+        <h6 class="fw-bold">Dados no aparelho</h6>
+        <ul class="small mb-0">
+          <li><strong>SharedPreferences</strong>: chave-valor simples (tema, nome do usuário).</li>
+          <li><strong>Room (SQLite)</strong>: banco relacional local, ideal para listas offline.</li>
+          <li><strong>Firebase Firestore</strong>: banco na nuvem com sincronização e login gratuito.</li>
+          <li><strong>Retrofit/Dio/fetch</strong>: consome API JSON remota (ver <a href="infografico.html#api">API REST</a>).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 KOTLIN -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">4. Exemplo Android Nativo: Kotlin (oficial Google)</h2>
+  <p>Kotlin roda na JVM e interopera 100% com Java (página <a href="index.html">Java</a>). No Android Studio crie <em>New Project → Empty Views Activity</em>.</p>
+  <div class="code-wrap">
+    <div class="code-label">MainActivity.kt — tela com campo, botão e lista</div>
+<pre><code class="language-kotlin">package com.atlas.tarefas
+
+import android.os.Bundle
+import android.widget.*
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val campoTarefa = findViewById&lt;EditText&gt;(R.id.campoTarefa)
+        val botaoAdicionar = findViewById&lt;Button&gt;(R.id.botaoAdicionar)
+        val lista = findViewById&lt;ListView&gt;(R.id.listaTarefas)
+
+        val tarefas = mutableListOf&lt;String&gt;()
+        val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, tarefas)
+        lista.adapter = adapter
+
+        botaoAdicionar.setOnClickListener {
+            val texto = campoTarefa.text.toString().trim()
+            if (texto.isNotEmpty()) {
+                tarefas.add(texto)
+                adapter.notifyDataSetChanged()
+                campoTarefa.setText("")
+                Toast.makeText(this, "Tarefa salva!", Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(this, "Digite uma tarefa.", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+}</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">res/layout/activity_main.xml — interface declarativa</div>
+<pre><code class="language-html">&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"&gt;
+
+  &lt;EditText android:id="@+id/campoTarefa"
+      android:hint="Digite a tarefa"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"/&gt;
+
+  &lt;Button android:id="@+id/botaoAdicionar"
+      android:text="Adicionar"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"/&gt;
+
+  &lt;ListView android:id="@+id/listaTarefas"
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1"/&gt;
+&lt;/LinearLayout&gt;</code></pre>
+  </div>
+  <div class="explicacao-box tip"><p class="mb-0 small"><strong>Jetpack Compose</strong> é a forma moderna de criar UI com Kotlin (sem XML): a interface é composta de funções <code>@Composable</code> como <code>Column { Button(onClick = { ... }) { Text("Adicionar") } }</code>, equivalente conceitualmente aos widgets do Flutter.</p></div>
+</section>
+
+<!-- 5 FLUTTER -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">5. Exemplo Flutter (Dart) — um código para Android e iOS</h2>
+  <p>Instale o <strong>Flutter SDK</strong> e o plugin Flutter no VS Code/Android Studio; comandos: <code>flutter create meu_app</code>, <code>flutter run</code>, <code>flutter build apk --release</code>.</p>
+  <div class="code-wrap">
+    <div class="code-label">lib/main.dart — contador com estado (StatefulWidget)</div>
+<pre><code class="language-dart">import 'package:flutter/material.dart';
+
+void main() =&gt; runApp(const MeuApp());
+
+class MeuApp extends StatelessWidget {
+  const MeuApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Atlas Tarefas',
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF14b8a6)),
+      home: const TelaTarefas(),
+    );
+  }
+}
+
+class TelaTarefas extends StatefulWidget {
+  const TelaTarefas({super.key});
+  @override
+  State&lt;TelaTarefas&gt; createState() =&gt; _TelaTarefasState();
+}
+
+class _TelaTarefasState extends State&lt;TelaTarefas&gt; {
+  final List&lt;String&gt; _tarefas = [];
+  final _campo = TextEditingController();
+
+  void _adicionar() {
+    if (_campo.text.trim().isNotEmpty) {
+      setState(() =&gt; _tarefas.add(_campo.text.trim()));
+      _campo.clear();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Minhas Tarefas')),
+      body: Column(children: [
+        Padding(padding: const EdgeInsets.all(12),
+          child: TextField(
+            controller: _campo,
+            decoration: const InputDecoration(labelText: 'Nova tarefa'),
+          )),
+        Expanded(
+          child: ListView.builder(
+            itemCount: _tarefas.length,
+            itemBuilder: (_, i) =&gt; ListTile(
+              leading: const Icon(Icons.check_circle_outline),
+              title: Text(_tarefas[i]),
+            ),
+          ),
+        ),
+      ]),
+      floatingActionButton: FloatingActionButton(
+        onPressed: _adicionar,
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+}</code></pre>
+  </div>
+</section>
+
+<!-- 6 REACT NATIVE -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">6. Expo + React Native (JavaScript/TypeScript)</h2>
+  <p>Para quem já conhece <a href="infografico.html#dom">DOM/JavaScript</a>: <code>npm create expo-app meu-app</code>, teste no celular pelo app <strong>Expo Go</strong> (QR Code), e gere APK com <code>eas build -p android</code>.</p>
+  <div class="code-wrap">
+    <div class="code-label">App.js — componente com useState e Alert</div>
+<pre><code class="language-javascript">import { useState } from "react";
+import { View, Text, TextInput, Button, FlatList, StyleSheet, Alert } from "react-native";
+
+export default function App() {
+  const [tarefa, setTarefa] = useState("");
+  const [lista, setLista] = useState([]);
+
+  const adicionar = () =&gt; {
+    if (!tarefa.trim()) return Alert.alert("Atenção", "Digite uma tarefa.");
+    setLista([...lista, { id: Date.now().toString(), texto: tarefa.trim() }]);
+    setTarefa("");
+  };
+
+  return (
+    &lt;View style={styles.container}&gt;
+      &lt;Text style={styles.titulo}&gt;Minhas Tarefas&lt;/Text&gt;
+      &lt;TextInput
+        style={styles.campo}
+        placeholder="Nova tarefa"
+        value={tarefa}
+        onChangeText={setTarefa}
+      /&gt;
+      &lt;Button title="Adicionar" onPress={adicionar} /&gt;
+      &lt;FlatList
+        data={lista}
+        keyExtractor={(item) =&gt; item.id}
+        renderItem={({ item }) =&gt; &lt;Text style={styles.item}&gt;• {item.texto}&lt;/Text&gt;}
+      /&gt;
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, padding: 24, paddingTop: 56, backgroundColor: "#f8fafc" },
+  titulo: { fontSize: 26, fontWeight: "800", marginBottom: 12 },
+  campo: { borderWidth: 1, borderColor: "#cbd5e1", borderRadius: 10, padding: 10, marginBottom: 10 },
+  item: { fontSize: 16, paddingVertical: 6 },
+});</code></pre>
+  </div>
+</section>
+
+<!-- 7 NO-CODE -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">7. Kodular / MIT App Inventor: apps com blocos</h2>
+  <p>Ideal para os primeiros projetos do curso: arrastar componentes no designer e ligar blocos tipo puzzle. A lógica abaixo é a mesma do exemplo em Kotlin/Dart, expressa visualmente.</p>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="card p-3 h-100">
+        <h6 class="fw-bold text-primary">Componentes da tela (designer)</h6>
+        <ul class="small mb-0">
+          <li><code>TextBox</code> (nome: <code>txtTarefa</code>) — digitar tarefa.</li>
+          <li><code>Button</code> (nome: <code>btnAdicionar</code>, texto "Adicionar").</li>
+          <li><code>ListViewer</code> (nome: <code>listaTarefas</code>) — mostra os itens.</li>
+          <li><code>SharedPreferences</code> — salva a lista entre fechamentos.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-3 h-100">
+        <h6 class="fw-bold text-success">Bloco do evento <code>btnAdicionar.Click</code> (pseudocódigo)</h6>
+<pre><code class="language-javascript">when btnAdicionar.Click do
+  if txtTarefa.Text ≠ "" then
+    listaTarefas.AddItem(txtTarefa.Text)
+    chamar SharedPreferences1.SaveList("tarefas", listaTarefas.Elements)
+    set txtTarefa.Text to ""
+    mostrar mensagem "Salva!"
+  else
+    mostrar alerta "Digite algo antes"</code></pre>
+        <p class="small text-muted mb-0 mt-2">No menu <strong>Build → APK (provide QR code)</strong> o site gera o arquivo para baixar e instalar no celular.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 PUBLICAÇÃO -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">8. Da build ao público: APK, assinatura e Play Store</h2>
+  <div class="table-comp table-responsive">
+    <table class="table table-striped mb-0">
+      <thead><tr><th>Etapa</th><th>Detalhe prático</th></tr></thead>
+      <tbody>
+        <tr><td>1. Debug (teste)</td><td><code>flutter build apk</code> / Android Studio Build → Build APK; instale por USB ou envie o APK por WhatsApp/e-mail.</td></tr>
+        <tr><td>2. Keystore (chave de assinatura)</td><td>Gere um <code>.jks/.keystore</code> com <code>keytool</code>; guarde senha e arquivo com segurança — sem eles você não atualiza o app na Play.</td></tr>
+        <tr><td>3. Release otimizado</td><td><code>flutter build appbundle --release</code> (AAB) ou Android Studio Generate Signed Bundle; ative <code>minify</code>/R8 e remova logs.</td></tr>
+        <tr><td>4. Google Play Console</td><td>Cadastro único de <strong>US$ 25</strong>; crie o app, envie o AAB, complete ficha (título, descrição, screenshots, ícone 512×512, banner), política de privacidade e classificação etária.</td></tr>
+        <tr><td>5. Faixas de teste</td><td>Internal testing → Closed testing → Production; usuários de testes recebem atualizações antes de todos.</td></tr>
+        <tr><td>Lojas alternativas</td><td>APK direto no site/Discord, APKPure, Amazon Appstore, F-Droid (apenas apps livres); útil para quem não quer pagar a conta da Google.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="explicacao-box warning"><p class="mb-0 small">A Play Store exige <strong>política de privacidade</strong> (página explicando dados coletados), ícone sem texto ilegível, alvo de API recente (nível 34+ atual) e capturas em diferentes tamanhos de tela. Leia as diretrizes antes de subir para evitar reprovação.</p></div>
+</section>
+
+<!-- 10. ROOM / PERMISSOES / PUBLICACAO / GLOSSARIO -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">10. Banco local no Android: Room (SQLite orientado a objetos)</h2>
+  <div class="code-wrap">
+    <div class="code-label">Nota.kt — entidade anotada para virar tabela</div>
+<pre><code class="language-kotlin">import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "notas")
+data class Nota(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val titulo: String,
+    val descricao: String,
+    val concluida: Boolean = false
+)</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">NotaDao.kt — comandos de banco escritos em Kotlin</div>
+<pre><code class="language-kotlin">import androidx.room.Dao
+import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.Query
+import androidx.room.Update
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface NotaDao {
+    @Insert suspend fun salvar(nota: Nota): Long
+    @Update suspend fun atualizar(nota: Nota)
+    @Delete suspend fun remover(nota: Nota)
+
+    @Query("SELECT * FROM notas ORDER BY id DESC")
+    fun listarTodas(): Flow&lt;List&lt;Nota&gt;&gt;
+
+    @Query("SELECT * FROM notas WHERE concluida = :valor")
+    fun buscarConcluidas(valor: Boolean): List&lt;Nota&gt;
+}</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">AppDatabase.kt — banco singleton usado por toda Activity</div>
+<pre><code class="language-kotlin">import android.content.Context
+import androidx.room.Database
+import androidx.room.Room
+import androidx.room.RoomDatabase
+
+@Database(entities = [Nota::class], version = 1)
+abstract class AppDatabase : RoomDatabase() {
+    abstract fun notaDao(): NotaDao
+
+    companion object {
+        @Volatile private var INSTANCE: AppDatabase? = null
+        fun instancia(contexto: Context): AppDatabase =
+            INSTANCE ?: synchronized(this) {
+                INSTANCE ?: Room.databaseBuilder(
+                    contexto, AppDatabase::class.java, "atlas.db"
+                ).build().also { INSTANCE = it }
+            }
+    }
+}</code></pre>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">11. Permissões do Android e assinatura do APK/AAB</h2>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="table-comp table-responsive">
+        <table class="table table-sm table-striped mb-0">
+          <thead><tr><th>Permissão (AndroidManifest)</th><th>Para que serve</th></tr></thead>
+          <tbody>
+            <tr><td><code>INTERNET</code></td><td>Chamar APIs REST e Firebase.</td></tr>
+            <tr><td><code>CAMERA</code></td><td>Tirar fotos e escanear QR Code.</td></tr>
+            <tr><td><code>READ_EXTERNAL_STORAGE</code></td><td>Ler galeria (versões antigas); +Photo picker moderno.</td></tr>
+            <tr><td><code>POST_NOTIFICATIONS</code></td><td>Notificações push no Android 13+.</td></tr>
+            <tr><td><code>ACCESS_FINE_LOCATION</code></td><td>GPS em apps de mapa e entrega.</td></tr>
+            <tr><td><code>RECORD_AUDIO</code></td><td>Gravador de voz e assistentes.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">key.properties + build.gradle — assinatura (Play Store exige release assinado)</div>
+<pre><code class="language-properties"># key.properties (não suba ao Git!)
+storeFile=../keystore/atlas.jks
+storePassword=senhaForte123
+keyAlias=atlas
+keyPassword=senhaForte123</code></pre>
+        <div class="code-label">Gerar keystore (terminal)</div>
+<pre><code class="language-bash">keytool -genkeypair -v -keystore atlas.jks \
+  -alias atlas -keyalg RSA -keysize 2048 -validity 10000
+
+# Android Studio: Build &gt; Generate Signed App Bundle / APK
+# Saída: app-release.aab (Play Store) ou app-release.apk (distribuição direta)</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">12. Glossário mobile</h2>
+  <div class="table-comp table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>Termo</th><th>Significado prático</th></tr></thead>
+      <tbody>
+        <tr><td>Native / Híbrido / No-code</td><td>Java-Kotlin/Swift nativos; JS/Dart com bridge; blocos visuais prontos.</td></tr>
+        <tr><td>Activity / Fragment / Composable</td><td>Tela; pedaço de tela; UI declarativa moderna (Jetpack Compose/Flutter).</td></tr>
+        <tr><td>Manifest (AndroidManifest.xml)</td><td>Declara permissões, Activities e ícones do app.</td></tr>
+        <tr><td>Gradle</td><td>Build system do Android; dependencies em build.gradle.kts.</td></tr>
+        <tr><td>ViewModel / StatefulWidget</td><td>Guarda estado da tela sobrevivendo a rotações e recriações.</td></tr>
+        <tr><td>Coroutine / Future / async-await</td><td>Tarefa assíncrona sem travar a interface (rede, banco).</td></tr>
+        <tr><td>SDK min/target/compile</td><td>Versão mínima suportada; alvo de ajustes; versão de compilação.</td></tr>
+        <tr><td>APK / AAB</td><td>Instalável único / pacote dividido da Play Store.</td></tr>
+        <tr><td>Keystore / Assinatura</td><td>Identidade criptográfica que impede instalar versão adulterada.</td></tr>
+        <tr><td>Push notification (FCM/APNs)</td><td>Mensagem enviada do servidor para o aparelho mesmo com app fechado.</td></tr>
+        <tr><td>Hot reload</td><td>Atualizar a tela em segundos sem reiniciar o app (Flutter/React Native).</td></tr>
+        <tr><td>Widget / Elemento de árvore</td><td>Componente de UI; Flutter tudo é widget; RN usa JSX nativo.</td></tr>
+        <tr><td>Deep link / App link</td><td>URL que abre uma tela específica do app.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- REACT NATIVE FLATLIST -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">React Native: lista otimizada com FlatList e API</h2>
+  <div class="code-wrap">
+    <div class="code-label">TarefasScreen.jsx (Expo)</div>
+<pre><code class="language-jsx">import { useEffect, useState } from "react";
+import { View, Text, FlatList, TouchableOpacity, StyleSheet, ActivityIndicator } from "react-native";
+
+export default function TarefasScreen() {
+  const [tarefas, setTarefas] = useState([]);
+  const [carregando, setCarregando] = useState(true);
+
+  useEffect(() =&gt; {
+    fetch("https://api.exemplo.com/tarefas")
+      .then(r =&gt; r.json())
+      .then(json =&gt; setTarefas(json.dados))
+      .finally(() =&gt; setCarregando(false));
+  }, []);
+
+  if (carregando) return &lt;ActivityIndicator size="large" style={{ flex: 1 }} /&gt;;
+
+  return (
+    &lt;View style={styles.container}&gt;
+      &lt;FlatList
+        data={tarefas}
+        keyExtractor={item =&gt; String(item.id)}
+        renderItem={({ item }) =&gt; (
+          &lt;TouchableOpacity style={styles.card}&gt;
+            &lt;Text style={styles.titulo}&gt;{item.titulo}&lt;/Text&gt;
+            &lt;Text style={item.concluida ? styles.ok : styles.pendente}&gt;
+              {item.concluida ? "Concluída" : "Pendente"}
+            &lt;/Text&gt;
+          &lt;/TouchableOpacity&gt;
+        )}
+        ListEmptyComponent={&lt;Text style={{ textAlign: "center" }}&gt;Sem tarefas.&lt;/Text&gt;}
+      /&gt;
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, padding: 16, backgroundColor: "#f1f5f9" },
+  card: { backgroundColor: "#fff", padding: 14, borderRadius: 12, marginBottom: 10, elevation: 2 },
+  titulo: { fontSize: 16, fontWeight: "600" },
+  ok: { color: "#16a34a", marginTop: 4 },
+  pendente: { color: "#d97706", marginTop: 4 }
+});</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">app.json e comandos Expo</div>
+<pre><code class="language-bash">npm install -g expo-cli
+npx create-expo-app AtlasMobile
+cd AtlasMobile
+npx expo start            # QR Code no app Expo Go
+eas build -p android --preview   # APK/AAB pelo serviço da Expo</code></pre>
+  </div>
+</section>
+
+<!-- FLUTTER / EXPO CHECKLIST -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">Flutter completo: contador com estado + navegação</h2>
+  <div class="code-wrap">
+    <div class="code-label">main.dart</div>
+<pre><code class="language-dart">import 'package:flutter/material.dart';
+
+void main() =&gt; runApp(const MeuApp());
+
+class MeuApp extends StatelessWidget {
+  const MeuApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Atlas App',
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF0d6efd)),
+      home: const ContadorPage(),
+    );
+  }
+}
+
+class ContadorPage extends StatefulWidget {
+  const ContadorPage({super.key});
+  @override
+  State&lt;ContadorPage&gt; createState() =&gt; _ContadorPageState();
+}
+
+class _ContadorPageState extends State&lt;ContadorPage&gt; {
+  int _contador = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Contador Atlas')),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text('Você pressionou:'),
+            Text('$_contador', style: Theme.of(context).textTheme.headlineMedium),
+            ElevatedButton(
+              onPressed: () =&gt; Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) =&gt; const SobrePage()),
+              ),
+              child: const Text('Sobre o app'),
+            ),
+          ],
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () =&gt; setState(() =&gt; _contador++),
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+}
+
+class SobrePage extends StatelessWidget {
+  const SobrePage({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Sobre')),
+      body: const Padding(
+        padding: EdgeInsets.all(16),
+        child: Text('App do Atlas Dev: Flutter, Dart e Material 3.'),
+      ),
+    );
+  }
+}</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">app.json (Expo / React Native) — metadados e permissões</div>
+<pre><code class="language-json">{
+  "expo": {
+    "name": "Atlas Mobile",
+    "slug": "atlas-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "splash": { "backgroundColor": "#0d6efd" },
+    "ios": { "bundleIdentifier": "br.etec.atlas" },
+    "android": {
+      "package": "br.etec.atlas",
+      "permissions": ["INTERNET", "POST_NOTIFICATIONS"]
+    },
+    "plugins": ["expo-secure-store"]
+  }
+}</code></pre>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">Checklist de publicação na Play Store</h2>
+  <div class="table-comp table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>Item</th><th>Descrição</th></tr></thead>
+      <tbody>
+        <tr><td>Ícone adaptativo</td><td>192×192 png/webp com variante adaptive (foreground + background).</td></tr>
+        <tr><td>Capturas</td><td>Pelo menos 2 telefone, 7” tablet opcional; sem marca d'água.</td></tr>
+        <tr><td>Fundo-feature (promo)</td><td>1024×500 usado na ficha do app.</td></tr>
+        <tr><td>Política de privacidade</td><td>URL pública explicando quais dados (e-mail, localização) e por quê.</td></tr>
+        <tr><td>Classificação etária</td><td>Questionário interno; jogos com violência precisam avaliação.</td></tr>
+        <tr><td>Alvo de API</td><td>Novos apps exigem a versão Android recentemente exigida pelo console.</td></tr>
+        <tr><td>Assinatura</td><td>Upload do AAB com keystore; Play App Signing gerencia a chave de produção.</td></tr>
+        <tr><td>Teste interno</td><td>Suba na faixa interna com até 100 testadores antes da produção.</td></tr>
+        <tr><td>Store listing</td><td>Título (máx. 30 chars), descrição curta (80) e longa (4000).</td></tr>
+        <tr><td>Release tracking</td><td>Lançar primeiro em 10% da base e observar crashlytics antes de 100%.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 9 FERRAMENTAS EXTRAS + EXERCICIOS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">9. Kit de ferramentas do desenvolvedor mobile</h2>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="tool-row"><div class="tool-ico"><i class="bi bi-palette"></i></div><div><h6>Figma / Adobe XD</h6><p class="small">Projete telas, cores e protótipos clicáveis antes de codar.</p></div></div>
+      <div class="tool-row"><div class="tool-ico"><i class="bi bi-cloud-check"></i></div><div><h6>Firebase (Google)</h6><p class="small">Authentication (login Google/e-mail), Firestore (banco em nuvem), Storage (fotos) e FCM (notificações push) de graça no plano Spark.</p></div></div>
+      <div class="tool-row"><div class="tool-ico"><i class="bi bi-plug"></i></div><div><h6>Consumo de API</h6><p class="small">Retrofit (Kotlin), Dio (Dart), Axios/Fetch (RN); teste os endpoints no Postman/Insomnia antes de integrar (página <a href="infografico.html#api">API REST</a>).</p></div></div>
+    </div>
+    <div class="col-md-6">
+      <div class="tool-row"><div class="tool-ico"><i class="bi bi-database"></i></div><div><h6>Banco local</h6><p class="small">Room/SQLite (Kotlin), Drift/Isar (Flutter), SQLite (React Native); SQL básico na página <a href="infografico.html#bancos">bancos de dados</a>.</p></div></div>
+      <div class="tool-row"><div class="tool-ico"><i class="bi bi-git"></i></div><div><h6>Git/GitHub</h6><p class="small">Versionamento de todo o código; .gitignore para <code>build/</code> e chaves de assinatura.</p></div></div>
+      <div class="tool-row"><div class="tool-ico"><i class="bi bi-bug"></i></div><div><h6>Teste e desempenho</h6><p class="small">Logcat (Kotlin), <code>flutter analyze</code>, Expo CLI; Lighthouse-style: perfil de tela no Android Studio profiler; teste em celular real, não só emulador.</p></div></div>
+    </div>
+  </div>
+
+  <h3 class="h5 fw-bold mt-4 mb-3">Exercícios por nível</h3>
+  <div class="row g-3">
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-primary">Básico</h6>
+      <ol class="small">
+        <li>App de lista de compras com TextView/Button/ListViewer (Kodular ou Kotlin).</li>
+        <li>Tela de cadastro: nome, e-mail e um botão que mostra os dados em um alerta.</li>
+        <li>Conversor de moeda/temperatura com campos numéricos e cálculo ao clicar.</li>
+        <li>App de contador com botões + e − e persistência em SharedPreferences.</li>
+      </ol>
+    </div>
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-success">Intermediário</h6>
+      <ol class="small">
+        <li>Lista de tarefas com marcar conclusão e remoção por clique longo.</li>
+        <li>Consuma a API ViaCEP: digite o CEP e preencha endereço, bairro e cidade.</li>
+        <li>Abas (BottomNavigation): Home, Lista e Sobre.</li>
+        <li>Salve os dados em Room/SQLite e recarregue ao abrir o app.</li>
+      </ol>
+    </div>
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-danger">Projeto (TCC/Estágio)</h6>
+      <ol class="small">
+        <li>Agenda de atendimentos com Firebase Auth + Firestore e notificação de compromisso.</li>
+        <li>Cardápio digital com carrinho e envio do pedido via WhatsApp (intent).</li>
+        <li>App que consome sua própria API (<a href="php.html">PHP</a>/<a href="index.html">Java</a>) com login e imagem no Storage.</li>
+        <li>Gere o AAB e publique na faixa interna da Play Console para a banca do TCC.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="timeline mt-4">
+    <div class="timeline-item"><div><h6>Semanas 1–3: no-code ou Kotlin básico</h6><p class="small mb-0">tela, evento de clique, lista e armazenamento simples.</p></div></div>
+    <div class="timeline-item"><div><h6>Semanas 4–7: estado, navegação e banco local</h6><p class="small mb-0">várias telas, persistência com Room/Firestore e validação de formulários.</p></div></div>
+    <div class="timeline-item"><div><h6>Semanas 8–10: API e permissões</h6><p class="small mb-0">requisições JSON, câmera/galeria/localização e tratamento de erros de rede.</p></div></div>
+    <div class="timeline-item"><div><h6>Semanas 11–12: build e publicação</h6><p class="small mb-0">release assinado, ficha da loja, testes em dispositivos reais e documentação do TCC (ver <a href="grade.html">grade</a>).</p></div></div>
+  </div>
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    <a class="btn btn-sm btn-outline-primary" href="infografico.html"><i class="bi bi-diagram-3-fill me-1"></i>Próximo: DOM · API · JSON · Bancos</a>
+    <a class="btn btn-sm btn-outline-success" href="php.html"><i class="bi bi-filetype-php me-1"></i>Anterior: PHP</a>
+    <a class="btn btn-sm btn-outline-warning" href="index.html"><i class="bi bi-cup-hot me-1"></i>Base: Java/Kotlin na JVM</a>
+  </div>
+</section>
+
+</main>
+
+<div id="atlas-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

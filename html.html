@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Dev: HTML5 — Referência Completa</title>
+<meta name="description" content="Guia de HTML5: estrutura, tags semânticas, formulários, tabelas, multimídia, acessibilidade e exemplos práticos.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div id="atlas-navbar"></div>
+
+<header class="hero-bg">
+  <div class="container">
+    <span class="hero-badge"><i class="bi bi-filetype-html"></i> Linguagem 06 · A Espinha da Web</span>
+    <h1 class="display-4 fw-bold mb-3">HTML5: a <span class="text-info">estrutura</span> de toda página</h1>
+    <p class="lead opacity-90 mb-4" style="max-width:780px">
+      O HTML não é uma linguagem de programação: é a linguagem de <strong>marcação</strong> que nomeia cada parte da página.
+      Com o <a class="text-white fw-bold" href="css.html">CSS</a> dá estilo e com o <a class="text-white fw-bold" href="infografico.html">JavaScript (DOM)</a> dá vida.
+    </p>
+    <div class="d-flex flex-wrap gap-3 mb-5">
+      <a href="#estrutura" class="btn-hero-primary"><i class="bi bi-diagram-3 me-2"></i>Ver estrutura de uma página</a>
+      <a href="css.html" class="btn-hero-outline"><i class="bi bi-filetype-css me-2"></i>Próximo: CSS3</a>
+    </div>
+    <div class="row g-3 text-center">
+      <div class="col-6 col-md-3"><div class="stat-num">5.3</div><div class="small opacity-75">versão atual do padrão HTML</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">100+</div><div class="small opacity-75">tags nativas</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">SEO</div><div class="small opacity-75">títulos e semântica influenciam busca</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">a11y</div><div class="small opacity-75">acessibilidade para leitores de tela</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+<!-- 1 -->
+<section class="card p-4 p-md-5 mb-4">
+  <span class="section-kicker"><span class="lang-dot dot-html"></span>Conceito</span>
+  <h2 class="section-title h3">1. O que é HTML e como o navegador lê</h2>
+  <p>
+    <strong>HTML (HyperText Markup Language)</strong> marca o conteúdo: o navegador transforma as tags em uma
+    <strong>árvore DOM</strong> (explorada na página <a href="infografico.html#dom">Infográfico → DOM</a>).
+    Uma tag geralmente abre e fecha: <code>&lt;tag&gt;conteúdo&lt;/tag&gt;</code>; algumas são vazias, como <code>&lt;img&gt;</code> e <code>&lt;br&gt;</code>.
+  </p>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">Elemento</h6><p class="small mb-0">Conjunto tag de abertura + conteúdo + tag de fechamento.</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">Atributo</h6><p class="small mb-0">Informação dentro da tag: <code>href</code>, <code>src</code>, <code>class</code>, <code>id</code>, <code>alt</code>.</p></div></div>
+    <div class="col-md-4"><div class="explicacao-box tip mb-0"><h6 class="fw-bold">Aninhamento</h6><p class="small mb-0">Tags dentro de tags formam a hierarquia; feche na ordem inversa.</p></div></div>
+  </div>
+</section>
+
+<!-- 2 FERRAMENTAS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">2. Ferramentas para escrever HTML</h2>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-pc-display-horizontal"></i></div><div><h6>VS Code + extensão Live Server</h6><p class="small">Editor com Emmet (digite <code>! + Enter</code> e ele gera a estrutura completa), auto-fechamento e preview que recarrega sozinho a cada salvamento.</p></div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-browser-chrome"></i></div><div><h6>DevTools do navegador (F12)</h6><p class="small">Aba Elements inspeciona a árvore DOM e testa estilos no estilo Computed/Inspector; Console roda JavaScript; Network mede carregamento.</p></div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-palette"></i></div><div><h6>Figma / Adobe XD (protótipo)</h6><p class="small">Desenhe o layout antes de codar; o HTML deve reproduzir a estrutura visual (ver página <a href="css.html">CSS → Layout</a>).</p></div></div>
+  <div class="tool-row"><div class="tool-ico"><i class="bi bi-globe2"></i></div><div><h6>Validação e hospedagem</h6><p class="small">Valide em <code>validator.w3.org</code>; hospede de graça em GitHub Pages, Netlify ou Vercel (publicação explicada na página <a href="infografico.html">Infográfico Web</a>).</p></div></div>
+</section>
+
+<!-- 3 ESTRUTURA BASE -->
+<section id="estrutura" class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">3. Anatomia de um documento HTML5 completo</h2>
+  <div class="code-wrap">
+    <div class="code-label">index.html — estrutura mínima profissional</div>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Minha Página — Atlas Dev&lt;/title&gt;
+  &lt;meta name="description" content="Descrição que aparece no Google (150–160 caracteres)."&gt;
+  &lt;meta name="author" content="Seu Nome"&gt;
+  &lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;Cabeçalho com menu&lt;/header&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Título principal (um por página)&lt;/h1&gt;
+    &lt;p&gt;Conteúdo.&lt;/p&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;Rodapé&lt;/footer&gt;
+  &lt;script src="js/app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="explicacao-box tip">
+        <h6 class="fw-bold">O que vai no <code>&lt;head&gt;</code> (o que o usuário não vê diretamente)</h6>
+        <ul class="small mb-0">
+          <li><code>charset="UTF-8"</code> — suporte a acentos e ç.</li>
+          <li><code>viewport</code> — responsividade em celulares (obrigatório).</li>
+          <li><code>title</code> — título da aba e do resultado de busca.</li>
+          <li>Links de CSS, ícone <code>favicon</code> e metados de rede social.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="explicacao-box tip">
+        <h6 class="fw-bold">O que vai no <code>&lt;body&gt;</code> (o que aparece na tela)</h6>
+        <ul class="small mb-0">
+          <li>Header, nav, main, section, article, aside, footer.</li>
+          <li>Textos, imagens, botões, formulários, tabelas.</li>
+          <li>Scripts JavaScript ficam ao fim do <code>&lt;body&gt;</code> para não atrasar o render.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 TEXTO -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">4. Tags de texto e listas</h2>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">Textos.html — títulos, ênfase e código</div>
+<pre><code class="language-html">&lt;h1&gt;Título maior (único na página)&lt;/h1&gt;
+&lt;h2&gt;Seção principal&lt;/h2&gt;
+&lt;h3&gt;Subseção&lt;/h3&gt;
+&lt;h4&gt;Detalhe&lt;/h4&gt;
+
+&lt;p&gt;Um parágrafo com &lt;strong&gt;ênfase forte&lt;/strong&gt;,
+   &lt;em&gt;itálico semântico&lt;/em&gt;, &lt;mark&gt;destaque&lt;/mark&gt;
+   e &lt;small&gt;texto auxiliar&lt;/small&gt;.&lt;/p&gt;
+
+&lt;blockquote cite="https://exemplo.com"&gt;
+  "Citação longa de outra fonte."
+&lt;/blockquote&gt;
+
+&lt;pre&gt;&lt;code&gt;console.log("bloco de código com identação");&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Texto inline: &lt;code&gt;document.querySelector()&lt;/code&gt;&lt;/p&gt;</code></pre>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">Listas: ul, ol e dl</div>
+<pre><code class="language-html">&lt;!-- Não ordenada (marcadores) --&gt;
+&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+  &lt;li&gt;JavaScript
+    &lt;ul&gt;&lt;li&gt;DOM&lt;/li&gt;&lt;li&gt;Fetch API&lt;/li&gt;&lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Ordenada (números) --&gt;
+&lt;ol type="1" start="3"&gt;
+  &lt;li&gt;Baixar o VS Code&lt;/li&gt;
+  &lt;li&gt;Instalar Live Server&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- Lista de definição (termo -&gt; descrição) --&gt;
+&lt;dl&gt;
+  &lt;dt&gt;API&lt;/dt&gt;
+  &lt;dd&gt;Conjunto de regras de comunicação entre sistemas.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 SEMANTICA -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">5. Tags semânticas: estrutura com significado</h2>
+  <p>Antes, tudo era <code>&lt;div&gt;</code>. Hoje usamos tags que contam ao navegador e ao leitor de tela o papel de cada bloco — ganha SEO e acessibilidade.</p>
+  <div class="code-wrap">
+    <div class="code-label">semantica.html — esqueleto de um site de blog</div>
+<pre><code class="language-html">&lt;header class="cabecalho"&gt;
+  &lt;nav aria-label="Menu principal"&gt;
+    &lt;a href="index.html"&gt;Início&lt;/a&gt;
+    &lt;a href="#cursos"&gt;Cursos&lt;/a&gt;
+    &lt;a href="#contato"&gt;Contato&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;section id="cursos"&gt;
+    &lt;article&gt;
+      &lt;h2&gt;Técnico em Desenvolvimento de Sistemas&lt;/h2&gt;
+      &lt;p&gt;Conteúdo do artigo independente.&lt;/p&gt;
+    &lt;/article&gt;
+    &lt;aside&gt;
+      &lt;h3&gt;Artigos relacionados&lt;/h3&gt;
+      &lt;p&gt;Conteúdo complementar lateral.&lt;/p&gt;
+    &lt;/aside&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;© 2026 Atlas Dev — Contato: contato@exemplo.com&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+  </div>
+  <div class="table-comp table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>Tag</th><th>Significado / uso</th></tr></thead>
+      <tbody>
+        <tr><td><code>&lt;header&gt;</code></td><td>Cabeçalho de página ou de seção (pode haver vários).</td></tr>
+        <tr><td><code>&lt;nav&gt;</code></td><td>Conjunto de links de navegação principal.</td></tr>
+        <tr><td><code>&lt;main&gt;</code></td><td>Conteúdo central da página; apenas um por documento.</td></tr>
+        <tr><td><code>&lt;section&gt;</code></td><td>Agrupamento temático, geralmente com um título.</td></tr>
+        <tr><td><code>&lt;article&gt;</code></td><td>Componente independente: post, card de produto, notícia.</td></tr>
+        <tr><td><code>&lt;aside&gt;</code></td><td>Conteúdo tangencial: barra lateral, propagandas, relacionados.</td></tr>
+        <tr><td><code>&lt;footer&gt;</code></td><td>Rodapé da página ou do artigo (autoria, links, contato).</td></tr>
+        <tr><td><code>&lt;figure&gt; / &lt;figcaption&gt;</code></td><td>Figura com legenda: imagens, diagramas, código.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 6 LINKS E IMAGENS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">6. Links, âncoras e imagens</h2>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">Links.html</div>
+<pre><code class="language-html">&lt;!-- Página interna, externa e abertura em nova aba --&gt;
+&lt;a href="cursos.html"&gt;Página de Cursos&lt;/a&gt;
+&lt;a href="https://developer.mozilla.org" target="_blank" rel="noopener"&gt;MDN Web Docs&lt;/a&gt;
+
+&lt;!-- Âncora dentro da própria página --&gt;
+&lt;a href="#formulario"&gt;Ir para formulário&lt;/a&gt;
+...
+&lt;section id="formulario"&gt;...&lt;/section&gt;
+
+&lt;!-- Baixar arquivo e e-mail/telefone --&gt;
+&lt;a href="manual.pdf" download&gt;Baixar manual&lt;/a&gt;
+&lt;a href="mailto:contato@exemplo.com"&gt;E-mail&lt;/a&gt;
+&lt;a href="tel:+5517999999999"&gt;(17) 99999-9999&lt;/a&gt;</code></pre>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">Imagens com acessibilidade e carregamento inteligente</div>
+<pre><code class="language-html">&lt;figure&gt;
+  &lt;img src="imagens/logo.png"
+       alt="Logotipo Atlas Dev: terminal com símbolo maior que menor"
+       width="240" height="60" loading="lazy"&gt;
+  &lt;figcaption&gt;Figura 1 — Identidade visual do projeto&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;!-- Imagem responsiva com formatos modernos --&gt;
+&lt;picture&gt;
+  &lt;source srcset="banner.avif" type="image/avif"&gt;
+  &lt;source srcset="banner.webp" type="image/webp"&gt;
+  &lt;img src="banner.jpg" alt="Banner da turma de DS"&gt;
+&lt;/picture&gt;</code></pre>
+      </div>
+    </div>
+  </div>
+  <div class="explicacao-box warning"><p class="mb-0 small"><code>alt</code> descreve a imagem para leitores de tela e aparece se o arquivo não carregar; <code>loading="lazy"</code> só baixa a imagem quando ela chega perto da tela, acelerando sites longos.</p></div>
+</section>
+
+<!-- 7 FORMULÁRIOS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">7. Formulários: a porta de entrada de dados do site</h2>
+  <p>O formulário coleta dados e os envia para o backend (<code>method="GET"</code> na URL, <code>POST</code> no corpo; veja <a href="php.html">PHP</a> e <a href="infografico.html#api">API/JSON</a>).</p>
+  <div class="code-wrap">
+    <div class="code-label">cadastro.html — formulário completo com validação nativa</div>
+<pre><code class="language-html">&lt;form action="https://api.exemplo.com/cadastro" method="POST"&gt;
+  &lt;div&gt;
+    &lt;label for="nome"&gt;Nome completo *&lt;/label&gt;
+    &lt;input type="text" id="nome" name="nome" required
+           minlength="3" maxlength="80" placeholder="Maria Silva"&gt;
+  &lt;/div&gt;
+
+  &lt;div&gt;
+    &lt;label for="email"&gt;E-mail *&lt;/label&gt;
+    &lt;input type="email" id="email" name="email" required
+           placeholder="maria@exemplo.com"&gt;
+  &lt;/div&gt;
+
+  &lt;div&gt;
+    &lt;label for="senha"&gt;Senha *&lt;/label&gt;
+    &lt;input type="password" id="senha" name="senha"
+           required minlength="6" autocomplete="new-password"&gt;
+  &lt;/div&gt;
+
+  &lt;div&gt;
+    &lt;label for="nascimento"&gt;Data de nascimento&lt;/label&gt;
+    &lt;input type="date" id="nascimento" name="nascimento"&gt;
+  &lt;/div&gt;
+
+  &lt;div&gt;
+    &lt;label&gt;Turno&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="turno" value="M" checked&gt; Matutino&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="turno" value="V"&gt; Vespertino&lt;/label&gt;
+  &lt;/div&gt;
+
+  &lt;div&gt;
+    &lt;label&gt;Interesses&lt;/label&gt;
+    &lt;label&gt;&lt;input type="checkbox" name="interesses" value="web"&gt; Web&lt;/label&gt;
+    &lt;label&gt;&lt;input type="checkbox" name="interesses" value="dados"&gt; Dados&lt;/label&gt;
+  &lt;/div&gt;
+
+  &lt;div&gt;
+    &lt;label for="cidade"&gt;Cidade&lt;/label&gt;
+    &lt;input list="cidades" id="cidade" name="cidade" placeholder="Comece a digitar..."&gt;
+    &lt;datalist id="cidades"&gt;
+      &lt;option value="Olímpia"&gt;&lt;option value="São Paulo"&gt;&lt;option value="Ribeirão Preto"&gt;
+    &lt;/datalist&gt;
+  &lt;/div&gt;
+
+  &lt;div&gt;
+    &lt;label for="mensagem"&gt;Mensagem&lt;/label&gt;
+    &lt;textarea id="mensagem" name="mensagem" rows="4"
+              placeholder="Conte o que você precisa..."&gt;&lt;/textarea&gt;
+  &lt;/div&gt;
+
+  &lt;div&gt;
+    &lt;label for="arquivo"&gt;Anexo (PDF ou imagem)&lt;/label&gt;
+    &lt;input type="file" id="arquivo" name="arquivo" accept=".pdf,.png,.jpg"&gt;
+  &lt;/div&gt;
+
+  &lt;button type="submit"&gt;Enviar cadastro&lt;/button&gt;
+  &lt;button type="reset"&gt;Limpar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+  </div>
+  <div class="table-comp table-responsive mt-3">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>type do input</th><th>Função</th></tr></thead>
+      <tbody>
+        <tr><td><code>text / password / email / number / tel / url</code></td><td>Texto, senha, e-mail validado, número, telefone e URL.</td></tr>
+        <tr><td><code>date / time / datetime-local / month / week</code></td><td>Seletor de data e hora nativo.</td></tr>
+        <tr><td><code>checkbox / radio</code></td><td>Múltipla escolha e escolha única (mesmo <code>name</code>).</td></tr>
+        <tr><td><code>file / hidden / color / range / search</code></td><td>Anexo, campo oculto, cor, slider e busca interna.</td></tr>
+        <tr><td><code>&lt;select&gt; &lt;option&gt;</code></td><td>Lista suspensa; <code>multiple</code> permite vários.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="explicacao-box tip"><p class="mb-0 small"><strong>Acessibilidade de formulário:</strong> cada <code>input</code> deve ter um <code>&lt;label for="id"&gt;</code> com o mesmo <code>id</code>; use <code>required</code> e mensagens de erro claras. No backend, valide tudo de novo (nunca confie só no navegador).</p></div>
+</section>
+
+<!-- 8 TABELAS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">8. Tabelas: dados tabulares (não use para layout!)</h2>
+  <div class="code-wrap">
+    <div class="code-label">tabela.html — tabela semântica com colspan/rowspan</div>
+<pre><code class="language-html">&lt;table&gt;
+  &lt;caption&gt;Comparativo de linguagens do Atlas Dev&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;Linguagem&lt;/th&gt;
+      &lt;th scope="col"&gt;Tipagem&lt;/th&gt;
+      &lt;th scope="col"&gt;Uso principal&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Java&lt;/td&gt;&lt;td&gt;Estática forte&lt;/td&gt;&lt;td&gt;Backend e Android&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Python&lt;/td&gt;&lt;td&gt;Dinâmica forte&lt;/td&gt;&lt;td&gt;Dados, IA, automação&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;C#&lt;/td&gt;&lt;td&gt;Estática forte&lt;/td&gt;&lt;td&gt;Web, jogos, desktop&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;&lt;td colspan="3"&gt;Fontes: páginas do Atlas Dev&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+  </div>
+  <div class="explicacao-box warning"><p class="mb-0 small">Tabelas servem para dados, não para organizar layout visual. Layout moderno usa <a href="css.html">Flexbox e Grid</a> (ou o sistema Grid do <a href="infografico.html#bootstrap">Bootstrap</a>).</p></div>
+</section>
+
+<!-- 9 MULTIMIDIA -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">9. Multimídia nativa: áudio, vídeo, iframe, canvas e SVG</h2>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">audio e vídeo com fallback</div>
+<pre><code class="language-html">&lt;audio controls preload="metadata"&gt;
+  &lt;source src="aulas/aula01.mp3" type="audio/mpeg"&gt;
+  &lt;source src="aulas/aula01.ogg" type="audio/ogg"&gt;
+  Seu navegador não suporta áudio.
+&lt;/audio&gt;
+
+&lt;video controls width="640" poster="capa.png"
+       preload="metadata" loop muted&gt;
+  &lt;source src="videos/demo.mp4" type="video/mp4"&gt;
+  &lt;source src="videos/demo.webm" type="video/webm"&gt;
+  &lt;track kind="captions" srclang="pt" src="legenda.vtt"&gt;
+&lt;/video&gt;
+
+&lt;iframe src="https://www.youtube.com/embed/VIDEO_ID"
+        title="Vídeo da aula" loading="lazy"
+        allowfullscreen&gt;&lt;/iframe&gt;</code></pre>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="code-wrap">
+        <div class="code-label">SVG vetorial e Canvas (desenho via JavaScript)</div>
+<pre><code class="language-html">&lt;!-- SVG: gráfico que escala sem perder qualidade --&gt;
+&lt;svg width="160" height="100" viewBox="0 0 160 100" role="img"&gt;
+  &lt;rect x="5" y="5" width="150" height="90" rx="10" fill="#14b8a6" /&gt;
+  &lt;circle cx="40" cy="50" r="18" fill="#fff" /&gt;
+  &lt;text x="72" y="56" fill="#071921"&gt;Atlas&lt;/text&gt;
+&lt;/svg&gt;
+
+&lt;!-- Canvas: área de desenho controlada por JS (DOM) --&gt;
+&lt;canvas id="desenho" width="300" height="150"&gt;&lt;/canvas&gt;
+&lt;script&gt;
+  const ctx = document.getElementById("desenho").getContext("2d");
+  ctx.fillStyle = "#0ea5e9";
+  ctx.fillRect(10, 10, 120, 60);
+&lt;/script&gt;</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 ELEMENTOS MODERNOS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">10. Elementos modernos, SEO e acessibilidade</h2>
+  <div class="code-wrap">
+    <div class="code-label">dialog, details, progress e atributos de dados</div>
+<pre><code class="language-html">&lt;!-- Modal nativo (sem biblioteca!) --&gt;
+&lt;dialog id="aviso"&gt;
+  &lt;p&gt;Operação concluída com sucesso!&lt;/p&gt;
+  &lt;button onclick="aviso.close()"&gt;Fechar&lt;/button&gt;
+&lt;/dialog&gt;
+&lt;button onclick="aviso.showModal()"&gt;Abrir aviso&lt;/button&gt;
+
+&lt;!-- Acordeon nativo --&gt;
+&lt;details&gt;
+  &lt;summary&gt;O que é o Atlas Dev?&lt;/summary&gt;
+  &lt;p&gt;Um guia de linguagens de programação para o curso técnico.&lt;/p&gt;
+&lt;/details&gt;
+
+&lt;progress value="75" max="100"&gt;75%&lt;/progress&gt;
+&lt;meter value="8.5" min="0" max="10"&gt;Nota 8.5&lt;/meter&gt;
+
+&lt;!-- data-*: gancho para o JavaScript do DOM --&gt;
+&lt;button data-produto-id="42" data-acao="comprar"&gt;Comprar&lt;/button&gt;</code></pre>
+  </div>
+  <div class="row g-3 mt-2">
+    <div class="col-md-6">
+      <div class="explicacao-box tip">
+        <h6 class="fw-bold">SEO básico no <code>&lt;head&gt;</code></h6>
+        <ul class="small mb-0">
+          <li>Um único <code>&lt;h1&gt;</code> por página; hierarquia <code>h2→h3</code> sem pular degraus.</li>
+          <li><code>&lt;meta name="description"&gt;</code> bem escrita e única.</li>
+          <li>Open Graph para compartilhamento: <code>og:title, og:description, og:image</code>.</li>
+          <li>URLs amigáveis, <code>alt</code> nas imagens e texto alternativo nos links.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="explicacao-box tip">
+        <h6 class="fw-bold">Acessibilidade (a11y)</h6>
+        <ul class="small mb-0">
+          <li>Contraste entre texto e fundo; não dependa só de cores.</li>
+          <li>Use <code>aria-label</code> em ícones sem texto; <code>aria-current</code> no menu ativo.</li>
+          <li>Toda ação por teclado deve funcionar (Tab + Enter).</li>
+          <li>Teste com NVDA/VoiceOver e auditores como WAVE.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 INTEGRACAO -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">11. Como o HTML conversa com CSS, JS e o backend</h2>
+  <div class="table-comp table-responsive">
+    <table class="table table-striped mb-0">
+      <thead><tr><th>Camada</th><th>Arquivo</th><th>Página do Atlas</th></tr></thead>
+      <tbody>
+        <tr><td>Estrutura (conteúdo)</td><td><code>.html</code></td><td>Esta página</td></tr>
+        <tr><td>Estilo e visual</td><td><code>.css</code> / Bootstrap</td><td><a href="css.html">CSS3</a> · <a href="infografico.html#bootstrap">Bootstrap</a></td></tr>
+        <tr><td>Comportamento e eventos</td><td><code>.js</code> (DOM)</td><td><a href="infografico.html#dom">DOM API</a></td></tr>
+        <tr><td>Dados do servidor</td><td>JSON via API</td><td><a href="infografico.html#api">API REST</a> · <a href="infografico.html#json">JSON</a></td></tr>
+        <tr><td>Backend que recebe formulários</td><td>PHP / Java / C# / Python</td><td><a href="php.html">PHP</a> · <a href="index.html">Java</a></td></tr>
+        <tr><td>Banco persistente</td><td>MySQL / SQLite / MongoDB</td><td><a href="infografico.html#bancos">Bancos de Dados</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 13. SEO / ACESSIBILIDADE / GLOSSARIO DE TAGS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">13. Meta tags, SEO e compartilhamento social</h2>
+  <div class="code-wrap">
+    <div class="code-label">head_completo.html — cabeça otimizada para Google e redes sociais</div>
+<pre><code class="language-html">&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Atlas Dev | Guia de Linguagens e Ferramentas&lt;/title&gt;
+  &lt;meta name="description" content="Guia com exemplos de Java, Python, C#, C, C++, HTML, CSS, PHP, APIs, bancos e apps mobile."&gt;
+  &lt;meta name="keywords" content="programação, Java, Python, banco de dados, Bootstrap"&gt;
+  &lt;meta name="author" content="Etec - Desenvolvimento de Sistemas"&gt;
+  &lt;link rel="icon" href="favicon.ico"&gt;
+
+  &lt;!-- Open Graph (Facebook/WhatsApp/LinkedIn) --&gt;
+  &lt;meta property="og:title" content="Atlas Dev"&gt;
+  &lt;meta property="og:description" content="Guia prático de linguagens de programação"&gt;
+  &lt;meta property="og:image" content="capa.png"&gt;
+  &lt;meta property="og:url" content="https://seusite.com.br/"&gt;
+
+  &lt;!-- Twitter/X --&gt;
+  &lt;meta name="twitter:card" content="summary_large_image"&gt;
+&lt;/head&gt;</code></pre>
+  </div>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="table-comp table-responsive">
+        <table class="table table-sm table-striped mb-0">
+          <thead><tr><th>Meta tag</th><th>Finalidade</th></tr></thead>
+          <tbody>
+            <tr><td><code>viewport</code></td><td>Responsividade no celular (obrigatória).</td></tr>
+            <tr><td><code>description</code></td><td>Texto exibido nos resultados do Google.</td></tr>
+            <tr><td><code>robots</code></td><td><code>index, follow</code> ou <code>noindex</code> para privar páginas.</td></tr>
+            <tr><td><code>canonical</code></td><td>URL oficial quando a mesma página aparece em links diferentes.</td></tr>
+            <tr><td><code>theme-color</code></td><td>Cor da barra do navegador no Android.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="table-comp table-responsive">
+        <table class="table table-sm table-striped mb-0">
+          <thead><tr><th>Atributo de formulário</th><th>Função</th></tr></thead>
+          <tbody>
+            <tr><td><code>required</code></td><td>Campo obrigatório (validação nativa).</td></tr>
+            <tr><td><code>pattern="\d{3}"</code></td><td>Expressão regular de formato.</td></tr>
+            <tr><td><code>min / max / step</code></td><td>Limites numéricos e de data.</td></tr>
+            <tr><td><code>placeholder</code></td><td>Ajuda visual; não substitui <code>label</code>.</td></tr>
+            <tr><td><code>autocomplete="cpf"</code></td><td>Preenchimento automático do navegador.</td></tr>
+            <tr><td><code>novalidate</code></td><td>Desliga a validação nativa para usar JS própria.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">14. Acessibilidade (a11y): ARIA e boas práticas</h2>
+  <div class="code-wrap">
+    <div class="code-label">acessibilidade.html — labels, botões reais e atributos ARIA</div>
+<pre><code class="language-html">&lt;!-- 1. Sempre associe label ao input por id --&gt;
+&lt;label for="email"&gt;E-mail&lt;/label&gt;
+&lt;input type="email" id="email" name="email" required aria-describedby="ajuda-email"&gt;
+&lt;small id="ajuda-email"&gt;Enviamos apenas a confirmação de cadastro.&lt;/small&gt;
+
+&lt;!-- 2. Use button, não div com clique, para ações nativas --&gt;
+&lt;button type="button" aria-expanded="false" aria-controls="menu"&gt;Menu&lt;/button&gt;
+&lt;nav id="menu" aria-label="Navegação principal" hidden&gt;...&lt;/nav&gt;
+
+&lt;!-- 3. Regiões com ponto de referência para leitores de tela --&gt;
+&lt;header role="banner"&gt;...&lt;/header&gt;
+&lt;main role="main"&gt;...&lt;/main&gt;
+&lt;nav aria-label="Breadcrumb"&gt;...&lt;/nav&gt;
+&lt;aside aria-label="Artigos relacionados"&gt;...&lt;/aside&gt;
+&lt;footer role="contentinfo"&gt;...&lt;/footer&gt;
+
+&lt;!-- 4. Imagens decorativas levam alt vazio; as informativas, alt descritivo --&gt;
+&lt;img src="banner.jpg" alt="Mapa das linguagens do Atlas Dev"&gt;
+&lt;img src="risco.png" alt="" aria-hidden="true"&gt;</code></pre>
+  </div>
+  <ul class="small">
+    <li>Contraste mínimo WCAG AA: 4,5:1 entre texto e fundo.</li>
+    <li>Toda ação deve ser acionável por teclado (Tab, Enter, Espaço).</li>
+    <li>Não use apenas cor para transmitir informação.</li>
+    <li>Teste com NVDA, VoiceOver ou extensões WAVE e axe DevTools.</li>
+  </ul>
+</section>
+
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">15. Glossário de tags HTML (consulta rápida)</h2>
+  <div class="table-comp table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th>Tag</th><th>Semântica / uso</th></tr></thead>
+      <tbody>
+        <tr><td><code>&lt;html&gt; &lt;head&gt; &lt;body&gt;</code></td><td>Raiz, metadados e conteúdo visível.</td></tr>
+        <tr><td><code>&lt;h1&gt;–&lt;h6&gt;</code></td><td>Títulos hierárquicos; use um único h1 por página.</td></tr>
+        <tr><td><code>&lt;p&gt; &lt;br&gt; &lt;hr&gt;</code></td><td>Parágrafo, quebra de linha e divisor temático.</td></tr>
+        <tr><td><code>&lt;strong&gt; &lt;em&gt; &lt;mark&gt; &lt;small&gt;</code></td><td>Ênfase forte, ênfase, destaque e texto secundário.</td></tr>
+        <tr><td><code>&lt;ul&gt; &lt;ol&gt; &lt;li&gt; &lt;dl&gt;</code></td><td>Listas não ordenadas, ordenadas, itens e lista de definição.</td></tr>
+        <tr><td><code>&lt;a href&gt;</code> / <code>target="_blank"</code></td><td>Hiperlink; abertura em nova aba com rel="noopener".</td></tr>
+        <tr><td><code>&lt;img&gt; &lt;figure&gt; &lt;figcaption&gt;</code></td><td>Imagem e figura com legenda.</td></tr>
+        <tr><td><code>&lt;table&gt; &lt;thead&gt; &lt;tbody&gt; &lt;th scope&gt;</code></td><td>Tabela semântica com cabeçalho escopado.</td></tr>
+        <tr><td><code>&lt;form&gt; &lt;input&gt; &lt;select&gt; &lt;textarea&gt;</code></td><td>Coleta de dados enviados por GET/POST.</td></tr>
+        <tr><td><code>&lt;header&gt; &lt;nav&gt; &lt;main&gt; &lt;section&gt; &lt;article&gt; &lt;aside&gt; &lt;footer&gt;</code></td><td>Blocos semânticos da página.</td></tr>
+        <tr><td><code>&lt;video&gt; &lt;audio&gt; &lt;source&gt; &lt;track&gt;</code></td><td>Mídia com múltiplos formatos e legendas.</td></tr>
+        <tr><td><code>&lt;svg&gt; &lt;canvas&gt;</code></td><td>Desenho vetorial escalável e desenho bitmap via JS.</td></tr>
+        <tr><td><code>&lt;details&gt; &lt;summary&gt; &lt;dialog&gt;</code></td><td>Acordeão nativo e caixa de diálogo nativa.</td></tr>
+        <tr><td><code>&lt;template&gt; &lt;slot&gt;</code></td><td>Conteúdo reutilizável e Web Components.</td></tr>
+        <tr><td><code>&lt;script&gt; &lt;link&gt; &lt;style&gt;</code></td><td>JavaScript externo, CSS externo e estilos locais.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- EXEMPLOS DE MARCAÇAO REUTILIZAVEIS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">Exemplos de marcação reutilizáveis</h2>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="code-wrap h-100">
+        <div class="code-label">card-perfil.html</div>
+<pre><code class="language-html">&lt;article class="card"&gt;
+  &lt;img src="avatar.jpg" alt="Foto de Ana" class="card-img-top"&gt;
+  &lt;div class="card-body"&gt;
+    &lt;h3 class="card-title"&gt;Ana Souza&lt;/h3&gt;
+    &lt;p class="card-text text-secondary"&gt;Desenvolvedora Web em formação&lt;/p&gt;
+    &lt;address&gt;
+      Rua das Flores, 123 — Olímpia/SP&lt;br&gt;
+      &lt;a href="mailto:ana@exemplo.com"&gt;ana@exemplo.com&lt;/a&gt;&lt;br&gt;
+      &lt;time datetime="2007-03-15"&gt;Desde 2007 na área de tecnologia&lt;/time&gt;
+    &lt;/address&gt;
+    &lt;a class="btn btn-primary" href="https://github.com/ana"&gt;Ver portfólio&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="code-wrap h-100">
+        <div class="code-label">faq.html — perguntas frequentes com details nativos</div>
+<pre><code class="language-html">&lt;section aria-label="Perguntas frequentes"&gt;
+  &lt;h2&gt;Perguntas frequentes&lt;/h2&gt;
+
+  &lt;details&gt;
+    &lt;summary&gt;O site precisa de servidor para funcionar?&lt;/summary&gt;
+    &lt;p&gt;As páginas HTML abertas direto no navegador funcionam;
+       PHP, Java e Python precisam de servidor/interpretador.&lt;/p&gt;
+  &lt;/details&gt;
+
+  &lt;details&gt;
+    &lt;summary&gt;Como subir um formulário com banco?&lt;/summary&gt;
+    &lt;p&gt;Use PHP + PDO ou Spring Boot recebendo os campos e gravando
+       com prepared statements no MySQL.&lt;/p&gt;
+  &lt;/details&gt;
+
+  &lt;details open&gt;
+    &lt;summary&gt;Posso usar Bootstrap no TCC?&lt;/summary&gt;
+    &lt;p&gt;Sim, é aceito e acelera o layout; mantenha CSS próprio para
+       as identidades visuais e componentes personalizados.&lt;/p&gt;
+  &lt;/details&gt;
+&lt;/section&gt;</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPOS DE INPUT / ATRIBUTOS GLOBAIS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">Todos os tipos de input e atributos globais úteis</h2>
+  <div class="table-comp table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead><tr><th><code>&lt;input type="…"&gt;</code></th><th>Uso no formulário</th></tr></thead>
+      <tbody>
+        <tr><td><code>text</code></td><td>Texto curto (nome, rua).</td></tr>
+        <tr><td><code>email</code></td><td>Valida formato e sugere teclado de e-mail no celular.</td></tr>
+        <tr><td><code>password</code></td><td>Senha mascarada; use <code>minlength</code> e valide no servidor.</td></tr>
+        <tr><td><code>number</code></td><td>Campo numérico com setas; use <code>min/max/step</code>.</td></tr>
+        <tr><td><code>tel</code></td><td>Telefone; no celular abre teclado numérico.</td></tr>
+        <tr><td><code>url</code></td><td>Links de site com validação de http(s)://.</td></tr>
+        <tr><td><code>date / month / time</code></td><td>Seletor nativo de calendário e hora.</td></tr>
+        <tr><td><code>range</code></td><td>Controle deslizante (nota, volume).</td></tr>
+        <tr><td><code>checkbox</code> / <code>radio</code></td><td>Múltipla escolha / escolha única (mesmo <code>name</code>).</td></tr>
+        <tr><td><code>file</code></td><td>Anexos; com <code>accept=".pdf,image/*"</code> e <code>multiple</code>.</td></tr>
+        <tr><td><code>hidden</code></td><td>Campo invisível com token de segurança e ids.</td></tr>
+        <tr><td><code>submit / reset / button</code></td><td>Enviar, limpar e ação via JavaScript.</td></tr>
+        <tr><td><code>color / search</code></td><td>Seletor de cor e campo de busca com botão nativo.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="row g-3 mt-1">
+    <div class="col-lg-6">
+      <div class="table-comp table-responsive">
+        <table class="table table-sm table-striped mb-0">
+          <thead><tr><th>Atributo global</th><th>Função</th></tr></thead>
+          <tbody>
+            <tr><td><code>id</code></td><td>Identificador único do elemento.</td></tr>
+            <tr><td><code>class</code></td><td>Classes de CSS (várias separadas por espaço).</td></tr>
+            <tr><td><code>title</code></td><td>Dica ao passar o mouse.</td></tr>
+            <tr><td><code>data-*</code></td><td>Dados personalizados lidos por JS via <code>dataset</code>.</td></tr>
+            <tr><td><code>hidden</code></td><td>Esconde o elemento sem <code>display:none</code> manual.</td></tr>
+            <tr><td><code>contenteditable</code></td><td>Permite editar o texto direto no navegador.</td></tr>
+            <tr><td><code>lang</code></td><td>Idioma do trecho (essencial para tradução e leitores de tela).</td></tr>
+            <tr><td><code>spellcheck</code></td><td>Liga/desliga correção ortográfica do navegador.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="code-wrap h-100">
+        <div class="code-label">exemplo-atributos.html</div>
+<pre><code class="language-html">&lt;article
+  id="artigo-12"
+  class="card destaque"
+  data-categoria="tcc"
+  data-peso="3"
+  lang="pt-BR"&gt;
+
+  &lt;h2 title="Clique para abrir o material"&gt;Projeto do TCC&lt;/h2&gt;
+  &lt;p contenteditable="true" spellcheck="true"&gt;
+    Clique aqui para editar este resumo diretamente na página.
+  &lt;/p&gt;
+  &lt;button data-acao="abrir-pdf" hidden&gt;Abrir PDF&lt;/button&gt;
+&lt;/article&gt;</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 EXERCICIOS -->
+<section class="card p-4 p-md-5 mb-4">
+  <h2 class="section-title h3">12. Exercícios e roteiro</h2>
+  <div class="row g-3">
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-primary"><i class="bi bi-mortarboard me-1"></i>Básico</h6>
+      <ol class="small">
+        <li>Página pessoal: título, parágrafo sobre você, foto e lista de hobbies.</li>
+        <li>Menu de navegação com 5 âncoras para seções da mesma página.</li>
+        <li>Página de receita: lista de ingredientes e passos ordenados.</li>
+        <li>Tabela de notas da turma com cabeçalho e rodapé.</li>
+      </ol>
+    </div>
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-success"><i class="bi bi-tools me-1"></i>Intermediário</h6>
+      <ol class="small">
+        <li>Formulário de contato com nome, e-mail, assunto e textarea; use datalist de assuntos.</li>
+        <li>Página de portfólio com cards de projetos em <code>&lt;article&gt;</code>.</li>
+        <li>Galeria de imagens com <code>figure/figcaption</code> e lazy loading.</li>
+        <li>Modal nativo <code>&lt;dialog&gt;</code> que abre com um botão.</li>
+      </ol>
+    </div>
+    <div class="col-lg-4">
+      <h6 class="fw-bold text-danger"><i class="bi bi-rocket-takeoff me-1"></i>Projeto</h6>
+      <ol class="small">
+        <li>Estruture o site do seu TCC antes de estilizar (semântica correta).</li>
+        <li>Página de cadastro completa pronta para consumir uma API JSON.</li>
+        <li>Embuta vídeos e áudios de suas aulas com legendas em VTT.</li>
+        <li>Valide o código no W3C e corrija todos os erros.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="timeline mt-4">
+    <div class="timeline-item"><div><h6>1. Blocos e textos</h6><p class="small mb-0">tags de estrutura, listas, links e imagens; pratique com Emmet no VS Code.</p></div></div>
+    <div class="timeline-item"><div><h6>2. Semântica e formulários</h6><p class="small mb-0">header/main/aside/footer e todos os tipos de input.</p></div></div>
+    <div class="timeline-item"><div><h6>3. Estilo com CSS</h6><p class="small mb-0">migre para a página <a href="css.html">CSS3</a> e depois use <a href="infografico.html#bootstrap">Bootstrap</a>.</p></div></div>
+    <div class="timeline-item"><div><h6>4. Interatividade com JS (DOM)</h6><p class="small mb-0">eventos, fetch e JSON na página <a href="infografico.html">Infográfico Web</a>.</p></div></div>
+  </div>
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    <a class="btn btn-sm btn-outline-primary" href="css.html"><i class="bi bi-filetype-css me-1"></i>Próximo: CSS3</a>
+    <a class="btn btn-sm btn-outline-success" href="cpp.html"><i class="bi bi-speedometer2 me-1"></i>Anterior: C++</a>
+    <a class="btn btn-sm btn-outline-info" href="infografico.html"><i class="bi bi-diagram-3-fill me-1"></i>DOM · API · JSON</a>
+  </div>
+</section>
+
+</main>
+
+<div id="atlas-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
